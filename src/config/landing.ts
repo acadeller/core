@@ -143,6 +143,21 @@ export interface LandingContent {
   footSocial: string;
   footMeta: string;
   seeWork: string;
+  /** The studio home page's own copy: its nav and the section that shows Spark off. */
+  home: {
+    nav: [label: string, href: string][];
+    sparkTag: string;
+    sparkH: [string, string];
+    sparkBody: string;
+    sparkCta: string;
+    sparkChips: string[];
+  };
+  notFound: {
+    title: string;
+    body: string;
+    home: string;
+    spark: string;
+  };
   blog: BlogContent;
   app: AppContent;
 }
@@ -213,6 +228,20 @@ export const content: Record<Lang, LandingContent> = {
     footSocial: "Find us",
     footMeta: "© 2026 Acadeller · Crafted in Spain",
     seeWork: "See our work",
+    home: {
+      nav: [["Work", "#work"], ["Services", "#services"], ["Blog", "/blog"], ["Contact", "#contact"]],
+      sparkTag: "Our own app · Out now",
+      sparkH: ["Meet Spark, ", "the app we built for ourselves."],
+      sparkBody: "Spark is a little lightbulb that lives on your iPhone and shows how you actually use it. Scroll too much and it dims. Focus and it lights back up, then builds Acadeller Town with the energy you earn.",
+      sparkCta: "Meet Spark",
+      sparkChips: ["Spark Score", "Limits", "Charge", "Journey", "Acadeller Town"],
+    },
+    notFound: {
+      title: "This page burned out.",
+      body: "The page you're looking for doesn't exist, has moved, or we simply broke it ourselves.",
+      home: "Back to home",
+      spark: "Meet Spark",
+    },
     blog: {
       title: "Blog",
       home: "Home",
@@ -568,6 +597,20 @@ export const content: Record<Lang, LandingContent> = {
     footSocial: "Encuéntranos",
     footMeta: "© 2026 Acadeller · Hecho en España",
     seeWork: "Ver trabajos",
+    home: {
+      nav: [["Trabajos", "#work"], ["Servicios", "#services"], ["Blog", "/blog"], ["Contacto", "#contact"]],
+      sparkTag: "Nuestra propia app · Ya disponible",
+      sparkH: ["Este es Spark, ", "la app que hicimos para nosotros."],
+      sparkBody: "Spark es una bombilla que vive en tu iPhone y refleja cómo lo usas de verdad. Si te pasas con el scroll, se apaga. Con foco vuelve a encenderse, y con la energía que ganas construye Acadeller Town.",
+      sparkCta: "Conoce a Spark",
+      sparkChips: ["Spark Score", "Límites", "Carga", "Viaje", "Acadeller Town"],
+    },
+    notFound: {
+      title: "Esta página se ha fundido.",
+      body: "La página que buscas puede que no exista, se haya movido o simplemente la hayamos liado nosotros.",
+      home: "De vuelta al inicio",
+      spark: "Conoce a Spark",
+    },
     blog: {
       title: "Blog",
       home: "Inicio",

@@ -1,5 +1,6 @@
 ---
-// AppScripts.astro - Language, scroll reveals and the interactive bits of the Spark app page
+// AppScripts.astro - Language, scroll reveals and the interactive bits of the pages in the
+// Spark style: the app page, the studio home and the 404.
 ---
 
 <script>
@@ -8,8 +9,13 @@
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const getLang = () => ((window as any).getCurrentLang?.() || "en") as Lang;
   const copy = () => content[getLang()].app;
-  const resolve = (path: string): unknown =>
-    path.split(".").reduce<any>((value, key) => (value == null ? value : value[key]), copy());
+  // A copy key is looked up in the app's copy; one that starts with "/" in the whole site's.
+  const resolve = (path: string): unknown => {
+    const whole = path.startsWith("/");
+    return (whole ? path.slice(1) : path)
+      .split(".")
+      .reduce<any>((value, key) => (value == null ? value : value[key]), whole ? content[getLang()] : copy());
+  };
 
   // Everything the current page instance set going, so a view-transition away can stop it.
   let teardown: (() => void)[] = [];
@@ -123,15 +129,21 @@
   }
 
   function initMood(root: HTMLElement) {
-    const section = root.querySelector<HTMLElement>("#mood");
+    // The phone always plays; the slider and the Charge button are only on the app page.
+    const section = root.querySelector<HTMLElement>("[data-mood]");
     const range = root.querySelector<HTMLInputElement>("#sp-range");
     const chargeBtn = root.querySelector<HTMLElement>("#sp-charge-btn");
     const phone = root.querySelector<HTMLElement>("#sp-phone");
-    if (!section || !range || !chargeBtn || !phone) return;
+    if (!section || !phone) return;
 
-    const el = (id: string) => root.querySelector<HTMLElement>(`#${id}`)!;
+    const el = (id: string) => root.querySelector<HTMLElement>(`#${id}`);
+    const write = (id: string, text: string) => {
+      const target = el(id);
+      if (target) target.textContent = text;
+    };
     const states = root.querySelectorAll<HTMLElement>(".sp-state");
-    let hours = Number(range.value);
+    const longest = range ? Number(range.max) : 7.5;
+    let hours = range ? Number(range.value) : 1.5;
     let mood = 0;
 
     const duration = (h: number) => {
@@ -152,20 +164,19 @@
       }
       section.dataset.mood = String(mood);
       states.forEach((img, i) => img.classList.toggle("on", i === Math.max(0, mood - 1)));
-      el("sp-score").textContent = String(score);
-      el("sp-score-fill").style.width = `${score}%`;
-      el("sp-stat-time").textContent = duration(hours);
-      el("sp-range-out").textContent = duration(hours);
-      el("sp-stat-pickups").textContent = String(pickups);
-      el("sp-mood-title").textContent = copy().moods[mood][0];
-      el("sp-mood-msg").textContent = copy().moods[mood][1];
-      range.style.setProperty("--fill", `${(hours / Number(range.max)) * 100}%`);
+      write("sp-score", String(score));
+      el("sp-score-fill")?.style.setProperty("width", `${score}%`);
+      write("sp-stat-time", duration(hours));
+      write("sp-range-out", duration(hours));
+      write("sp-stat-pickups", String(pickups));
+      write("sp-mood-title", copy().moods[mood][0]);
+      write("sp-mood-msg", copy().moods[mood][1]);
     };
     rerender.push(render);
 
     const set = (value: number) => {
-      hours = Math.max(0, Math.min(Number(range.max), value));
-      range.value = String(hours);
+      hours = Math.max(0, Math.min(longest, value));
+      if (range) range.value = String(hours);
       render();
     };
 
@@ -200,14 +211,14 @@
     });
 
     ["pointerdown", "keydown", "touchstart"].forEach((type) =>
-      range.addEventListener(type, stopAuto, { passive: true }),
+      range?.addEventListener(type, stopAuto, { passive: true }),
     );
-    range.addEventListener("input", () => {
+    range?.addEventListener("input", () => {
       hours = Number(range.value);
       render();
     });
 
-    chargeBtn.addEventListener("click", () => {
+    chargeBtn?.addEventListener("click", () => {
       stopAuto();
       phone.classList.remove("zapped");
       void phone.offsetWidth;

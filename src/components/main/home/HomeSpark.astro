@@ -1,0 +1,44 @@
+---
+// HomeSpark.astro - Spark, the studio's own app, shown off on the home page: its phone plays
+// a day by itself, and everything here leads to /app or the App Store
+import AppStoreBadge from "../app/AppStoreBadge.astro";
+import SparkPhone from "../app/SparkPhone.astro";
+import Rig from "../app/Rig.astro";
+import { content, type Lang } from "@/config/landing";
+import type { RigKind } from "@/config/sparkRigs";
+
+const defaultLang: Lang = "en";
+const t = content[defaultLang];
+const neighbours: RigKind[] = ["frog", "mushroom", "firefly", "moth", "candle", "cloud"];
+---
+
+<section class="sp-slab sp-mood sp-home-spark" id="spark-app" data-mood="0">
+  <div class="sp-mood-copy">
+    <span class="sp-tag" data-rv>
+      <span class="sp-pill-dot"></span>
+      <span data-t="/home.sparkTag">{t.home.sparkTag}</span>
+    </span>
+    <h2 class="sp-h2" data-rv style="--d: .06s">
+      <span data-t="/home.sparkH.0">{t.home.sparkH[0]}</span><span class="sp-mark" data-t="/home.sparkH.1">{t.home.sparkH[1]}</span>
+    </h2>
+    <p class="sp-body" data-rv style="--d: .12s" data-t="/home.sparkBody">{t.home.sparkBody}</p>
+    <ul class="sp-home-chips" data-rv style="--d: .16s">
+      {t.home.sparkChips.map((chip, i) => <li data-t={`/home.sparkChips.${i}`}>{chip}</li>)}
+    </ul>
+    <div class="sp-home-spark-cta" data-rv style="--d: .2s">
+      <a class="sp-btn sp-btn-ink" href="/app">
+        <span data-t="/home.sparkCta">{t.home.sparkCta}</span>
+        <svg class="sp-arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </a>
+      <AppStoreBadge />
+    </div>
+    <a class="sp-home-neighbours" href="/app#town" data-rv style="--d: .26s" aria-label="Acadeller Town">
+      {neighbours.map((kind, i) => (
+        <span class="sp-avatar"><Rig kind={kind} offset={i * 0.9} /></span>
+      ))}
+    </a>
+  </div>
+  <a class="sp-phone-wrap" href="/app" data-rv style="--d: .1s" aria-label={t.home.sparkCta} data-t-aria="/home.sparkCta">
+    <SparkPhone />
+  </a>
+</section>

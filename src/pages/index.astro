@@ -1,20 +1,33 @@
 ---
-// Acadeller Landing Page - Software Studio
+// Acadeller - Software Studio. The home page, in the Spark style: Spark is the mascot, and
+// the app it stars in gets its own section right under the hero.
 import LandingBase from "@/layouts/LandingBase.astro";
-import Hero from "../components/main/landing/Hero.astro";
-import Services from "../components/main/landing/Services.astro";
-import Work from "../components/main/landing/Work.astro";
-import Process from "../components/main/landing/Process.astro";
-import ContactCTA from "../components/main/landing/ContactCTA.astro";
+import AppNav from "../components/main/app/AppNav.astro";
+import AppFooter from "../components/main/app/AppFooter.astro";
+import AppScripts from "../components/main/app/AppScripts.astro";
+import HomeHero from "../components/main/home/HomeHero.astro";
+import HomeSpark from "../components/main/home/HomeSpark.astro";
+import HomeServices from "../components/main/home/HomeServices.astro";
+import HomeWork from "../components/main/home/HomeWork.astro";
+import HomeProcess from "../components/main/home/HomeProcess.astro";
+import HomeContact from "../components/main/home/HomeContact.astro";
+import "@/styles/app-spark.scss";
 ---
 
 <LandingBase
   title="Acadeller · Software Studio"
   description="A software studio turning ambitious product ideas into shipped reality — web platforms, mobile apps, and AI tools, built end-to-end by a tight team of engineers and designers."
+  chrome={false}
 >
-  <Hero />
-  <Services />
-  <Work />
-  <Process />
-  <ContactCTA />
+  <div class="spark" id="spark">
+    <AppNav studio />
+    <HomeHero />
+    <HomeSpark />
+    <HomeWork />
+    <HomeServices />
+    <HomeProcess />
+    <HomeContact />
+    <AppFooter studio />
+  </div>
+  <AppScripts />
 </LandingBase>

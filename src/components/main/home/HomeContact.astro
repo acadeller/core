@@ -1,0 +1,22 @@
+---
+// HomeContact.astro - The studio's closing "let's build something" panel
+import Rig from "../app/Rig.astro";
+import { content, type Lang } from "@/config/landing";
+
+const defaultLang: Lang = "en";
+const t = content[defaultLang];
+---
+
+<section class="sp-slab sp-cta" id="contact">
+  <div class="sp-rays sp-rays-cta" aria-hidden="true"></div>
+  <span class="sp-tag" data-rv data-t="/ctaEyebrow">{t.ctaEyebrow}</span>
+  <h2 class="sp-h2 sp-h2-xl" data-rv style="--d: .06s">
+    <span data-t="/ctaH.0">{t.ctaH[0]}</span><span data-t="/ctaH.1">{t.ctaH[1]}</span>
+  </h2>
+  <p class="sp-body" data-rv style="--d: .12s" data-t="/ctaSub">{t.ctaSub}</p>
+  <a class="sp-btn sp-btn-ink sp-btn-lg" data-rv style="--d: .18s" href={`mailto:${t.ctaMail}`}>
+    <span>{t.ctaMail}</span>
+    <svg class="sp-arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+  </a>
+  <span class="sp-cta-mascot"><Rig kind="spark" mode="wave" offset={1} /></span>
+</section>

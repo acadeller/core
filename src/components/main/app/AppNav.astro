@@ -1,22 +1,49 @@
 ---
-// AppNav.astro - The Spark page's own floating navigation (it doesn't use the site's)
+// AppNav.astro - The floating navigation of the pages in the Spark style. On the app page it
+// is Spark's; with `studio` it is Acadeller's, with the studio's links and Spark one click away.
 import LanguageSwitcher from "@/components/LanguageSwitcher.astro";
 import { content, type Lang } from "@/config/landing";
 
+export interface Props {
+  studio?: boolean;
+  /** Put before the studio's in-page links when the nav isn't on the home page ("/"). */
+  base?: string;
+}
+
+const { studio = false, base = "" } = Astro.props;
 const defaultLang: Lang = "en";
-const t = content[defaultLang].app;
+const t = content[defaultLang];
+const app = t.app;
+const link = (href: string) => (href.startsWith("#") ? `${base}${href}` : href);
 ---
 
-<nav class="sp-nav" aria-label="Spark">
-  <a class="sp-brand" href="#top">
+<nav class="sp-nav" aria-label={studio ? "Acadeller" : "Spark"}>
+  <a class="sp-brand" href={studio ? (base || "#top") : "#top"}>
     <img src="/images/spark/head.webp" alt="" width="160" height="164" />
-    <span>Spark</span>
+    <span>{studio ? "acadeller" : "Spark"}</span>
   </a>
+  {studio && (
+    <div class="sp-nav-links">
+      {t.home.nav.map(([label, href], i) => (
+        <a href={link(href)} data-t={`/home.nav.${i}.0`}>{label}</a>
+      ))}
+      <a class="sp-nav-spark" href="/app">
+        <svg class="sp-bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" /></svg>
+        Spark
+      </a>
+    </div>
+  )}
   <div class="sp-nav-right">
     <LanguageSwitcher />
-    <a class="sp-btn sp-btn-ink sp-btn-xs" href={t.storeUrl} target="_blank" rel="noopener">
-      <svg class="sp-bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" /></svg>
-      <span data-t="navCta">{t.navCta}</span>
-    </a>
+    {studio ? (
+      <a class="sp-btn sp-btn-ink sp-btn-xs" href={link("#contact")}>
+        <span data-t="/cta">{t.cta}</span>
+      </a>
+    ) : (
+      <a class="sp-btn sp-btn-ink sp-btn-xs" href={app.storeUrl} target="_blank" rel="noopener">
+        <svg class="sp-bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" /></svg>
+        <span data-t="navCta">{app.navCta}</span>
+      </a>
+    )}
   </div>
 </nav>

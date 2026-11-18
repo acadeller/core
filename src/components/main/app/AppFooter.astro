@@ -1,9 +1,15 @@
 ---
-// AppFooter.astro - The Spark page's footer: dusk over Acadeller Town, with everyone still up
+// AppFooter.astro - The footer of the pages in the Spark style: dusk over Acadeller Town,
+// with everyone still up. With `studio` the name in the sky and the links are Acadeller's.
 import Rig from "./Rig.astro";
-import { content, type Lang } from "@/config/landing";
+import { content, SOCIALS, type Lang } from "@/config/landing";
 import type { RigKind } from "@/config/sparkRigs";
 
+export interface Props {
+  studio?: boolean;
+}
+
+const { studio = false } = Astro.props;
 const defaultLang: Lang = "en";
 const t = content[defaultLang];
 const app = t.app;
@@ -74,14 +80,14 @@ const stars = Array.from({ length: 18 }, (_, i) => ({
 }));
 ---
 
-<footer class="sp-foot">
+<footer class:list={["sp-foot", { "sp-foot-studio": studio }]}>
   <div class="sp-foot-scene">
     <div class="sp-foot-stars" aria-hidden="true">
       {stars.map((s) => (
         <span style={`left: ${s.left}%; top: ${s.top}%; width: ${s.size}px; height: ${s.size}px; animation-delay: -${s.delay}s`} />
       ))}
     </div>
-    <span class="sp-foot-word" aria-hidden="true">Spark</span>
+    <span class="sp-foot-word" aria-hidden="true">{studio ? "acadeller" : "Spark"}</span>
     <span class="sp-foot-flyer sp-foot-flyer-1"><Rig kind="firefly" mode="fly" /></span>
     <span class="sp-foot-flyer sp-foot-flyer-2"><Rig kind="moth" mode="fly" offset={0.6} /></span>
     <span class="sp-foot-hill" style={`top: ${CREST}%; width: ${HALF_WIDTH * 2}%; height: ${(100 - CREST) * 2}%`} aria-hidden="true"></span>
@@ -103,19 +109,40 @@ const stars = Array.from({ length: 18 }, (_, i) => ({
     ))}
   </div>
 
-  <div class="sp-foot-bar">
-    <div class="sp-foot-brand">
-      <strong>Spark</strong>
-      <span data-t="footTagline">{app.footTagline}</span>
+  {studio ? (
+    <div class="sp-foot-bar">
+      <div class="sp-foot-brand">
+        <strong>acadeller</strong>
+        <span data-t="/footTag">{t.footTag}</span>
+      </div>
+      <nav class="sp-foot-links" aria-label="Footer">
+        <a href="/app">Spark</a>
+        <a href="/blog">Blog</a>
+        <a href="/contacto" data-t="footContact">{app.footContact}</a>
+        {SOCIALS.map(([name, url]) => (
+          <a href={url} target="_blank" rel="noopener">{name}</a>
+        ))}
+      </nav>
+      <p class="sp-foot-legal">
+        <span>© {year} Acadeller</span>
+        <a href={`mailto:${t.ctaMail}`}>{t.ctaMail}</a>
+      </p>
     </div>
-    <nav class="sp-foot-links" aria-label="Footer">
-      <a href="/app/privacy" data-t="privacyLabel">{app.privacyLabel}</a>
-      <a href="/app/terms" data-t="termsLabel">{app.termsLabel}</a>
-      <a href={`mailto:${t.ctaMail}`} data-t="footContact">{app.footContact}</a>
-    </nav>
-    <p class="sp-foot-legal">
-      <span>© {year}</span>
-      <a href="/" data-t="footBy">{app.footBy}</a>
-    </p>
-  </div>
+  ) : (
+    <div class="sp-foot-bar">
+      <div class="sp-foot-brand">
+        <strong>Spark</strong>
+        <span data-t="footTagline">{app.footTagline}</span>
+      </div>
+      <nav class="sp-foot-links" aria-label="Footer">
+        <a href="/app/privacy" data-t="privacyLabel">{app.privacyLabel}</a>
+        <a href="/app/terms" data-t="termsLabel">{app.termsLabel}</a>
+        <a href={`mailto:${t.ctaMail}`} data-t="footContact">{app.footContact}</a>
+      </nav>
+      <p class="sp-foot-legal">
+        <span>© {year}</span>
+        <a href="/" data-t="footBy">{app.footBy}</a>
+      </p>
+    </div>
+  )}
 </footer>

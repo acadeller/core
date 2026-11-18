@@ -1,0 +1,25 @@
+---
+// HomeProcess.astro - How the studio works, in four steps
+import { content, type Lang } from "@/config/landing";
+
+const defaultLang: Lang = "en";
+const t = content[defaultLang];
+---
+
+<section class="sp-how" id="process">
+  <div class="sp-how-head">
+    <span class="sp-tag" data-rv data-t="/procNo">{t.procNo}</span>
+    <h2 class="sp-h2" data-rv style="--d: .06s">
+      <span data-t="/procH.0">{t.procH[0]}</span><span class="sp-mark" data-t="/procH.1">{t.procH[1]}</span>
+    </h2>
+  </div>
+  <div class="sp-steps sp-steps-4">
+    {t.process.map(([, title, desc], i) => (
+      <article class={`sp-slab sp-step sp-step-${i + 1}`} data-rv style={`--d: ${i * 0.08}s`}>
+        <span class="sp-step-no">{i + 1}</span>
+        <h3 data-t={`/process.${i}.1`}>{title}</h3>
+        <p data-t={`/process.${i}.2`}>{desc}</p>
+      </article>
+    ))}
+  </div>
+</section>

@@ -1,11 +1,10 @@
 ---
 // AppMood.astro - Interactive Spark Score demo: drag the day, watch Spark's mood change
+import SparkPhone from "./SparkPhone.astro";
 import { content, type Lang } from "@/config/landing";
 
 const defaultLang: Lang = "en";
 const t = content[defaultLang].app;
-// One picture per mood; the first two moods share Spark at its best, lit or not.
-const states = ["good", "overwhelmed", "drained", "burned"];
 ---
 
 <section class="sp-slab sp-mood" id="mood" data-mood="0">
@@ -33,31 +32,6 @@ const states = ["good", "overwhelmed", "drained", "burned"];
   </div>
 
   <div class="sp-phone-wrap" data-rv style="--d: .1s">
-    <div class="sp-phone" id="sp-phone">
-      <div class="sp-phone-screen">
-        <span class="sp-phone-island"></span>
-        <div class="sp-phone-head">
-          <strong data-t="moodGreeting">{t.moodGreeting}</strong>
-          <span id="sp-mood-msg">{t.moods[0][1]}</span>
-        </div>
-        <div class="sp-phone-stage" id="sp-phone-stage">
-          <span class="sp-phone-rays"></span>
-          <span class="sp-phone-spot"></span>
-          {states.map((s, i) => (
-            <img class={`sp-state${i === 0 ? " on" : ""}`} src={`/images/spark/state-${s}.webp`} alt="" width="520" height="624" loading="lazy" decoding="async" />
-          ))}
-        </div>
-        <div class="sp-score">
-          <span class="sp-score-num"><span id="sp-score">100</span><small>%</small></span>
-          <span class="sp-score-label" data-t="moodScore">{t.moodScore}</span>
-          <span class="sp-score-bar"><span id="sp-score-fill"></span></span>
-          <span class="sp-mood-title" id="sp-mood-title">{t.moods[0][0]}</span>
-        </div>
-        <div class="sp-stats">
-          <div class="sp-stat"><b id="sp-stat-time">1h 30m</b><span data-t="moodTime">{t.moodTime}</span></div>
-          <div class="sp-stat"><b id="sp-stat-pickups">24</b><span data-t="moodPickups">{t.moodPickups}</span></div>
-        </div>
-      </div>
-    </div>
+    <SparkPhone />
   </div>
 </section>
