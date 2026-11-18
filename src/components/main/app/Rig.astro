@@ -6,9 +6,10 @@ import { rigs, type RigKind, type RigLimb } from "@/config/sparkRigs";
 
 export interface Props {
   kind: RigKind;
-  /** idle: stands, breathes, blinks. wave: idle, waving now and then. walk: walks on the spot
-   *  (whoever places it moves it). fly: wings and glow only, legs hanging. */
-  mode?: "idle" | "wave" | "walk" | "fly";
+  /** idle: stands, breathes, blinks. wave: idle, waving now and then (one per page: it's a
+   *  greeting). hop: a little jump now and then. sway: rocks from foot to foot. walk: walks
+   *  on the spot (whoever places it moves it). fly: wings and glow only, legs hanging. */
+  mode?: "idle" | "wave" | "hop" | "sway" | "walk" | "fly";
   /** Seconds to shift its clocks by, so a group doesn't move in step. */
   offset?: number;
   class?: string;

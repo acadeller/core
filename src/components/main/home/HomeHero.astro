@@ -9,8 +9,10 @@ const defaultLang: Lang = "en";
 const t = content[defaultLang];
 
 // Either side of Spark, from the outside in. The outer pair steps aside on a phone.
-const left: [RigKind, "idle" | "wave"][] = [["cloud", "idle"], ["candle", "idle"], ["frog", "wave"]];
-const right: [RigKind, "idle" | "wave"][] = [["mushroom", "wave"], ["firefly", "idle"], ["moth", "idle"]];
+// Only Spark waves: everyone else has a movement of their own.
+type Move = "idle" | "hop" | "sway";
+const left: [RigKind, Move][] = [["cloud", "sway"], ["candle", "idle"], ["frog", "hop"]];
+const right: [RigKind, Move][] = [["mushroom", "sway"], ["firefly", "idle"], ["moth", "idle"]];
 ---
 
 <header class="st-hero" id="top">

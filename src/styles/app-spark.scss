@@ -1978,10 +1978,47 @@ a:hover > .sp-arrow {
   animation: rig-glow calc(var(--period) / 2) ease-in-out infinite alternate;
 }
 
+/* Spark's arms were cut out of a finished drawing, so the end that sat behind the body is
+   ragged. It never shows at rest; trimming it keeps it from showing when an arm lifts. */
+.rig-spark .rig-arm-r {
+  clip-path: inset(0 0 0 27%);
+}
+
+.rig-spark .rig-arm-l {
+  clip-path: inset(0 27% 0 0);
+}
+
 /* An arm hangs down and out from the shoulder and is drawn behind the body, so "up" stops
    about a quarter turn out: any further and it's hidden behind the body. */
 .rig-wave .rig-arm-r {
-  animation: rig-wave 5.6s ease-in-out var(--rd, 0s) infinite;
+  animation: rig-wave 6.4s ease-in-out var(--rd, 0s) infinite;
+}
+
+/* A little jump now and then, arms flicking out as it leaves the ground. */
+.rig-hop {
+  transform-origin: 50% 100%;
+  animation: rig-hop 4.4s ease-in-out var(--rd, 0s) infinite;
+}
+
+.rig-hop .rig-arm-l {
+  animation: rig-hop-arm-l 4.4s ease-in-out var(--rd, 0s) infinite;
+}
+
+.rig-hop .rig-arm-r {
+  animation: rig-hop-arm-r 4.4s ease-in-out var(--rd, 0s) infinite;
+}
+
+/* Rocking from foot to foot, arms swinging against the body. */
+.rig-sway .rig-top {
+  animation: rig-sway 1.7s ease-in-out var(--rd, 0s) infinite alternate;
+}
+
+.rig-sway .rig-arm-l {
+  animation: rig-sway-arm-l 1.7s ease-in-out var(--rd, 0s) infinite alternate;
+}
+
+.rig-sway .rig-arm-r {
+  animation: rig-sway-arm-r 1.7s ease-in-out var(--rd, 0s) infinite alternate;
 }
 
 .rig-walk .rig-top {
@@ -2056,13 +2093,44 @@ a:hover > .sp-arrow {
 }
 
 @keyframes rig-wave {
-  0%, 50%, 100% { transform: rotate(0deg); }
-  58% { transform: rotate(-96deg); }
-  64% { transform: rotate(-66deg); }
-  70% { transform: rotate(-96deg); }
-  76% { transform: rotate(-66deg); }
-  82% { transform: rotate(-96deg); }
+  0%, 56%, 100% { transform: rotate(0deg); }
+  63% { transform: rotate(-78deg); }
+  69% { transform: rotate(-52deg); }
+  75% { transform: rotate(-78deg); }
+  81% { transform: rotate(-52deg); }
   92% { transform: rotate(0deg); }
+}
+
+@keyframes rig-hop {
+  0%, 76%, 100% { transform: none; }
+  81% { transform: scale(1.06, 0.93); }
+  88% { transform: translateY(-10%) scale(0.97, 1.05); }
+  94% { transform: scale(1.04, 0.96); }
+}
+
+@keyframes rig-hop-arm-l {
+  0%, 80%, 96%, 100% { transform: rotate(0deg); }
+  88% { transform: rotate(34deg); }
+}
+
+@keyframes rig-hop-arm-r {
+  0%, 80%, 96%, 100% { transform: rotate(0deg); }
+  88% { transform: rotate(-34deg); }
+}
+
+@keyframes rig-sway {
+  from { transform: rotate(-3.5deg); }
+  to { transform: rotate(3.5deg); }
+}
+
+@keyframes rig-sway-arm-l {
+  from { transform: rotate(12deg); }
+  to { transform: rotate(-3deg); }
+}
+
+@keyframes rig-sway-arm-r {
+  from { transform: rotate(3deg); }
+  to { transform: rotate(-12deg); }
 }
 
 @keyframes rig-walk-top {

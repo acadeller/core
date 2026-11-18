@@ -59,12 +59,12 @@ const scene = things.map(([name, x, y, width, anchor]) => {
   return { name, x, y, width: width * scale(y), anchor, glow: name === "lamp" };
 });
 
-const folk: { kind: RigKind; x: number; y: number; width: number; mode: "idle" | "wave" | "walk"; path?: string }[] = [
-  { kind: "spark", x: 50, y: 48, width: 5.4, mode: "wave" },
+const folk: { kind: RigKind; x: number; y: number; width: number; mode: "idle" | "sway" | "hop" | "walk"; path?: string }[] = [
+  { kind: "spark", x: 50, y: 48, width: 5.4, mode: "sway" },
   { kind: "frog", x: 27, y: 58, width: 3.8, mode: "walk", path: "a" },
   { kind: "mushroom", x: 71, y: 60, width: 3.8, mode: "walk", path: "b" },
   { kind: "candle", x: 50, y: 70, width: 3.8, mode: "idle" },
-  { kind: "cloud", x: 41, y: 84, width: 3.8, mode: "wave" },
+  { kind: "cloud", x: 41, y: 84, width: 3.8, mode: "hop" },
 ];
 const people = folk.map((f) => ({ ...f, width: f.width * scale(f.y) }));
 
