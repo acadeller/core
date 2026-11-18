@@ -1,7 +1,7 @@
 /* =================================================
    Acadeller Spark — app page (/app)
-   A playful page of coloured "slabs". The slabs keep their own colours in every
-   site theme; only what sits directly on the page follows the theme.
+   A playful page of coloured "slabs" with its own navigation, footer and background:
+   it doesn't follow the site's themes.
    ================================================= */
 
 .spark {
@@ -19,17 +19,17 @@
   --s-mark: var(--s-sun);
   --s-spring: cubic-bezier(0.2, 1.5, 0.4, 1);
 
-  padding: 28px 0 72px;
+  padding: 14px 0 0;
   overflow-x: clip;
   color: var(--s-ink);
 }
 
-[data-theme="ink"] .spark {
-  --s-shadow: #ffc928;
+.landing-page-bare {
+  background: #fff7e3;
 }
 
-[data-theme="bw"] .spark {
-  filter: grayscale(1);
+.landing-page-bare::before {
+  display: none;
 }
 
 .landing-page .spark :is(h1, h2, h3) {
@@ -227,10 +227,6 @@
   animation-delay: var(--d, 0s);
 }
 
-.sp-float {
-  animation: sp-bob 4s ease-in-out infinite;
-}
-
 /* ---------- Hero ---------- */
 
 .sp-hero {
@@ -356,22 +352,31 @@
 .sp-peek {
   position: absolute;
   bottom: 9%;
-  width: clamp(64px, 9vw, 118px);
+  display: block;
+  width: clamp(58px, 8vw, 104px);
   translate: calc(var(--px) * 14px) 0;
   transition: translate 0.4s ease-out;
-  animation: sp-hop 2.4s ease-in-out infinite;
 }
 
-.sp-peek-1 { left: 24%; animation-delay: -0.4s; }
-.sp-peek-2 { right: 23%; animation-delay: -1.2s; }
-.sp-peek-3 { left: 10%; bottom: 3%; width: clamp(54px, 7vw, 96px); animation-delay: -1.7s; }
-.sp-peek-4 { right: 9%; bottom: 3%; width: clamp(54px, 7vw, 96px); animation-delay: -0.9s; }
+.sp-peek-1 { left: 25%; bottom: 13%; }
+.sp-peek-2 { right: 24%; bottom: 13%; }
+.sp-peek-3 { left: 11%; bottom: 7%; width: clamp(50px, 6.6vw, 88px); }
+.sp-peek-4 { right: 10%; bottom: 7%; width: clamp(50px, 6.6vw, 88px); }
+
+.sp-flyer {
+  position: absolute;
+  right: 17%;
+  top: 2%;
+  display: block;
+  width: clamp(46px, 5.4vw, 76px);
+  animation: sp-fly 11s ease-in-out infinite;
+}
 
 .sp-mascot-wrap {
   position: absolute;
   left: 50%;
-  bottom: 4%;
-  width: clamp(210px, 27vw, 340px);
+  bottom: 10%;
+  width: clamp(160px, 19vw, 240px);
   translate: calc(-50% + var(--px) * 26px) calc(var(--py) * 10px);
   transition: translate 0.35s ease-out;
   z-index: 2;
@@ -385,36 +390,18 @@
   border: 0;
   background: none;
   cursor: pointer;
-  transform-origin: 50% 88%;
-  animation: sp-bob 3.6s ease-in-out infinite;
+  transform-origin: 50% 100%;
   -webkit-tap-highlight-color: transparent;
 }
 
-.sp-mascot:hover {
-  animation-duration: 1.2s;
-}
-
 .sp-mascot.boing {
-  animation:
-    sp-boing 0.7s var(--s-spring),
-    sp-bob 3.6s ease-in-out 0.7s infinite;
-}
-
-.sp-mascot img {
-  width: 100%;
-}
-
-.sp-mascot .sp-blink {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  animation: sp-blink 4.6s steps(1) infinite;
+  animation: sp-boing 0.7s var(--s-spring);
 }
 
 .sp-bubble {
   position: absolute;
-  left: 78%;
-  top: 4%;
+  left: 84%;
+  top: 2%;
   z-index: 3;
   width: max-content;
   max-width: min(230px, 40vw);
@@ -493,9 +480,10 @@
   transition: background-color 0.6s ease;
 }
 
-.sp-mood[data-mood="1"] { --mood-bg: #ffe2b3; --mood-screen: #ffeacb; --mood-bar: #ff9f1c; }
-.sp-mood[data-mood="2"] { --mood-bg: #ffcbbb; --mood-screen: #ffded3; --mood-bar: #e8644a; }
-.sp-mood[data-mood="3"] { --mood-bg: #d9d9e3; --mood-screen: #e9e9ef; --mood-bar: #84848f; }
+.sp-mood[data-mood="1"] { --mood-bg: #ffe9a6; --mood-screen: #fff1c4; --mood-bar: #dba400; }
+.sp-mood[data-mood="2"] { --mood-bg: #ffdcae; --mood-screen: #ffe8c9; --mood-bar: #ff8a1c; }
+.sp-mood[data-mood="3"] { --mood-bg: #ffcbbb; --mood-screen: #ffded3; --mood-bar: #e8644a; }
+.sp-mood[data-mood="4"] { --mood-bg: #d9d9e3; --mood-screen: #e9e9ef; --mood-bar: #84848f; }
 
 .sp-dial {
   margin-top: 30px;
@@ -667,6 +655,33 @@
   min-height: 0;
 }
 
+/* Only a bright Spark is lit: the rays go out at the first dip. */
+.sp-phone-rays {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: 150%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(rgba(255, 190, 20, 0.5) 0 10deg, transparent 10deg 20deg);
+  -webkit-mask-image: radial-gradient(circle, #000 30%, transparent 68%);
+  mask-image: radial-gradient(circle, #000 30%, transparent 68%);
+  opacity: 0;
+  scale: 0.6;
+  transition: opacity 0.3s ease, scale 0.5s var(--s-spring);
+  animation: sp-spin 26s linear infinite;
+}
+
+.sp-mood[data-mood="0"] .sp-phone-rays {
+  opacity: 1;
+  scale: 1;
+}
+
+.sp-mood[data-mood="1"] .sp-state {
+  filter: saturate(0.85);
+}
+
 .sp-phone-spot {
   position: absolute;
   left: 50%;
@@ -688,7 +703,7 @@
   mix-blend-mode: multiply;
   opacity: 0;
   scale: 0.9;
-  transition: opacity 0.35s ease, scale 0.5s var(--s-spring);
+  transition: opacity 0.2s ease, scale 0.4s var(--s-spring), filter 0.3s ease;
 }
 
 .sp-state.on {
@@ -1090,8 +1105,7 @@
   pointer-events: none;
 }
 
-.sp-piece img,
-.sp-walker img {
+.sp-piece img {
   width: 100%;
 }
 
@@ -1128,13 +1142,9 @@
   transition: opacity 0.5s ease 2s;
 }
 
-.sp-walker img {
-  animation: sp-hop 0.9s ease-in-out infinite;
-}
-
-.sp-walk-a { animation: sp-walk-a 11s ease-in-out infinite; }
-.sp-walk-b { animation: sp-walk-b 14s ease-in-out infinite; }
-.sp-walk-c { animation: sp-walk-c 9s ease-in-out infinite; }
+.sp-walk-a { animation: sp-walk-a 7s linear infinite alternate; }
+.sp-walk-b { animation: sp-walk-b 8s linear infinite alternate; }
+.sp-walk-c { animation: sp-walk-c 6s linear infinite alternate; }
 
 .sp-energy {
   position: absolute;
@@ -1239,8 +1249,6 @@
   gap: 8px;
   font-size: 14px;
   font-weight: 700;
-  animation: sp-hop 2.6s ease-in-out infinite;
-  animation-delay: calc(var(--i) * -0.43s);
 }
 
 .sp-avatar {
@@ -1256,14 +1264,28 @@
   transition: rotate 0.3s var(--s-spring), scale 0.3s var(--s-spring);
 }
 
-.sp-avatar img {
-  width: 84%;
-  margin-bottom: 4%;
+.sp-avatar .rig {
+  width: 78%;
+  margin-bottom: 5%;
 }
 
 .sp-roster li:hover .sp-avatar {
-  rotate: -8deg;
   scale: 1.12;
+}
+
+/* A neighbour under the pointer throws its arms up and dances. */
+.sp-roster li:hover .rig-top {
+  animation: rig-dance 0.42s ease-in-out infinite alternate;
+}
+
+.sp-roster li:hover .rig-arm-l {
+  animation: none;
+  transform: rotate(95deg);
+}
+
+.sp-roster li:hover .rig-arm-r {
+  animation: none;
+  transform: rotate(-95deg);
 }
 
 /* ---------- How it works ---------- */
@@ -1275,10 +1297,6 @@
 
 .sp-how-head {
   text-align: center;
-}
-
-.landing-page .spark .sp-h2-theme {
-  color: var(--ink);
 }
 
 .sp-h2-theme .sp-mark {
@@ -1365,8 +1383,7 @@
   font-weight: 700;
 }
 
-.sp-privacy-more a,
-.sp-legal a {
+.sp-privacy-more a {
   color: inherit;
   text-decoration: underline;
   text-decoration-thickness: 2px;
@@ -1380,9 +1397,9 @@
 .sp-privacy-peek {
   position: absolute;
   right: clamp(18px, 6vw, 90px);
-  bottom: -34px;
-  width: clamp(90px, 11vw, 140px);
-  animation: sp-peek 5s ease-in-out infinite;
+  bottom: 14px;
+  display: block;
+  width: clamp(64px, 7vw, 92px);
 }
 
 /* ---------- CTA ---------- */
@@ -1415,20 +1432,10 @@
   margin-bottom: 30px;
 }
 
-.sp-legal {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-  margin: 26px 0 0;
-  font-size: 14px;
-  font-weight: 600;
-}
-
 .sp-cta-mascot {
-  width: clamp(170px, 20vw, 250px);
-  margin: 18px 0 -7%;
-  animation: sp-peek 4.4s ease-in-out infinite;
+  display: block;
+  width: clamp(120px, 13vw, 170px);
+  margin: 34px 0 -10px;
 }
 
 /* ---------- Motion ---------- */
@@ -1438,39 +1445,25 @@
   to { opacity: 1; transform: none; }
 }
 
-@keyframes sp-bob {
-  0%, 100% { transform: translateY(0) rotate(-1.5deg); }
-  50% { transform: translateY(-12px) rotate(1.5deg); }
-}
-
 @keyframes sp-boing {
   0% { transform: scale(1); }
-  18% { transform: scale(1.14, 0.82); }
-  45% { transform: translateY(-64px) scale(0.92, 1.1) rotate(-6deg); }
-  72% { transform: translateY(0) scale(1.1, 0.9); }
+  18% { transform: scale(1.12, 0.84); }
+  45% { transform: translateY(-70px) scale(0.94, 1.08); }
+  72% { transform: translateY(0) scale(1.08, 0.92); }
   100% { transform: scale(1); }
 }
 
-@keyframes sp-blink {
-  0%, 91% { opacity: 0; }
-  92%, 95% { opacity: 1; }
-  96%, 100% { opacity: 0; }
+@keyframes sp-fly {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-90%, 34%); }
+  50% { transform: translate(-170%, -18%); }
+  75% { transform: translate(-60%, -40%); }
 }
 
 @keyframes sp-nudge {
   0%, 82%, 100% { transform: rotate(0) scale(1); }
   86% { transform: rotate(-5deg) scale(1.06); }
   92% { transform: rotate(4deg) scale(1.06); }
-}
-
-@keyframes sp-hop {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-7%); }
-}
-
-@keyframes sp-peek {
-  0%, 100% { transform: translateY(0) rotate(-2deg); }
-  50% { transform: translateY(-12px) rotate(2deg); }
 }
 
 @keyframes sp-pulse {
@@ -1541,21 +1534,449 @@
   100% { opacity: 0; transform: scale(1.9); }
 }
 
-/* Walks follow the grid: one step along a tile edge is twice as wide as it is tall. */
+/* Walks follow the grid: a step along a tile edge is twice as wide as it is tall. Each
+   resident paces one stretch there and back; the walking itself is the rig's (.rig-walk). */
 @keyframes sp-walk-a {
-  0%, 12%, 100% { transform: translate(-50%, -92%); }
-  38%, 52% { transform: translate(-210%, -46%); }
-  76%, 88% { transform: translate(-50%, 0%); }
+  from { transform: translate(-50%, -92%); }
+  to { transform: translate(-260%, -22%); }
 }
 
 @keyframes sp-walk-b {
-  0%, 15%, 100% { transform: translate(-50%, -92%); }
-  40%, 60% { transform: translate(-230%, -40%); }
+  from { transform: translate(-50%, -92%); }
+  to { transform: translate(150%, -1%); }
 }
 
 @keyframes sp-walk-c {
-  0%, 20%, 100% { transform: translate(-50%, -92%); }
-  45%, 65% { transform: translate(-190%, -150%); }
+  from { transform: translate(-50%, -92%); }
+  to { transform: translate(-210%, -165%); }
+}
+
+/* ---------- Navigation ---------- */
+
+.sp-nav {
+  position: sticky;
+  top: 12px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: min(1320px, calc(100% - 32px));
+  margin: 0 auto 18px;
+  padding: 8px 10px 8px 16px;
+  border: 2.5px solid var(--s-ink);
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 5px 0 var(--s-ink);
+}
+
+.sp-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--s-ink);
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  text-decoration: none;
+}
+
+.sp-brand img {
+  width: 38px;
+  transition: rotate 0.35s var(--s-spring), scale 0.35s var(--s-spring);
+}
+
+.sp-brand:hover img {
+  rotate: -14deg;
+  scale: 1.15;
+}
+
+.sp-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sp-btn-xs {
+  padding: 11px 16px;
+  font-size: 14px;
+  white-space: nowrap;
+  box-shadow: 0 4px 0 #000;
+}
+
+.sp-btn-xs:hover {
+  box-shadow: 0 6px 0 #000;
+}
+
+.sp-nav .lang-switch {
+  border: 2px solid var(--s-ink);
+  border-radius: 999px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.sp-nav .lang-switch button {
+  padding: 8px 12px;
+  color: var(--s-ink);
+  font-family: "Poppins", system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.sp-nav .lang-switch button + button {
+  border-left: 2px solid var(--s-ink);
+}
+
+.sp-nav .lang-switch button.on {
+  background: var(--s-sun);
+  color: var(--s-ink);
+}
+
+/* ---------- Characters built from their parts (Rig.astro) ----------
+   The numbers are the app's: legs swing 9 degrees and lift, arms swing 17 against them,
+   the body rises and rocks over the standing leg. */
+
+.rig {
+  --step: 0.72s;
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+.spark .rig img,
+.rig-top,
+.rig-lid {
+  position: absolute;
+  max-width: none;
+}
+
+.rig-top {
+  inset: 0;
+  display: block;
+  animation: rig-breathe 3.4s ease-in-out var(--rd, 0s) infinite;
+}
+
+.rig-arm-l {
+  animation: rig-sway-l 3.4s ease-in-out var(--rd, 0s) infinite;
+}
+
+.rig-arm-r {
+  animation: rig-sway-r 3.4s ease-in-out var(--rd, 0s) infinite;
+}
+
+.rig-face-closed,
+.rig-lid {
+  opacity: 0;
+  animation: rig-blink 4.6s steps(1) var(--rd, 0s) infinite;
+}
+
+.rig-face-open {
+  animation: rig-blink-open 4.6s steps(1) var(--rd, 0s) infinite;
+}
+
+/* Spark has no closed-eyes drawing, so its eyelids are drawn here. */
+.rig-lid {
+  border-bottom: 3px solid #1b1b1b;
+  border-radius: 50%;
+  background: #ffd32a;
+}
+
+.rig-flap {
+  animation: rig-flap calc(var(--period) / 2) ease-in-out infinite alternate;
+}
+
+.rig-flicker {
+  animation:
+    rig-flicker-stretch 0.47s ease-in-out infinite alternate,
+    rig-flicker-lean 0.83s ease-in-out infinite alternate;
+}
+
+.rig-glow {
+  animation: rig-glow calc(var(--period) / 2) ease-in-out infinite alternate;
+}
+
+/* An arm hangs down and out from the shoulder and is drawn behind the body, so "up" stops
+   about a quarter turn out: any further and it's hidden behind the body. */
+.rig-wave .rig-arm-r {
+  animation: rig-wave 5.6s ease-in-out var(--rd, 0s) infinite;
+}
+
+.rig-walk .rig-top {
+  animation: rig-walk-top var(--step) linear var(--rd, 0s) infinite;
+}
+
+.rig-walk .rig-leg-l {
+  animation: rig-walk-leg-l var(--step) linear var(--rd, 0s) infinite;
+}
+
+.rig-walk .rig-leg-r {
+  animation: rig-walk-leg-r var(--step) linear var(--rd, 0s) infinite;
+}
+
+.rig-walk .rig-arm {
+  animation: rig-walk-arm var(--step) ease-in-out var(--rd, 0s) infinite;
+}
+
+.rig-cheer .rig-arm-l {
+  animation: rig-cheer-l 0.9s ease-out;
+}
+
+.rig-cheer .rig-arm-r {
+  animation: rig-cheer-r 0.9s ease-out;
+}
+
+@keyframes rig-breathe {
+  0%, 100% { transform: none; }
+  50% { transform: scale(1.014, 0.98); }
+}
+
+@keyframes rig-sway-l {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(6deg); }
+}
+
+@keyframes rig-sway-r {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-6deg); }
+}
+
+@keyframes rig-blink {
+  0%, 93% { opacity: 0; }
+  94%, 97% { opacity: 1; }
+  98%, 100% { opacity: 0; }
+}
+
+@keyframes rig-blink-open {
+  0%, 93% { opacity: 1; }
+  94%, 97% { opacity: 0; }
+  98%, 100% { opacity: 1; }
+}
+
+@keyframes rig-flap {
+  from { transform: rotate(calc(var(--deg) * -1)); }
+  to { transform: rotate(var(--deg)); }
+}
+
+@keyframes rig-flicker-stretch {
+  from { scale: 1.05 0.92; }
+  to { scale: 0.95 1.08; }
+}
+
+@keyframes rig-flicker-lean {
+  from { rotate: -4deg; }
+  to { rotate: 4deg; }
+}
+
+@keyframes rig-glow {
+  from { opacity: 0.5; transform: scale(0.94); }
+  to { opacity: 1; transform: scale(1.04); }
+}
+
+@keyframes rig-wave {
+  0%, 50%, 100% { transform: rotate(0deg); }
+  58% { transform: rotate(-96deg); }
+  64% { transform: rotate(-66deg); }
+  70% { transform: rotate(-96deg); }
+  76% { transform: rotate(-66deg); }
+  82% { transform: rotate(-96deg); }
+  92% { transform: rotate(0deg); }
+}
+
+@keyframes rig-walk-top {
+  0%, 100% { transform: translateY(calc(var(--rise) * -1)) rotate(2.5deg); }
+  25%, 75% { transform: none; }
+  50% { transform: translateY(calc(var(--rise) * -1)) rotate(-2.5deg); }
+}
+
+@keyframes rig-walk-leg-l {
+  0%, 100% { transform: translateY(calc(var(--lift) * -1)) rotate(0deg); }
+  25% { transform: translateY(0) rotate(-9deg); }
+  50% { transform: translateY(0) rotate(0deg); }
+  75% { transform: translateY(0) rotate(9deg); }
+}
+
+@keyframes rig-walk-leg-r {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(0) rotate(9deg); }
+  50% { transform: translateY(calc(var(--lift) * -1)) rotate(0deg); }
+  75% { transform: translateY(0) rotate(-9deg); }
+}
+
+@keyframes rig-walk-arm {
+  0%, 100% { transform: rotate(-17deg); }
+  50% { transform: rotate(17deg); }
+}
+
+@keyframes rig-cheer-l {
+  0%, 100% { transform: rotate(0deg); }
+  25%, 72% { transform: rotate(100deg); }
+}
+
+@keyframes rig-cheer-r {
+  0%, 100% { transform: rotate(0deg); }
+  25%, 72% { transform: rotate(-100deg); }
+}
+
+@keyframes rig-dance {
+  from { transform: rotate(-7deg); }
+  to { transform: rotate(7deg); }
+}
+
+/* ---------- Footer: dusk over Spark Town ---------- */
+
+.sp-foot {
+  position: relative;
+  margin-top: 72px;
+  background: linear-gradient(180deg, #251f4d 0%, #4d3b86 26%, #b9668a 44%, #ff9f6b 56%, #ffc873 66%);
+  color: #fff;
+  overflow: hidden;
+}
+
+.sp-foot-scene {
+  position: relative;
+  height: clamp(280px, 40vw, 620px);
+}
+
+.sp-foot-stars span {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  animation: sp-twinkle 3s ease-in-out infinite;
+}
+
+/* The name goes down behind the hill like the sun. */
+.sp-foot-word {
+  position: absolute;
+  left: 50%;
+  top: 8%;
+  translate: -50% 0;
+  color: var(--s-sun);
+  font-size: clamp(110px, 28vw, 450px);
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  text-shadow: 0 0 70px rgba(255, 201, 40, 0.6);
+  animation: sp-ember 4s ease-in-out infinite alternate;
+  user-select: none;
+}
+
+.sp-foot-hill {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  border: 2.5px solid var(--s-ink);
+  border-radius: 50%;
+  background: linear-gradient(180deg, #46a363 0%, #2d7a4a 22%);
+}
+
+.sp-foot-piece,
+.sp-foot-folk,
+.sp-foot-flyer {
+  position: absolute;
+  display: block;
+  translate: -50% 0;
+}
+
+.sp-foot-piece img {
+  width: 100%;
+}
+
+.sp-foot-lamp::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 12%;
+  width: 320%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 220, 110, 0.85), rgba(255, 220, 110, 0));
+  animation: rig-glow 1.6s ease-in-out infinite alternate;
+}
+
+.sp-foot-lamp img {
+  position: relative;
+}
+
+.sp-foot-path-a { animation: sp-stroll-a 9s linear infinite alternate; }
+.sp-foot-path-b { animation: sp-stroll-b 7s linear infinite alternate; }
+
+.sp-foot-flyer {
+  width: clamp(38px, 4.6vw, 76px);
+  animation: sp-fly 12s ease-in-out infinite;
+}
+
+.sp-foot-flyer-1 { left: 31%; top: 20%; }
+.sp-foot-flyer-2 { left: 80%; top: 10%; width: clamp(44px, 5.4vw, 90px); animation-duration: 16s; animation-direction: reverse; }
+
+.sp-foot-bar {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 36px;
+  margin-top: -2px;
+  padding: 26px clamp(22px, 6vw, 96px) 36px;
+  background: #2d7a4a;
+}
+
+.sp-foot-brand {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.sp-foot-brand strong {
+  color: #fff;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.sp-foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+}
+
+.sp-foot a {
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.sp-foot a:hover {
+  color: var(--s-sun);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.sp-foot-legal {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+@keyframes sp-ember {
+  from { opacity: 0.92; text-shadow: 0 0 40px rgba(255, 201, 40, 0.4); }
+  to { opacity: 1; text-shadow: 0 0 90px rgba(255, 201, 40, 0.8); }
+}
+
+@keyframes sp-stroll-a {
+  from { translate: -50% 0; }
+  to { translate: 130% 0; }
+}
+
+@keyframes sp-stroll-b {
+  from { translate: -50% 0; }
+  to { translate: -120% 0; }
 }
 
 /* ---------- Smaller screens ---------- */
@@ -1607,8 +2028,41 @@
     display: none;
   }
 
-  .sp-peek-1 { left: 6%; }
-  .sp-peek-2 { right: 6%; }
+  .sp-peek-1 { left: 7%; }
+  .sp-peek-2 { right: 7%; }
+
+  .sp-flyer {
+    right: 8%;
+  }
+
+  .sp-nav {
+    padding-left: 10px;
+  }
+
+  .sp-brand span {
+    display: none;
+  }
+
+  .sp-nav .sp-btn-xs {
+    padding: 10px 13px;
+    font-size: 13px;
+  }
+
+  /* The scene keeps its proportions on a phone by being twice as wide as the screen. */
+  .sp-foot-scene {
+    width: 200%;
+    margin-left: -50%;
+  }
+
+  .sp-foot-word {
+    top: 12%;
+    font-size: 34vw;
+  }
+
+  .sp-foot-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 
   .sp-bubble {
     left: 66%;

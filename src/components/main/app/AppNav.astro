@@ -1,0 +1,22 @@
+---
+// AppNav.astro - The Spark page's own floating navigation (it doesn't use the site's)
+import LanguageSwitcher from "@/components/LanguageSwitcher.astro";
+import { content, type Lang } from "@/config/landing";
+
+const defaultLang: Lang = "en";
+const t = content[defaultLang].app;
+---
+
+<nav class="sp-nav" aria-label="Spark">
+  <a class="sp-brand" href="#top">
+    <img src="/images/spark/head.webp" alt="" width="160" height="164" />
+    <span>Spark</span>
+  </a>
+  <div class="sp-nav-right">
+    <LanguageSwitcher />
+    <a class="sp-btn sp-btn-ink sp-btn-xs" href="#contact">
+      <svg class="sp-bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" /></svg>
+      <span data-t="navCta">{t.navCta}</span>
+    </a>
+  </div>
+</nav>

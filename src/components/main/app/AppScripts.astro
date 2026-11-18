@@ -57,6 +57,7 @@
     if (!stage || !mascot || !bubble) return;
 
     let pokes = 0;
+    let cheering = 0;
     const say = () => {
       const lines = copy().heroLines;
       bubble.textContent = pokes === 0 ? copy().heroPoke : lines[(pokes - 1) % lines.length];
@@ -90,11 +91,17 @@
       pokes += 1;
       say();
       zap();
-      [mascot, bubble].forEach((el) => {
-        el.classList.remove("boing");
+      const rig = mascot.querySelector<HTMLElement>(".rig");
+      [mascot, bubble, rig].forEach((el) => {
+        if (!el) return;
+        const name = el === rig ? "rig-cheer" : "boing";
+        el.classList.remove(name);
         void el.offsetWidth; // restart the animation
-        el.classList.add("boing");
+        el.classList.add(name);
       });
+      // The cheer is one-off: taking the class away lets Spark's own waving carry on.
+      window.clearTimeout(cheering);
+      cheering = window.setTimeout(() => rig?.classList.remove("rig-cheer"), 950);
     });
 
     if (!reducedMotion && window.matchMedia("(pointer: fine)").matches) {
@@ -135,7 +142,8 @@
     const render = () => {
       const pickups = Math.round(hours * 16);
       const score = sparkScore(hours, pickups);
-      const next = score >= 55 ? 0 : score >= 35 ? 1 : score >= 15 ? 2 : 3;
+      // Five moods; the first two (lit and unlit) share a picture.
+      const next = score >= 80 ? 0 : score >= 60 ? 1 : score >= 35 ? 2 : score >= 15 ? 3 : 4;
       if (next !== mood) {
         mood = next;
         phone.classList.remove("wobble");
@@ -143,7 +151,7 @@
         phone.classList.add("wobble");
       }
       section.dataset.mood = String(mood);
-      states.forEach((img, i) => img.classList.toggle("on", i === mood));
+      states.forEach((img, i) => img.classList.toggle("on", i === Math.max(0, mood - 1)));
       el("sp-score").textContent = String(score);
       el("sp-score-fill").style.width = `${score}%`;
       el("sp-stat-time").textContent = duration(hours);
@@ -169,8 +177,8 @@
     const tick = (now: number) => {
       if (!auto || !visible) return;
       if (!started) started = now;
-      const phase = ((now - started) / 16000) * Math.PI * 2;
-      set(4 - 3.6 * Math.cos(phase));
+      const phase = ((now - started) / 10000) * Math.PI * 2;
+      set(3.9 - 3.4 * Math.cos(phase));
       frame = requestAnimationFrame(tick);
     };
     const stopAuto = () => {

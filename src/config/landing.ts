@@ -43,6 +43,7 @@ export interface AppContent {
   heroImageAlt: string;
   ctaPrimary: string;
   ctaSecondary: string;
+  navCta: string;
   heroPoke: string;
   heroLines: string[];
   marquee: string[];
@@ -80,6 +81,9 @@ export interface AppContent {
   ctaEyebrow: string;
   ctaH: [string, string];
   ctaSub: string;
+  footTagline: string;
+  footContact: string;
+  footBy: string;
   backToSite: string;
   legalNav: string;
   privacyLabel: string;
@@ -229,6 +233,7 @@ export const content: Record<Lang, LandingContent> = {
       heroImageAlt: "Spark, a smiling lightbulb character",
       ctaPrimary: "Get early access",
       ctaSecondary: "Watch Spark react",
+      navCta: "Get Spark",
       heroPoke: "psst, poke me",
       heroLines: [
         "Hey! That tickles.",
@@ -250,6 +255,7 @@ export const content: Record<Lang, LandingContent> = {
       moodHint: "This is a demo. In the app, Spark reads your real Screen Time.",
       moods: [
         ["Feeling bright", "Your Spark is bright today."],
+        ["Feeling good", "Your Spark is balanced today."],
         ["Feeling overwhelmed", "Let's give Spark a little breathing room."],
         ["Feeling drained", "A quiet moment will do Spark good."],
         ["Time to rest", "Time for a real break. Spark needs rest."],
@@ -293,6 +299,9 @@ export const content: Record<Lang, LandingContent> = {
       ctaEyebrow: "Early access",
       ctaH: ["Want Spark ", "on your phone?"],
       ctaSub: "Spark is in active development for iOS. Drop us a line and we'll add you to the early access list.",
+      footTagline: "Lights on. Phone down.",
+      footContact: "Contact",
+      footBy: "Made by Acadeller",
       backToSite: "← Back to Acadeller",
       legalNav: "Legal",
       privacyLabel: "Privacy Policy",
@@ -577,6 +586,7 @@ export const content: Record<Lang, LandingContent> = {
       heroImageAlt: "Spark, una bombilla sonriente",
       ctaPrimary: "Consigue acceso anticipado",
       ctaSecondary: "Mira cómo reacciona",
+      navCta: "Quiero Spark",
       heroPoke: "pst, tócame",
       heroLines: [
         "¡Eh! Que hace cosquillas.",
@@ -598,6 +608,7 @@ export const content: Record<Lang, LandingContent> = {
       moodHint: "Esto es una demo. En la app, Spark lee tu Tiempo de uso real.",
       moods: [
         ["Brillando", "Tu Spark brilla hoy."],
+        ["Con buena luz", "Tu Spark está en equilibrio hoy."],
         ["Agobiada", "Vamos a darle un respiro a Spark."],
         ["Sin energía", "Un momento tranquilo le vendrá bien a Spark."],
         ["Hora de descansar", "Toca un descanso de verdad. Spark necesita parar."],
@@ -641,6 +652,9 @@ export const content: Record<Lang, LandingContent> = {
       ctaEyebrow: "Acceso anticipado",
       ctaH: ["¿Quieres Spark ", "en tu móvil?"],
       ctaSub: "Spark está en desarrollo activo para iOS. Escríbenos y te añadimos a la lista de acceso anticipado.",
+      footTagline: "Luces encendidas. Móvil abajo.",
+      footContact: "Contacto",
+      footBy: "Hecho por Acadeller",
       backToSite: "← Volver a Acadeller",
       legalNav: "Legal",
       privacyLabel: "Política de Privacidad",

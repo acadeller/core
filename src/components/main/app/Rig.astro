@@ -1,0 +1,80 @@
+---
+// Rig.astro - One of Spark's characters built from its parts (legs, arms, body, face, wings…),
+// so it can stand, blink, wave and walk instead of being one flat picture. The motion is in
+// app-spark.scss (.rig…); `mode` picks what it does.
+import { rigs, type RigKind, type RigLimb } from "@/config/sparkRigs";
+
+export interface Props {
+  kind: RigKind;
+  /** idle: stands, breathes, blinks. wave: idle, waving now and then. walk: walks on the spot
+   *  (whoever places it moves it). fly: wings and glow only, legs hanging. */
+  mode?: "idle" | "wave" | "walk" | "fly";
+  /** Seconds to shift its clocks by, so a group doesn't move in step. */
+  offset?: number;
+  class?: string;
+  id?: string;
+}
+
+const { kind, mode = "idle", offset = 0, class: className, id } = Astro.props;
+const rig = rigs[kind];
+const [cx, cy, cw, ch] = rig.crop;
+const src = (part: string) => `/images/spark/rig/${kind}-${part}.webp`;
+const pct = (n: number) => `${+n.toFixed(3)}%`;
+
+// Where a part's box is in the cropped figure, and the point it turns about inside its own box.
+const box = (origin: [number, number], size: [number, number], pivot?: [number, number]) =>
+  [
+    `left: ${pct(((origin[0] - cx) / cw) * 100)}`,
+    `top: ${pct(((origin[1] - cy) / ch) * 100)}`,
+    `width: ${pct((size[0] / cw) * 100)}`,
+    pivot && `transform-origin: ${pct(((pivot[0] - origin[0]) / size[0]) * 100)} ${pct(((pivot[1] - origin[1]) / size[1]) * 100)}`,
+  ]
+    .filter(Boolean)
+    .join("; ");
+
+const limb = (l: RigLimb) => box(l.origin, l.size, l.joint);
+// A foot lifts 30 canvas pixels mid-step and the body rises 14 over the standing leg, as in the app.
+const leg = (l: RigLimb) => `${limb(l)}; --lift: ${pct((30 / l.size[1]) * 100)}`;
+const waist: [number, number] = [(rig.legLeft.joint[0] + rig.legRight.joint[0]) / 2, rig.legLeft.joint[1]];
+const top = [
+  `transform-origin: ${pct(((waist[0] - cx) / cw) * 100)} ${pct(((waist[1] - cy) / ch) * 100)}`,
+  `--rise: ${pct((14 / ch) * 100)}`,
+].join("; ");
+
+const extra = (e: (typeof rig.extras)[number]) =>
+  [
+    box(e.origin, e.size, e.pivot),
+    e.period && `--period: ${e.period}s`,
+    e.degrees && `--deg: ${e.mirrored ? e.degrees : -e.degrees}deg`,
+  ]
+    .filter(Boolean)
+    .join("; ");
+
+const face = box(rig.face.origin, rig.face.size);
+const lid = ([x, y, w, h]: [number, number, number, number]) =>
+  `${box([rig.face.origin[0] + x, rig.face.origin[1] + y], [w, h])}; height: ${pct((h / ch) * 100)}`;
+---
+
+<span
+  class:list={["rig", `rig-${kind}`, `rig-${mode}`, className]}
+  id={id}
+  style={`aspect-ratio: ${cw} / ${ch}; --rd: ${-offset}s`}
+  aria-hidden="true"
+>
+  <img class="rig-leg rig-leg-l" src={src("leg-left")} style={leg(rig.legLeft)} alt="" decoding="async" />
+  <img class="rig-leg rig-leg-r" src={src("leg-right")} style={leg(rig.legRight)} alt="" decoding="async" />
+  <span class="rig-top" style={top}>
+    {rig.extras.filter((e) => !e.front).map((e) => (
+      <img class={`rig-extra rig-${e.motion}`} src={src(e.part)} style={extra(e)} alt="" decoding="async" />
+    ))}
+    <img class="rig-arm rig-arm-l" src={src("arm-left")} style={limb(rig.armLeft)} alt="" decoding="async" />
+    <img class="rig-arm rig-arm-r" src={src("arm-right")} style={limb(rig.armRight)} alt="" decoding="async" />
+    <img class="rig-body" src={src("body")} style={box([0, 0], rig.canvas)} alt="" decoding="async" />
+    <img class:list={["rig-face", { "rig-face-open": rig.closedFace }]} src={src("face")} style={face} alt="" decoding="async" />
+    {rig.closedFace && <img class="rig-face rig-face-closed" src={src("face-closed")} style={face} alt="" decoding="async" />}
+    {rig.lids?.map((l) => <span class="rig-lid" style={lid(l)} />)}
+    {rig.extras.filter((e) => e.front).map((e) => (
+      <img class={`rig-extra rig-${e.motion}`} src={src(e.part)} style={extra(e)} alt="" decoding="async" />
+    ))}
+  </span>
+</span>

@@ -1,5 +1,6 @@
 ---
 // AppCTA.astro - Early-access CTA for the Acadeller Spark app page
+import Rig from "./Rig.astro";
 import { content, type Lang } from "@/config/landing";
 
 const defaultLang: Lang = "en";
@@ -19,10 +20,5 @@ const app = t.app;
     <svg class="sp-bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" /></svg>
     <span>{t.ctaMail}</span>
   </a>
-  <p class="sp-legal">
-    <a href="/app/privacy" data-t="privacyLabel">{app.privacyLabel}</a>
-    <span aria-hidden="true">·</span>
-    <a href="/app/terms" data-t="termsLabel">{app.termsLabel}</a>
-  </p>
-  <img class="sp-cta-mascot" src="/images/spark/spark.webp" alt="" width="640" height="768" loading="lazy" decoding="async" />
+  <span class="sp-cta-mascot"><Rig kind="spark" mode="wave" offset={1} /></span>
 </section>

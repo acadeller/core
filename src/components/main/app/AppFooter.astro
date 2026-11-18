@@ -1,0 +1,89 @@
+---
+// AppFooter.astro - The Spark page's footer: dusk over Spark Town, with everyone still up
+import Rig from "./Rig.astro";
+import { content, type Lang } from "@/config/landing";
+import type { RigKind } from "@/config/sparkRigs";
+
+const defaultLang: Lang = "en";
+const t = content[defaultLang];
+const app = t.app;
+const year = new Date().getFullYear();
+
+// The hill is the top of a wide ellipse. Things stand on it: `x` is % across the scene, and
+// `bottom` follows the curve so nothing floats or sinks at the sides.
+const HILL_TOP = 60; // % of the scene's height left above the crest
+const HILL_HALF_WIDTH = 85; // the ellipse's half width, % of the scene's width
+const ground = (x: number, sink = 0) => {
+  const d = Math.min(0.98, Math.abs(x - 50) / HILL_HALF_WIDTH);
+  return 100 - HILL_TOP - (100 - HILL_TOP) * (1 - Math.sqrt(1 - d * d)) - sink;
+};
+
+const pieces: { name: string; x: number; width: number; sink: number }[] = [
+  { name: "tree", x: 3, width: 11, sink: 4 },
+  { name: "windmill", x: 11, width: 12, sink: 4 },
+  { name: "cottage", x: 22, width: 13, sink: 7 },
+  { name: "lamp", x: 36, width: 4.4, sink: 3 },
+  { name: "bench", x: 64, width: 5.4, sink: 4 },
+  { name: "house", x: 80, width: 14, sink: 7 },
+  { name: "tree", x: 91, width: 10, sink: 4 },
+  { name: "tree", x: 99, width: 12, sink: 4 },
+];
+
+const folk: { kind: RigKind; x: number; width: number; mode: "idle" | "wave" | "walk"; path?: string }[] = [
+  { kind: "frog", x: 29, width: 5.4, mode: "walk", path: "a" },
+  { kind: "candle", x: 42, width: 5, mode: "idle" },
+  { kind: "spark", x: 50, width: 7.4, mode: "wave" },
+  { kind: "mushroom", x: 60, width: 5.2, mode: "walk", path: "b" },
+  { kind: "cloud", x: 69, width: 5.2, mode: "idle" },
+];
+
+const stars = Array.from({ length: 16 }, (_, i) => ({
+  left: (i * 61 + 7) % 100,
+  top: (i * 37 + 5) % 62,
+  size: 2 + (i % 3),
+  delay: (i * 0.37) % 3,
+}));
+---
+
+<footer class="sp-foot">
+  <div class="sp-foot-scene">
+    <div class="sp-foot-stars" aria-hidden="true">
+      {stars.map((s) => (
+        <span style={`left: ${s.left}%; top: ${s.top}%; width: ${s.size}px; height: ${s.size}px; animation-delay: -${s.delay}s`} />
+      ))}
+    </div>
+    <span class="sp-foot-word" aria-hidden="true">Spark</span>
+    <span class="sp-foot-flyer sp-foot-flyer-1"><Rig kind="firefly" mode="fly" /></span>
+    <span class="sp-foot-flyer sp-foot-flyer-2"><Rig kind="moth" mode="fly" offset={0.6} /></span>
+    <span class="sp-foot-hill" style={`top: ${HILL_TOP}%; width: ${HILL_HALF_WIDTH * 2}%; height: ${(100 - HILL_TOP) * 2}%`} aria-hidden="true"></span>
+    {pieces.map((p) => (
+      <span class={`sp-foot-piece sp-foot-${p.name}`} style={`left: ${p.x}%; bottom: ${ground(p.x, p.sink)}%; width: ${p.width}%`}>
+        <img src={`/images/spark/town-${p.name}.webp`} alt="" loading="lazy" decoding="async" />
+      </span>
+    ))}
+    {folk.map((f, i) => (
+      <span
+        class:list={["sp-foot-folk", f.path && `sp-foot-path-${f.path}`]}
+        style={`left: ${f.x}%; bottom: ${ground(f.x, 1.5)}%; width: ${f.width}%`}
+      >
+        <Rig kind={f.kind} mode={f.mode} offset={i * 0.7} />
+      </span>
+    ))}
+  </div>
+
+  <div class="sp-foot-bar">
+    <div class="sp-foot-brand">
+      <strong>Spark</strong>
+      <span data-t="footTagline">{app.footTagline}</span>
+    </div>
+    <nav class="sp-foot-links" aria-label="Footer">
+      <a href="/app/privacy" data-t="privacyLabel">{app.privacyLabel}</a>
+      <a href="/app/terms" data-t="termsLabel">{app.termsLabel}</a>
+      <a href={`mailto:${t.ctaMail}`} data-t="footContact">{app.footContact}</a>
+    </nav>
+    <p class="sp-foot-legal">
+      <span>© {year}</span>
+      <a href="/" data-t="footBy">{app.footBy}</a>
+    </p>
+  </div>
+</footer>
