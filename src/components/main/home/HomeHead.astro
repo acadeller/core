@@ -1,0 +1,28 @@
+---
+// HomeHead.astro - A section heading on the studio home: a small label, the title, and one
+// of Spark's neighbours standing on the rule at the far end
+import Rig from "../app/Rig.astro";
+import type { RigKind } from "@/config/sparkRigs";
+
+export interface Props {
+  /** Copy keys, from the root of the site's copy. */
+  label: string;
+  title: [string, string];
+  labelText: string;
+  titleText: [string, string];
+  friend?: RigKind;
+  wave?: boolean;
+}
+
+const { label, title, labelText, titleText, friend, wave = false } = Astro.props;
+---
+
+<div class="st-head" data-rv>
+  <div>
+    <span class="st-label" data-t={label}>{labelText}</span>
+    <h2 class="st-h2">
+      <span data-t={title[0]}>{titleText[0]}</span><span class="st-soft" data-t={title[1]}>{titleText[1]}</span>
+    </h2>
+  </div>
+  {friend && <span class="st-head-friend"><Rig kind={friend} mode={wave ? "wave" : "idle"} offset={2} /></span>}
+</div>

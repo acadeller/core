@@ -7,16 +7,22 @@ const defaultLang: Lang = "en";
 const t = content[defaultLang];
 ---
 
-<section class="sp-slab sp-cta" id="contact">
-  <div class="sp-rays sp-rays-cta" aria-hidden="true"></div>
-  <span class="sp-tag" data-rv data-t="/ctaEyebrow">{t.ctaEyebrow}</span>
-  <h2 class="sp-h2 sp-h2-xl" data-rv style="--d: .06s">
-    <span data-t="/ctaH.0">{t.ctaH[0]}</span><span data-t="/ctaH.1">{t.ctaH[1]}</span>
-  </h2>
-  <p class="sp-body" data-rv style="--d: .12s" data-t="/ctaSub">{t.ctaSub}</p>
-  <a class="sp-btn sp-btn-ink sp-btn-lg" data-rv style="--d: .18s" href={`mailto:${t.ctaMail}`}>
-    <span>{t.ctaMail}</span>
-    <svg class="sp-arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
-  </a>
-  <span class="sp-cta-mascot"><Rig kind="spark" mode="wave" offset={1} /></span>
+<section class="st-section" id="contact">
+  <div class="st-card st-contact" data-rv>
+    <div class="st-contact-copy">
+      <span class="st-label" data-t="/ctaEyebrow">{t.ctaEyebrow}</span>
+      <h2 class="st-h2">
+        <span data-t="/ctaH.0">{t.ctaH[0]}</span><span class="st-sun" data-t="/ctaH.1">{t.ctaH[1]}</span>
+      </h2>
+      <p class="st-body" data-t="/ctaSub">{t.ctaSub}</p>
+      <a class="st-btn st-btn-sun" href={`mailto:${t.ctaMail}`}>
+        <span>{t.ctaMail}</span>
+        <svg class="sp-arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </a>
+    </div>
+    <div class="st-contact-art" aria-hidden="true">
+      <span class="st-hero-glow"></span>
+      <span class="st-contact-spark"><Rig kind="spark" mode="wave" offset={1} /></span>
+    </div>
+  </div>
 </section>

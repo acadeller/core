@@ -111,7 +111,7 @@
     });
 
     if (!reducedMotion && window.matchMedia("(pointer: fine)").matches) {
-      const hero = stage.closest<HTMLElement>(".sp-hero")!;
+      const hero = stage.closest<HTMLElement>(".sp-hero") ?? stage;
       hero.addEventListener("pointermove", (event) => {
         const box = hero.getBoundingClientRect();
         hero.style.setProperty("--px", ((event.clientX - box.left) / box.width - 0.5).toFixed(3));

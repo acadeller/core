@@ -1,5 +1,6 @@
 ---
-// HomeWork.astro - Selected client work
+// HomeWork.astro - Selected client work, two cards side by side
+import HomeHead from "./HomeHead.astro";
 import { content, type Lang } from "@/config/landing";
 
 const defaultLang: Lang = "en";
@@ -10,29 +11,24 @@ const projects = [
 ] as const;
 ---
 
-<section class="sp-home-work" id="work">
-  <div class="sp-how-head">
-    <span class="sp-tag" data-rv data-t="/workNo">{t.workNo}</span>
-    <h2 class="sp-h2" data-rv style="--d: .06s">
-      <span data-t="/workH.0">{t.workH[0]}</span><span class="sp-mark" data-t="/workH.1">{t.workH[1]}</span>
-    </h2>
-  </div>
-  {projects.map(({ key, image, alt }, n) => {
-    const p = t[key];
-    return (
-      <article class={`sp-slab sp-work sp-work-${key}`} data-rv>
-        <a class="sp-work-shot" href={p.linkUrl} target="_blank" rel="noopener" tabindex="-1">
-          <img src={image} alt={alt} loading="lazy" decoding="async" />
-        </a>
-        <div class="sp-work-copy">
-          <div class="sp-work-tags">
-            <span class="sp-tag" data-t={`/${key}.tag`}>{p.tag}</span>
+<section class="st-section" id="work">
+  <HomeHead label="/workNo" labelText={t.workNo} title={["/workH.0", "/workH.1"]} titleText={t.workH} friend="mushroom" />
+  <div class="st-work">
+    {projects.map(({ key, image, alt }, n) => {
+      const p = t[key];
+      return (
+        <article class="st-card st-project" data-rv style={`--d: ${n * 0.08}s`}>
+          <a class="st-project-shot" href={p.linkUrl} target="_blank" rel="noopener" tabindex="-1">
+            <img src={image} alt={alt} loading="lazy" decoding="async" />
+          </a>
+          <div class="st-project-meta">
+            <span class="st-badge" data-t={`/${key}.tag`}>{p.tag}</span>
             <span data-t={`/${key}.type`}>{p.type}</span>
             <span>{p.year}</span>
           </div>
-          <h3 class="sp-h2">{p.title}</h3>
-          <p class="sp-body" data-t={`/${key}.desc`}>{p.desc}</p>
-          <dl class="sp-work-kv">
+          <h3 class="st-h3">{p.title}</h3>
+          <p class="st-body" data-t={`/${key}.desc`}>{p.desc}</p>
+          <dl class="st-kv">
             {p.kv.map(([k, v], i) => (
               <div>
                 <dt data-t={`/${key}.kv.${i}.0`}>{k}</dt>
@@ -40,11 +36,12 @@ const projects = [
               </div>
             ))}
           </dl>
-          <a class="sp-btn sp-btn-white sp-btn-sm" href={p.linkUrl} target="_blank" rel="noopener">
+          <a class="st-link" href={p.linkUrl} target="_blank" rel="noopener">
             <span data-t={`/${key}.link`}>{p.link}</span>
+            <svg class="sp-arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
           </a>
-        </div>
-      </article>
-    );
-  })}
+        </article>
+      );
+    })}
+  </div>
 </section>

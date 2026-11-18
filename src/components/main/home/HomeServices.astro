@@ -1,25 +1,21 @@
 ---
-// HomeServices.astro - What the studio does, as a hand of cards
+// HomeServices.astro - What the studio does, as a ruled list
+import HomeHead from "./HomeHead.astro";
 import { content, type Lang } from "@/config/landing";
 
 const defaultLang: Lang = "en";
 const t = content[defaultLang];
 ---
 
-<section class="sp-how sp-home-services" id="services">
-  <div class="sp-how-head">
-    <span class="sp-tag" data-rv data-t="/servNo">{t.servNo}</span>
-    <h2 class="sp-h2" data-rv style="--d: .06s">
-      <span data-t="/servH.0">{t.servH[0]}</span><span class="sp-mark" data-t="/servH.1">{t.servH[1]}</span>
-    </h2>
-  </div>
-  <div class="sp-services">
+<section class="st-section" id="services">
+  <HomeHead label="/servNo" labelText={t.servNo} title={["/servH.0", "/servH.1"]} titleText={t.servH} friend="candle" />
+  <div class="st-services">
     {t.services.map(([title, desc], i) => (
-      <a class={`sp-slab sp-service sp-service-${i + 1}`} href="#contact" data-rv style={`--d: ${i * 0.07}s`}>
-        <span class="sp-step-no">{i + 1}</span>
-        <h3 data-t={`/services.${i}.0`}>{title}</h3>
-        <p data-t={`/services.${i}.1`}>{desc}</p>
-        <svg class="sp-arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      <a class="st-service" href="#contact" data-rv style={`--d: ${i * 0.05}s`}>
+        <span class="st-service-no">0{i + 1}</span>
+        <h3 class="st-h3" data-t={`/services.${i}.0`}>{title}</h3>
+        <p class="st-body" data-t={`/services.${i}.1`}>{desc}</p>
+        <svg class="sp-arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
       </a>
     ))}
   </div>
