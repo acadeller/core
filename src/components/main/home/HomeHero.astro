@@ -1,44 +1,56 @@
 ---
-// HomeHero.astro - The top of the studio's home: one large serif line, then Acadeller Town
-// by day as the picture (Spark in it can be poked), then the studio in two breaths
-import TownScene from "../app/TownScene.astro";
+// HomeHero.astro - The top of the studio's home: one bold line with Spark's head set into
+// it, and under it the whole cast lined up on a rising sun, Spark in the middle (pokeable)
+import Rig from "../app/Rig.astro";
 import { content, type Lang } from "@/config/landing";
+import type { RigKind } from "@/config/sparkRigs";
 
 const defaultLang: Lang = "en";
 const t = content[defaultLang];
+
+// Either side of Spark, from the outside in. The outer pair steps aside on a phone.
+const left: [RigKind, "idle" | "wave"][] = [["cloud", "idle"], ["candle", "idle"], ["frog", "wave"]];
+const right: [RigKind, "idle" | "wave"][] = [["mushroom", "wave"], ["firefly", "idle"], ["moth", "idle"]];
 ---
 
 <header class="st-hero" id="top">
-  <span class="st-label sp-pop" style="--d: 0s">
+  <span class="st-pill sp-pop" style="--d: 0s">
     <span class="sp-pill-dot"></span>
     <span data-t="/eyebrow">{t.eyebrow}</span>
   </span>
   <h1 class="st-h1 sp-pop" style="--d: .08s">
     <span data-t="/heroLead">{t.heroLead}</span>
-    <span class="st-portrait" aria-hidden="true"><img src="/images/spark/head.webp" alt="" width="160" height="164" /></span>
-    <em data-t="/heroAccent">{t.heroAccent}</em>
+    <span class="st-dot st-dot-spark" aria-hidden="true"><img src="/images/spark/head.webp" alt="" width="160" height="164" /></span>
+    <span data-t="/heroAccent">{t.heroAccent}</span>
   </h1>
-  <div class="st-actions sp-pop" style="--d: .2s">
+  <p class="st-lead sp-pop" style="--d: .16s" data-t="/heroSub">{t.heroSub}</p>
+  <div class="st-actions sp-pop" style="--d: .24s">
     <a class="st-btn st-btn-ink" href="#contact">
       <span data-t="/cta">{t.cta}</span>
       <svg class="sp-arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
     </a>
-    <a class="st-link" href="#work">
+    <a class="st-btn st-btn-line" href="#work">
       <span data-t="/seeWork">{t.seeWork}</span>
-      <svg class="sp-arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
     </a>
+  </div>
+
+  <div class="st-cast sp-pop" id="sp-hero-stage" style="--d: .34s">
+    <span class="st-cast-sun" aria-hidden="true"></span>
+    {left.map(([kind, mode], i) => (
+      <span class={`st-cast-friend st-cast-${3 - i}`}><Rig kind={kind} mode={mode} offset={i * 1.1 + 0.4} /></span>
+    ))}
+    <div class="sp-mascot-wrap">
+      <div class="sp-bubble" id="sp-bubble" aria-live="polite">{t.app.heroPoke}</div>
+      <button class="sp-mascot" id="sp-mascot" type="button" aria-label={t.app.heroPoke} data-t-aria="heroPoke">
+        <Rig kind="spark" mode="wave" />
+      </button>
+    </div>
+    {right.map(([kind, mode], i) => (
+      <span class={`st-cast-friend st-cast-${i + 1}`}><Rig kind={kind} mode={mode} offset={i * 0.9 + 2} /></span>
+    ))}
   </div>
 </header>
 
-<div class="st-picture sp-pop" style="--d: .3s">
-  <TownScene time="day" pokeable />
-</div>
-
-<section class="st-section st-statement">
-  <p data-rv>
-    <span data-t="/home.statement.0">{t.home.statement[0]}</span><span class="st-soft" data-t="/home.statement.1">{t.home.statement[1]}</span>
-  </p>
-  <ul class="st-strip" data-rv aria-label={t.footServ} data-t-aria="/footServ">
-    {t.marquee.map((word, i) => <li data-t={`/marquee.${i}`}>{word}</li>)}
-  </ul>
-</section>
+<ul class="st-strip" aria-label={t.footServ} data-t-aria="/footServ">
+  {t.marquee.map((word, i) => <li data-t={`/marquee.${i}`}>{word}</li>)}
+</ul>

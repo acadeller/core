@@ -20,7 +20,7 @@ const neighbours: RigKind[] = ["frog", "mushroom", "firefly", "moth", "candle", 
         <span data-t="/home.sparkTag">{t.home.sparkTag}</span>
       </span>
       <h2 class="st-h2">
-        <span data-t="/home.sparkH.0">{t.home.sparkH[0]}</span><em data-t="/home.sparkH.1">{t.home.sparkH[1]}</em>
+        <span data-t="/home.sparkH.0">{t.home.sparkH[0]}</span><span class="st-soft" data-t="/home.sparkH.1">{t.home.sparkH[1]}</span>
       </h2>
       <p class="st-body" data-t="/home.sparkBody">{t.home.sparkBody}</p>
       <ul class="st-chips">
@@ -35,7 +35,7 @@ const neighbours: RigKind[] = ["frog", "mushroom", "firefly", "moth", "candle", 
       </div>
       <a class="st-neighbours" href="/app#town" aria-label="Acadeller Town">
         {neighbours.map((kind, i) => (
-          <span class="st-avatar"><Rig kind={kind} offset={i * 0.9} /></span>
+          <span class="st-dot"><Rig kind={kind} offset={i * 0.9} /></span>
         ))}
         <span class="st-neighbours-label">Acadeller Town</span>
       </a>

@@ -26,9 +26,6 @@ importers:
       '@astrojs/vue':
         specifier: ^4.0.6
         version: 4.5.3(@types/node@20.8.8)(astro@4.16.19(@types/node@20.8.8)(rollup@4.63.4)(sass@1.105.0)(typescript@5.2.2))(rollup@4.63.4)(sass@1.105.0)(vue@3.5.43(typescript@5.2.2))
-      '@fontsource-variable/fraunces':
-        specifier: ^5.3.0
-        version: 5.3.0
       astro:
         specifier: ^4.0.8
         version: 4.16.19(@types/node@20.8.8)(rollup@4.63.4)(sass@1.105.0)(typescript@5.2.2)
@@ -523,9 +520,6 @@ packages:
   '@eslint/js@8.57.1':
     resolution: {integrity: sha512-d9zaMRSTIKDLhctzH12MtXvJKSSUhaHcjV+2Z+GK+EEY7XKpP5yR4x+N3TAcHTcu963nIr+TMcCb4DBCYX1z6Q==}
     engines: {node: ^12.22.0 || ^14.17.0 || >=16.0.0}
-
-  '@fontsource-variable/fraunces@5.3.0':
-    resolution: {integrity: sha512-9BYGySn4AHEJdgp9Z28tQ3X+laJMEOITXkQarZXeloWQZDq5oOvXJ3kDA8c7MGIfpogIaZfjrQBqmda8POOCKA==}
 
   '@hapi/hoek@9.3.0':
     resolution: {integrity: sha512-/c6rf4UJlmHlC9b5BaNvzAcFv7HZ2QHaV0D4/HNlBdvFnvQq8RI4kYdhyPCl7Xj+oWvTWQ8ujhqS53LIgAe6KQ==}
@@ -3790,8 +3784,6 @@ snapshots:
       - supports-color
 
   '@eslint/js@8.57.1': {}
-
-  '@fontsource-variable/fraunces@5.3.0': {}
 
   '@hapi/hoek@9.3.0': {}
 

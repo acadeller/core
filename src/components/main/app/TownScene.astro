@@ -1,21 +1,15 @@
 ---
-// TownScene.astro - Acadeller Town on its hillside, as one illustration: by day (the top of
-// the studio's home page) or at dusk with a name setting behind the hill (the footers).
+// TownScene.astro - Acadeller Town on its hillside at dusk, as one illustration, with a name
+// setting behind the hill (the footers).
 import Rig from "./Rig.astro";
-import { content, type Lang } from "@/config/landing";
 import type { RigKind } from "@/config/sparkRigs";
 
 export interface Props {
-  time: "day" | "dusk";
   /** The name that goes down behind the hill. */
-  word?: string;
-  /** Spark can be poked: it jumps, throws sparks and answers back (AppScripts.astro). */
-  pokeable?: boolean;
+  word: string;
 }
 
-const { time, word, pokeable = false } = Astro.props;
-const defaultLang: Lang = "en";
-const t = content[defaultLang].app;
+const { word } = Astro.props;
 
 // The Town's art is drawn from above (isometric), so it only looks at home on ground that's
 // also seen from above. The hill is a tall slope filling most of the scene, and everything
@@ -82,16 +76,13 @@ const stars = Array.from({ length: 18 }, (_, i) => ({
 }));
 ---
 
-<div class:list={["sp-foot-scene", `sp-scene-${time}`]} id={pokeable ? "sp-hero-stage" : undefined}>
-  {time === "dusk" && (
-    <div class="sp-foot-stars" aria-hidden="true">
-      {stars.map((s) => (
-        <span style={`left: ${s.left}%; top: ${s.top}%; width: ${s.size}px; height: ${s.size}px; animation-delay: -${s.delay}s`} />
-      ))}
-    </div>
-  )}
-  {time === "day" && <span class="sp-scene-sun" aria-hidden="true"></span>}
-  {word && <span class="sp-foot-word" aria-hidden="true">{word}</span>}
+<div class="sp-foot-scene">
+  <div class="sp-foot-stars" aria-hidden="true">
+    {stars.map((s) => (
+      <span style={`left: ${s.left}%; top: ${s.top}%; width: ${s.size}px; height: ${s.size}px; animation-delay: -${s.delay}s`} />
+    ))}
+  </div>
+  <span class="sp-foot-word" aria-hidden="true">{word}</span>
   <span class="sp-foot-flyer sp-foot-flyer-1"><Rig kind="firefly" mode="fly" /></span>
   <span class="sp-foot-flyer sp-foot-flyer-2"><Rig kind="moth" mode="fly" offset={0.6} /></span>
   <span class="sp-foot-hill" style={`top: ${CREST}%; width: ${HALF_WIDTH * 2}%; height: ${(100 - CREST) * 2}%`} aria-hidden="true"></span>
@@ -108,16 +99,7 @@ const stars = Array.from({ length: 18 }, (_, i) => ({
       class:list={["sp-foot-folk", f.path && `sp-foot-path-${f.path}`]}
       style={`left: ${f.x}%; top: ${f.y}%; width: ${f.width.toFixed(2)}%; z-index: ${Math.round(f.y * 10) + 2}`}
     >
-      {pokeable && f.kind === "spark" ? (
-        <Fragment>
-          <div class="sp-bubble" id="sp-bubble" aria-live="polite">{t.heroPoke}</div>
-          <button class="sp-mascot" id="sp-mascot" type="button" aria-label={t.heroPoke} data-t-aria="heroPoke">
-            <Rig kind="spark" mode="wave" />
-          </button>
-        </Fragment>
-      ) : (
-        <Rig kind={f.kind} mode={f.mode} offset={i * 0.7} />
-      )}
+      <Rig kind={f.kind} mode={f.mode} offset={i * 0.7} />
     </span>
   ))}
 </div>
