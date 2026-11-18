@@ -1,6 +1,7 @@
 ---
 // HomeProcess.astro - How the studio works, in four steps
 import HomeHead from "./HomeHead.astro";
+import HomeFriend from "./HomeFriend.astro";
 import { content, type Lang } from "@/config/landing";
 
 const defaultLang: Lang = "en";
@@ -8,7 +9,9 @@ const t = content[defaultLang];
 ---
 
 <section class="st-section" id="process">
-  <HomeHead label="/procNo" labelText={t.procNo} title={["/procH.0", "/procH.1"]} titleText={t.procH} friend="cloud" wave />
+  <HomeHead label="/procNo" labelText={t.procNo} title={["/procH.0", "/procH.1"]} titleText={t.procH} />
+  <div class="st-with-friend st-with-friend-left">
+  <HomeFriend kind="frog" />
   <div class="st-process">
     {t.process.map(([, title, desc], i) => (
       <article class="st-step" data-rv style={`--d: ${i * 0.07}s`}>
@@ -17,5 +20,6 @@ const t = content[defaultLang];
         <p class="st-body" data-t={`/process.${i}.2`}>{desc}</p>
       </article>
     ))}
+  </div>
   </div>
 </section>

@@ -1,0 +1,124 @@
+---
+// TownScene.astro - Acadeller Town on its hillside, as one illustration: by day (the top of
+// the studio's home page) or at dusk with a name setting behind the hill (the footers).
+import Rig from "./Rig.astro";
+import { content, type Lang } from "@/config/landing";
+import type { RigKind } from "@/config/sparkRigs";
+
+export interface Props {
+  time: "day" | "dusk";
+  /** The name that goes down behind the hill. */
+  word?: string;
+  /** Spark can be poked: it jumps, throws sparks and answers back (AppScripts.astro). */
+  pokeable?: boolean;
+}
+
+const { time, word, pokeable = false } = Astro.props;
+const defaultLang: Lang = "en";
+const t = content[defaultLang].app;
+
+// The Town's art is drawn from above (isometric), so it only looks at home on ground that's
+// also seen from above. The hill is a tall slope filling most of the scene, and everything
+// stands ON it at its own depth rather than along the skyline: `x` and `y` are where a thing
+// touches the ground, in % of the scene, and things further down the slope are nearer, so
+// they're drawn larger and in front.
+const CREST = 34; // % of the scene's height above the top of the hill, at its middle
+const HALF_WIDTH = 92; // the hill ellipse's half width, % of the scene's width
+/** The skyline at `x`: nothing may stand above it. */
+const skyline = (x: number) => {
+  const d = Math.min(0.98, Math.abs(x - 50) / HALF_WIDTH);
+  return CREST + (100 - CREST) * (1 - Math.sqrt(1 - d * d));
+};
+/** How much nearer than the skyline's middle: 0 there, 1 at the bottom of the scene. */
+const near = (y: number) => Math.max(0, (y - CREST) / (100 - CREST));
+const scale = (y: number) => 0.8 + 0.75 * near(y);
+
+// name, x, y, width at the skyline (% of the scene's width), and how much of the image's
+// height is above the point where it touches the ground.
+const things: [string, number, number, number, number][] = [
+  ["tree", 5, 49, 9.5, 88],
+  ["windmill", 15, 50, 10.5, 82],
+  ["tree", 26, 43, 8, 88],
+  ["cottage", 35, 50, 11.5, 72],
+  ["lamp", 44.5, 46, 3.6, 90],
+  ["bench", 57, 46, 4.6, 74],
+  ["house", 68, 51, 12, 74],
+  ["tree", 80, 45, 8, 88],
+  ["tree", 93, 51, 9.5, 88],
+  ["hay-bale", 9, 65, 4.4, 74],
+  ["scarecrow", 22, 66, 3.8, 86],
+  ["pumpkins", 31, 71, 5, 70],
+  ["well", 43, 63, 4.2, 84],
+  ["stall", 60, 67, 5.6, 82],
+  ["flower-bed", 74, 70, 5, 70],
+  ["tree", 89, 70, 8.5, 88],
+  ["tree", 3, 87, 8.5, 88],
+  ["flower-bed", 16, 85, 5, 70],
+  ["bench", 37, 83, 4.6, 74],
+  ["lamp", 52, 81, 3.6, 90],
+  ["pumpkins", 66, 87, 5, 70],
+  ["hay-bale", 81, 86, 4.4, 74],
+];
+
+const scene = things.map(([name, x, y, width, anchor]) => {
+  if (y < skyline(x)) throw new Error(`Footer: the ${name} at ${x},${y} is above the skyline (${skyline(x).toFixed(1)})`);
+  return { name, x, y, width: width * scale(y), anchor, glow: name === "lamp" };
+});
+
+const folk: { kind: RigKind; x: number; y: number; width: number; mode: "idle" | "wave" | "walk"; path?: string }[] = [
+  { kind: "spark", x: 50, y: 48, width: 5.4, mode: "wave" },
+  { kind: "frog", x: 27, y: 58, width: 3.8, mode: "walk", path: "a" },
+  { kind: "mushroom", x: 71, y: 60, width: 3.8, mode: "walk", path: "b" },
+  { kind: "candle", x: 50, y: 70, width: 3.8, mode: "idle" },
+  { kind: "cloud", x: 41, y: 84, width: 3.8, mode: "wave" },
+];
+const people = folk.map((f) => ({ ...f, width: f.width * scale(f.y) }));
+
+const stars = Array.from({ length: 18 }, (_, i) => ({
+  left: (i * 61 + 7) % 100,
+  top: (i * 37 + 5) % 30,
+  size: 2 + (i % 3),
+  delay: (i * 0.37) % 3,
+}));
+---
+
+<div class:list={["sp-foot-scene", `sp-scene-${time}`]} id={pokeable ? "sp-hero-stage" : undefined}>
+  {time === "dusk" && (
+    <div class="sp-foot-stars" aria-hidden="true">
+      {stars.map((s) => (
+        <span style={`left: ${s.left}%; top: ${s.top}%; width: ${s.size}px; height: ${s.size}px; animation-delay: -${s.delay}s`} />
+      ))}
+    </div>
+  )}
+  {time === "day" && <span class="sp-scene-sun" aria-hidden="true"></span>}
+  {word && <span class="sp-foot-word" aria-hidden="true">{word}</span>}
+  <span class="sp-foot-flyer sp-foot-flyer-1"><Rig kind="firefly" mode="fly" /></span>
+  <span class="sp-foot-flyer sp-foot-flyer-2"><Rig kind="moth" mode="fly" offset={0.6} /></span>
+  <span class="sp-foot-hill" style={`top: ${CREST}%; width: ${HALF_WIDTH * 2}%; height: ${(100 - CREST) * 2}%`} aria-hidden="true"></span>
+  {scene.map((p) => (
+    <span
+      class:list={["sp-foot-piece", { "sp-foot-lamp": p.glow }]}
+      style={`left: ${p.x}%; top: ${p.y}%; width: ${p.width.toFixed(2)}%; z-index: ${Math.round(p.y * 10)}; --a: -${p.anchor}%`}
+    >
+      <img src={`/images/spark/town-${p.name}.webp`} alt="" loading="lazy" decoding="async" />
+    </span>
+  ))}
+  {people.map((f, i) => (
+    <span
+      class:list={["sp-foot-folk", f.path && `sp-foot-path-${f.path}`]}
+      style={`left: ${f.x}%; top: ${f.y}%; width: ${f.width.toFixed(2)}%; z-index: ${Math.round(f.y * 10) + 2}`}
+    >
+      {pokeable && f.kind === "spark" ? (
+        <Fragment>
+          <div class="sp-bubble" id="sp-bubble" aria-live="polite">{t.heroPoke}</div>
+          <button class="sp-mascot" id="sp-mascot" type="button" aria-label={t.heroPoke} data-t-aria="heroPoke">
+            <Rig kind="spark" mode="wave" />
+          </button>
+        </Fragment>
+      ) : (
+        <Rig kind={f.kind} mode={f.mode} offset={i * 0.7} />
+      )}
+    </span>
+  ))}
+</div>
+

@@ -1,6 +1,7 @@
 ---
-// HomeServices.astro - What the studio does, as a ruled list
+// HomeServices.astro - What the studio does, as a ruled list with a neighbour keeping it company
 import HomeHead from "./HomeHead.astro";
+import HomeFriend from "./HomeFriend.astro";
 import { content, type Lang } from "@/config/landing";
 
 const defaultLang: Lang = "en";
@@ -8,7 +9,8 @@ const t = content[defaultLang];
 ---
 
 <section class="st-section" id="services">
-  <HomeHead label="/servNo" labelText={t.servNo} title={["/servH.0", "/servH.1"]} titleText={t.servH} friend="candle" />
+  <HomeHead label="/servNo" labelText={t.servNo} title={["/servH.0", "/servH.1"]} titleText={t.servH} />
+  <div class="st-with-friend">
   <div class="st-services">
     {t.services.map(([title, desc], i) => (
       <a class="st-service" href="#contact" data-rv style={`--d: ${i * 0.05}s`}>
@@ -18,5 +20,7 @@ const t = content[defaultLang];
         <svg class="sp-arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
       </a>
     ))}
+  </div>
+  <HomeFriend kind="mushroom" wave />
   </div>
 </section>

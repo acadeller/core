@@ -1,0 +1,23 @@
+---
+// HomeFriend.astro - One of Spark's neighbours standing beside a section, large, on its own
+// patch of ground and with its name on a tag: part of the page's cast, not a decoration
+import Rig from "../app/Rig.astro";
+import { content, type Lang } from "@/config/landing";
+import type { RigKind } from "@/config/sparkRigs";
+
+export interface Props {
+  kind: Exclude<RigKind, "spark">;
+  wave?: boolean;
+}
+
+const { kind, wave = false } = Astro.props;
+const defaultLang: Lang = "en";
+// The names are in the app's copy, in this order.
+const order = ["frog", "mushroom", "firefly", "moth", "candle", "cloud"];
+const index = order.indexOf(kind);
+---
+
+<figure class="st-friend" data-rv>
+  <span class="st-friend-figure"><Rig kind={kind} mode={wave ? "wave" : "idle"} offset={1.4} /></span>
+  <figcaption data-t={`neighbours.${index}`}>{content[defaultLang].app.neighbours[index]}</figcaption>
+</figure>

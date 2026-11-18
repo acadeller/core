@@ -12,7 +12,7 @@ const t = content[defaultLang];
     <div class="st-contact-copy">
       <span class="st-label" data-t="/ctaEyebrow">{t.ctaEyebrow}</span>
       <h2 class="st-h2">
-        <span data-t="/ctaH.0">{t.ctaH[0]}</span><span class="st-sun" data-t="/ctaH.1">{t.ctaH[1]}</span>
+        <span data-t="/ctaH.0">{t.ctaH[0]}</span><em class="st-sun" data-t="/ctaH.1">{t.ctaH[1]}</em>
       </h2>
       <p class="st-body" data-t="/ctaSub">{t.ctaSub}</p>
       <a class="st-btn st-btn-sun" href={`mailto:${t.ctaMail}`}>
@@ -21,7 +21,7 @@ const t = content[defaultLang];
       </a>
     </div>
     <div class="st-contact-art" aria-hidden="true">
-      <span class="st-hero-glow"></span>
+      <span class="st-contact-glow"></span>
       <span class="st-contact-spark"><Rig kind="spark" mode="wave" offset={1} /></span>
     </div>
   </div>
