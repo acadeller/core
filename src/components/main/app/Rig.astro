@@ -51,6 +51,14 @@ const extra = (e: (typeof rig.extras)[number]) =>
     .filter(Boolean)
     .join("; ");
 
+// A drawn arm (see `drawnArms`): a bar hanging from its shoulder, which is also where it turns.
+const arms = rig.drawnArms;
+const drawnBox = arms && { width: arms.radius * 2, height: arms.length + arms.radius * 2 };
+const drawn = (shoulder: [number, number], lean: number) =>
+  arms && drawnBox
+    ? `${box([shoulder[0] - arms.radius, shoulder[1] - arms.radius], [drawnBox.width, drawnBox.height], shoulder)}; rotate: ${lean}deg`
+    : "";
+
 const face = box(rig.face.origin, rig.face.size);
 const lid = ([x, y, w, h]: [number, number, number, number]) =>
   `${box([rig.face.origin[0] + x, rig.face.origin[1] + y], [w, h])}; height: ${pct((h / ch) * 100)}`;
@@ -68,8 +76,24 @@ const lid = ([x, y, w, h]: [number, number, number, number]) =>
     {rig.extras.filter((e) => !e.front).map((e) => (
       <img class={`rig-extra rig-${e.motion}`} src={src(e.part)} style={extra(e)} alt="" decoding="async" />
     ))}
-    <img class="rig-arm rig-arm-l" src={src("arm-left")} style={limb(rig.armLeft)} alt="" decoding="async" />
-    <img class="rig-arm rig-arm-r" src={src("arm-right")} style={limb(rig.armRight)} alt="" decoding="async" />
+    {arms && drawnBox ? (
+      ["l", "r"].map((side) => (
+        <span
+          class={`rig-arm rig-arm-${side} rig-arm-drawn`}
+          style={side === "l" ? drawn(arms.left, arms.lean) : drawn(arms.right, -arms.lean)}
+        >
+          <svg viewBox={`0 0 ${drawnBox.width} ${drawnBox.height}`}>
+            <rect x="9" y="9" width={drawnBox.width - 18} height={drawnBox.height - 18} rx={arms.radius - 9} />
+            <ellipse cx={side === "l" ? drawnBox.width * 0.4 : drawnBox.width * 0.6} cy={drawnBox.height * 0.64} rx="13" ry="42" />
+          </svg>
+        </span>
+      ))
+    ) : (
+      <Fragment>
+        <img class="rig-arm rig-arm-l" src={src("arm-left")} style={limb(rig.armLeft)} alt="" decoding="async" />
+        <img class="rig-arm rig-arm-r" src={src("arm-right")} style={limb(rig.armRight)} alt="" decoding="async" />
+      </Fragment>
+    )}
     <img class="rig-body" src={src("body")} style={box([0, 0], rig.canvas)} alt="" decoding="async" />
     <img class:list={["rig-face", { "rig-face-open": rig.closedFace }]} src={src("face")} style={face} alt="" decoding="async" />
     {rig.closedFace && <img class="rig-face rig-face-closed" src={src("face-closed")} style={face} alt="" decoding="async" />}

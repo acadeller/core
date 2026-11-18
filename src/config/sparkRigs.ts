@@ -37,6 +37,9 @@ export interface Rig {
   face: { origin: Point; size: Size };
   /** There's a `face-closed` image for blinking. */
   closedFace: boolean;
+  /** Arms drawn here instead of taken from the arm images: a rounded bar from each shoulder,
+   *  `length` between its end centres, `radius` thick, leaning `lean` degrees outward at rest. */
+  drawnArms?: { left: Point; right: Point; length: number; radius: number; lean: number };
   /** Eyelids drawn over the face where there's no closed face: [x, y, width, height] in the face image. */
   lids?: [number, number, number, number][];
   armLeft: RigLimb;
@@ -82,12 +85,14 @@ export const rigs: Record<RigKind, Rig> = {
       [4, 6, 190, 236],
       [289, 0, 186, 240],
     ],
-    // Spark's arms were cut out of a finished drawing: they have no shoulder, just a ragged
-    // end where the body was. The app only swings them a little, about [398, 742] and
-    // [845, 743]. Here they also lift, so they turn about a point well inside the body
-    // instead, and the ragged end stays behind it whatever the angle.
-    armLeft: { origin: [270, 712], joint: [447, 772], size: [203, 262] },
-    armRight: { origin: [776, 713], joint: [796, 772], size: [202, 261] },
+    armLeft: { origin: [270, 712], joint: [398, 742], size: [203, 262] },
+    armRight: { origin: [776, 713], joint: [845, 743], size: [202, 261] },
+    // Spark's arm images were cut out of a finished drawing: they have no shoulder, just a
+    // ragged end where the body was. That's fine for the app, which only swings them a
+    // little, but here Spark waves and cheers, and a lifted arm showed the cut, or came up
+    // short when the cut was hidden. So the site draws Spark's arms itself, measured from
+    // those images (place, size, colours), with a round shoulder that can turn any way.
+    drawnArms: { left: [369, 753], right: [876, 753], length: 159, radius: 60, lean: 12.7 },
     legLeft: { origin: [412, 916], joint: [540, 1004], size: [192, 255] },
     legRight: { origin: [644, 915], joint: [709, 1004], size: [192, 256] },
     extras: [],

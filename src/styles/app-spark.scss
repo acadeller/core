@@ -1928,9 +1928,32 @@ a:hover > .sp-arrow {
 
 .spark .rig img,
 .rig-top,
-.rig-lid {
+.rig-lid,
+.rig-arm-drawn {
   position: absolute;
   max-width: none;
+}
+
+/* Spark's arms, drawn rather than cut from the artwork (see sparkRigs.ts): the fill, outline
+   and highlight are the artwork's own colours. */
+.rig-arm-drawn {
+  display: block;
+}
+
+.rig-arm-drawn svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.rig-arm-drawn rect {
+  fill: #fcd727;
+  stroke: #f29802;
+  stroke-width: 18;
+}
+
+.rig-arm-drawn ellipse {
+  fill: #fde268;
 }
 
 .rig-top {
@@ -1978,8 +2001,8 @@ a:hover > .sp-arrow {
   animation: rig-glow calc(var(--period) / 2) ease-in-out infinite alternate;
 }
 
-/* An arm hangs down and out from the shoulder and is drawn behind the body, so "up" stops
-   about a quarter turn out: any further and it's hidden behind the body. */
+/* An arm hangs down and out from the shoulder and is drawn behind the body, so "up" is a
+   little past a quarter turn: much further and the hand goes behind the body. */
 .rig-wave .rig-arm-r {
   animation: rig-wave 6.4s ease-in-out var(--rd, 0s) infinite;
 }
@@ -2084,10 +2107,10 @@ a:hover > .sp-arrow {
 
 @keyframes rig-wave {
   0%, 56%, 100% { transform: rotate(0deg); }
-  63% { transform: rotate(-84deg); }
-  69% { transform: rotate(-58deg); }
-  75% { transform: rotate(-84deg); }
-  81% { transform: rotate(-58deg); }
+  63% { transform: rotate(-112deg); }
+  69% { transform: rotate(-82deg); }
+  75% { transform: rotate(-112deg); }
+  81% { transform: rotate(-82deg); }
   92% { transform: rotate(0deg); }
 }
 
@@ -2150,12 +2173,12 @@ a:hover > .sp-arrow {
 
 @keyframes rig-cheer-l {
   0%, 100% { transform: rotate(0deg); }
-  25%, 72% { transform: rotate(100deg); }
+  25%, 72% { transform: rotate(125deg); }
 }
 
 @keyframes rig-cheer-r {
   0%, 100% { transform: rotate(0deg); }
-  25%, 72% { transform: rotate(-100deg); }
+  25%, 72% { transform: rotate(-125deg); }
 }
 
 @keyframes rig-dance {
