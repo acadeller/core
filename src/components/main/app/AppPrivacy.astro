@@ -2,59 +2,28 @@
 // AppPrivacy.astro - On-device privacy highlights for the Acadeller Spark app page
 import { content, type Lang } from "@/config/landing";
 
-const defaultLang: Lang = 'en';
+const defaultLang: Lang = "en";
 const t = content[defaultLang].app;
 ---
 
-<section class="landing-section" id="privacy">
-  <div class="section-head">
-    <span class="section-no"><span class="bar"></span><span data-i18n="appPrivNo">{t.privacyNo}</span></span>
-    <h2 class="section-title">
-      <span data-i18n="appPrivH0">{t.privacyH[0]}</span><span class="accent" data-i18n="appPrivH1">{t.privacyH[1]}</span>
+<section class="sp-slab sp-privacy" id="privacy">
+  <div class="sp-privacy-head">
+    <span class="sp-tag" data-rv data-t="privacyKicker">{t.privacyKicker}</span>
+    <h2 class="sp-h2" data-rv style="--d: .06s">
+      <span data-t="privacyH.0">{t.privacyH[0]}</span><span class="sp-mark" data-t="privacyH.1">{t.privacyH[1]}</span>
     </h2>
   </div>
-  <div class="app-privacy-grid" id="app-privacy-grid">
-    {t.privacyPoints.map(([title, desc]) => (
-      <div class="app-privacy-point">
-        <h3>{title}</h3>
-        <p>{desc}</p>
+  <div class="sp-privacy-grid">
+    {t.privacyPoints.map(([title, desc], i) => (
+      <div class="sp-privacy-point" data-rv style={`--d: ${i * 0.08}s`}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3zm-1.2 13.6-3.4-3.4 1.4-1.4 2 2 4.4-4.4 1.4 1.4-5.8 5.8z" /></svg>
+        <h3 data-t={`privacyPoints.${i}.0`}>{title}</h3>
+        <p data-t={`privacyPoints.${i}.1`}>{desc}</p>
       </div>
     ))}
   </div>
-  <p class="app-privacy-more">
-    <a href="/app/privacy" data-i18n="appPrivMore">{t.privacyLabel}</a>
+  <p class="sp-privacy-more" data-rv>
+    <a href="/app/privacy" data-t="privacyLabel">{t.privacyLabel}</a>
   </p>
+  <img class="sp-privacy-peek" src="/images/spark/resident-spark.webp" alt="" width="320" height="322" loading="lazy" decoding="async" />
 </section>
-
-<script>
-  import { content, type Lang } from "@/config/landing";
-
-  function updateAppPrivacyText() {
-    const lang = (window.getCurrentLang?.() || 'en') as Lang;
-    const t = content[lang].app;
-
-    const set = (key: string, value: string) => {
-      const el = document.querySelector(`[data-i18n="${key}"]`);
-      if (el) el.textContent = value;
-    };
-
-    set('appPrivNo', t.privacyNo);
-    set('appPrivH0', t.privacyH[0]);
-    set('appPrivH1', t.privacyH[1]);
-    set('appPrivMore', t.privacyLabel);
-
-    const grid = document.getElementById('app-privacy-grid');
-    if (grid) {
-      grid.innerHTML = t.privacyPoints.map(([title, desc]) => `
-        <div class="app-privacy-point">
-          <h3>${title}</h3>
-          <p>${desc}</p>
-        </div>
-      `).join('');
-    }
-  }
-
-  window.addEventListener('langchange', updateAppPrivacyText);
-  document.addEventListener('DOMContentLoaded', updateAppPrivacyText);
-  document.addEventListener('astro:page-load', updateAppPrivacyText);
-</script>

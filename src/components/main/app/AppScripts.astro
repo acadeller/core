@@ -1,0 +1,283 @@
+---
+// AppScripts.astro - Language, scroll reveals and the interactive bits of the Spark app page
+---
+
+<script>
+  import { content, type Lang } from "@/config/landing";
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const getLang = () => ((window as any).getCurrentLang?.() || "en") as Lang;
+  const copy = () => content[getLang()].app;
+  const resolve = (path: string): unknown =>
+    path.split(".").reduce<any>((value, key) => (value == null ? value : value[key]), copy());
+
+  // Everything the current page instance set going, so a view-transition away can stop it.
+  let teardown: (() => void)[] = [];
+  // Re-renders whatever JS wrote in the current language (bubble, mood labels).
+  let rerender: (() => void)[] = [];
+
+  function applyLang() {
+    const root = document.getElementById("spark");
+    if (!root) return;
+    root.querySelectorAll<HTMLElement>("[data-t]").forEach((el) => {
+      const value = resolve(el.dataset.t!);
+      if (typeof value === "string") el.textContent = value;
+    });
+    root.querySelectorAll<HTMLElement>("[data-t-alt]").forEach((el) => {
+      const value = resolve(el.dataset.tAlt!);
+      if (typeof value === "string") el.setAttribute("alt", value);
+    });
+    root.querySelectorAll<HTMLElement>("[data-t-aria]").forEach((el) => {
+      const value = resolve(el.dataset.tAria!);
+      if (typeof value === "string") el.setAttribute("aria-label", value);
+    });
+    rerender.forEach((fn) => fn());
+  }
+
+  function initReveal(root: HTMLElement) {
+    const targets = root.querySelectorAll<HTMLElement>("[data-rv], [data-rv-stage]");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("in");
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.18, rootMargin: "0px 0px -6% 0px" },
+    );
+    targets.forEach((el) => observer.observe(el));
+    teardown.push(() => observer.disconnect());
+  }
+
+  function initHero(root: HTMLElement) {
+    const stage = root.querySelector<HTMLElement>("#sp-hero-stage");
+    const mascot = root.querySelector<HTMLElement>("#sp-mascot");
+    const bubble = root.querySelector<HTMLElement>("#sp-bubble");
+    if (!stage || !mascot || !bubble) return;
+
+    let pokes = 0;
+    const say = () => {
+      const lines = copy().heroLines;
+      bubble.textContent = pokes === 0 ? copy().heroPoke : lines[(pokes - 1) % lines.length];
+    };
+    rerender.push(say);
+
+    const zap = () => {
+      if (reducedMotion) return;
+      for (let i = 0; i < 14; i++) {
+        const spark = document.createElement("span");
+        spark.className = "sp-zap";
+        stage.appendChild(spark);
+        const angle = (Math.PI * 2 * i) / 14 + Math.random() * 0.4;
+        const reach = 120 + Math.random() * 120;
+        spark
+          .animate(
+            [
+              { transform: "translate(-50%, -50%) scale(0.4)", opacity: 1 },
+              {
+                transform: `translate(calc(-50% + ${Math.cos(angle) * reach}px), calc(-50% + ${Math.sin(angle) * reach}px)) scale(${0.6 + Math.random()}) rotate(${Math.random() * 360}deg)`,
+                opacity: 0,
+              },
+            ],
+            { duration: 650 + Math.random() * 350, easing: "cubic-bezier(.15,.8,.3,1)" },
+          )
+          .finished.then(() => spark.remove());
+      }
+    };
+
+    mascot.addEventListener("click", () => {
+      pokes += 1;
+      say();
+      zap();
+      [mascot, bubble].forEach((el) => {
+        el.classList.remove("boing");
+        void el.offsetWidth; // restart the animation
+        el.classList.add("boing");
+      });
+    });
+
+    if (!reducedMotion && window.matchMedia("(pointer: fine)").matches) {
+      const hero = stage.closest<HTMLElement>(".sp-hero")!;
+      hero.addEventListener("pointermove", (event) => {
+        const box = hero.getBoundingClientRect();
+        hero.style.setProperty("--px", ((event.clientX - box.left) / box.width - 0.5).toFixed(3));
+        hero.style.setProperty("--py", ((event.clientY - box.top) / box.height - 0.5).toFixed(3));
+      });
+    }
+  }
+
+  // The app's own formula (SparkUsageScore), except that the time penalty isn't capped here,
+  // so the far end of the slider can show a burned-out Spark.
+  function sparkScore(hours: number, pickups: number) {
+    const timePenalty = (Math.max(0, hours * 60 - 120) / 240) * 60;
+    const pickupPenalty = Math.min(25, (pickups / 100) * 25);
+    return Math.max(0, Math.min(100, Math.round(100 - timePenalty - pickupPenalty)));
+  }
+
+  function initMood(root: HTMLElement) {
+    const section = root.querySelector<HTMLElement>("#mood");
+    const range = root.querySelector<HTMLInputElement>("#sp-range");
+    const chargeBtn = root.querySelector<HTMLElement>("#sp-charge-btn");
+    const phone = root.querySelector<HTMLElement>("#sp-phone");
+    if (!section || !range || !chargeBtn || !phone) return;
+
+    const el = (id: string) => root.querySelector<HTMLElement>(`#${id}`)!;
+    const states = root.querySelectorAll<HTMLElement>(".sp-state");
+    let hours = Number(range.value);
+    let mood = 0;
+
+    const duration = (h: number) => {
+      const minutes = Math.round(h * 60);
+      return `${Math.floor(minutes / 60)}h ${String(minutes % 60).padStart(2, "0")}m`;
+    };
+
+    const render = () => {
+      const pickups = Math.round(hours * 16);
+      const score = sparkScore(hours, pickups);
+      const next = score >= 55 ? 0 : score >= 35 ? 1 : score >= 15 ? 2 : 3;
+      if (next !== mood) {
+        mood = next;
+        phone.classList.remove("wobble");
+        void phone.offsetWidth;
+        phone.classList.add("wobble");
+      }
+      section.dataset.mood = String(mood);
+      states.forEach((img, i) => img.classList.toggle("on", i === mood));
+      el("sp-score").textContent = String(score);
+      el("sp-score-fill").style.width = `${score}%`;
+      el("sp-stat-time").textContent = duration(hours);
+      el("sp-range-out").textContent = duration(hours);
+      el("sp-stat-pickups").textContent = String(pickups);
+      el("sp-mood-title").textContent = copy().moods[mood][0];
+      el("sp-mood-msg").textContent = copy().moods[mood][1];
+      range.style.setProperty("--fill", `${(hours / Number(range.max)) * 100}%`);
+    };
+    rerender.push(render);
+
+    const set = (value: number) => {
+      hours = Math.max(0, Math.min(Number(range.max), value));
+      range.value = String(hours);
+      render();
+    };
+
+    // Until someone touches the slider, the day plays itself while the section is on screen.
+    let auto = !reducedMotion;
+    let visible = false;
+    let frame = 0;
+    let started = 0;
+    const tick = (now: number) => {
+      if (!auto || !visible) return;
+      if (!started) started = now;
+      const phase = ((now - started) / 16000) * Math.PI * 2;
+      set(4 - 3.6 * Math.cos(phase));
+      frame = requestAnimationFrame(tick);
+    };
+    const stopAuto = () => {
+      auto = false;
+      cancelAnimationFrame(frame);
+    };
+    const watcher = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        cancelAnimationFrame(frame);
+        if (visible && auto) frame = requestAnimationFrame(tick);
+      },
+      { threshold: 0.3 },
+    );
+    watcher.observe(section);
+    teardown.push(() => {
+      watcher.disconnect();
+      cancelAnimationFrame(frame);
+    });
+
+    ["pointerdown", "keydown", "touchstart"].forEach((type) =>
+      range.addEventListener(type, stopAuto, { passive: true }),
+    );
+    range.addEventListener("input", () => {
+      hours = Number(range.value);
+      render();
+    });
+
+    chargeBtn.addEventListener("click", () => {
+      stopAuto();
+      phone.classList.remove("zapped");
+      void phone.offsetWidth;
+      phone.classList.add("zapped");
+      const from = hours;
+      const to = 0.5;
+      if (reducedMotion) return set(to);
+      const begin = performance.now();
+      const ease = (now: number) => {
+        const t = Math.min(1, (now - begin) / 1100);
+        set(from + (to - from) * (1 - Math.pow(1 - t, 3)));
+        if (t < 1) frame = requestAnimationFrame(ease);
+      };
+      frame = requestAnimationFrame(ease);
+    });
+
+    render();
+  }
+
+  // The Charge card's clock reads the ring's own animation, so the two can't drift apart.
+  function initChargeTimer(root: HTMLElement) {
+    const ring = root.querySelector<SVGElement>("#sp-ring");
+    const time = root.querySelector<HTMLElement>("#sp-timer-time");
+    if (!ring || !time || reducedMotion) return;
+    const timer = window.setInterval(() => {
+      const animation = ring.getAnimations()[0];
+      const timing = animation?.effect?.getComputedTiming();
+      if (!timing || typeof timing.progress !== "number") return;
+      // The ring fills during the first 80% of the loop, then holds while the energy pops.
+      const left = Math.round(25 * 60 * (1 - Math.min(1, timing.progress / 0.8)));
+      time.textContent = `${String(Math.floor(left / 60)).padStart(2, "0")}:${String(left % 60).padStart(2, "0")}`;
+    }, 200);
+    teardown.push(() => window.clearInterval(timer));
+  }
+
+  function initTown(root: HTMLElement) {
+    const stage = root.querySelector<HTMLElement>("#sp-town-stage");
+    const energy = root.querySelector<HTMLElement>("#sp-energy");
+    if (!stage || !energy) return;
+    const total = 350;
+    const watcher = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        watcher.disconnect();
+        if (reducedMotion) return void (energy.textContent = String(total));
+        const begin = performance.now();
+        const count = (now: number) => {
+          const t = Math.min(1, (now - begin) / 2200);
+          energy.textContent = String(Math.round((total * (1 - Math.pow(1 - t, 3))) / 5) * 5);
+          if (t < 1) requestAnimationFrame(count);
+        };
+        requestAnimationFrame(count);
+      },
+      { threshold: 0.25 },
+    );
+    watcher.observe(stage);
+    teardown.push(() => watcher.disconnect());
+  }
+
+  function init() {
+    const root = document.getElementById("spark");
+    if (root?.dataset.ready) return;
+    teardown.forEach((fn) => fn());
+    teardown = [];
+    rerender = [];
+    if (!root) return;
+    root.dataset.ready = "true";
+    root.classList.add("sp-js");
+    initReveal(root);
+    initHero(root);
+    initMood(root);
+    initChargeTimer(root);
+    initTown(root);
+    applyLang();
+  }
+
+  window.addEventListener("langchange", applyLang);
+  document.addEventListener("astro:page-load", init);
+  if (document.readyState !== "loading") init();
+  else document.addEventListener("DOMContentLoaded", init);
+</script>

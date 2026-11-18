@@ -1,65 +1,68 @@
 ---
-// AppHero.astro - Hero section for the Acadeller Spark app page
+// AppHero.astro - Hero for the Acadeller Spark app page: a pokeable Spark on a hill
 import { content, type Lang } from "@/config/landing";
 
-const defaultLang: Lang = 'en';
+const defaultLang: Lang = "en";
 const t = content[defaultLang].app;
+const clouds = [1, 2, 3, 4];
+const twinkles = [1, 2, 3, 4, 5, 6];
 ---
 
-<header class="landing-hero app-hero" id="top">
-  <span class="hero-eyebrow" data-i18n="appEyebrow">{t.eyebrow}</span>
-  <h1>
-    <span data-i18n="appHeroLead">{t.heroLead}</span><br/>
-    <span class="accent" data-i18n="appHeroAccent">{t.heroAccent}</span>
-  </h1>
-  <img
-    class="app-hero-mascot"
-    src="/images/spark-mascot.png"
-    alt={t.heroImageAlt}
-    data-i18n-alt="appHeroImageAlt"
-    width="750"
-    height="900"
-    loading="eager"
-    decoding="async"
-  />
-  <p class="hero-sub" data-i18n="appHeroSub">{t.heroSub}</p>
-  <div class="hero-cta">
-    <a class="landing-btn landing-btn-accent" href="#spark-cta">
-      <span class="btn-text" data-i18n="appCtaPrimary">{t.ctaPrimary}</span>
-      <svg class="landing-btn-arrow" viewBox="0 0 14 14" fill="none">
-        <path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    </a>
-    <a class="landing-btn landing-btn-ghost" href="/contacto">
-      <span class="btn-text" data-i18n="appCtaSecondary">{t.ctaSecondary}</span>
-    </a>
+<header class="sp-slab sp-hero" id="top">
+  <div class="sp-sky" aria-hidden="true">
+    {clouds.map((i) => <span class={`sp-cloud sp-cloud-${i}`} />)}
+    {twinkles.map((i) => (
+      <svg class={`sp-twinkle sp-twinkle-${i}`} viewBox="0 0 24 24"><path d="M12 0c1 7 4 10 12 12-8 2-11 5-12 12-1-7-4-10-12-12 8-2 11-5 12-12z" /></svg>
+    ))}
+  </div>
+
+  <div class="sp-hero-copy">
+    <span class="sp-pill sp-pop" style="--d: 0s">
+      <span class="sp-pill-dot"></span>
+      <span data-t="eyebrow">{t.eyebrow}</span>
+    </span>
+    <h1 class="sp-h1">
+      <span class="sp-line sp-pop" style="--d: .08s" data-t="heroLead">{t.heroLead}</span>
+      <span class="sp-line sp-pop sp-mark" style="--d: .2s" data-t="heroAccent">{t.heroAccent}</span>
+    </h1>
+    <p class="sp-sub sp-pop" style="--d: .32s" data-t="heroSub">{t.heroSub}</p>
+    <div class="sp-cta-row sp-pop" style="--d: .42s">
+      <a class="sp-btn sp-btn-ink" href="#contact">
+        <svg class="sp-bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" /></svg>
+        <span data-t="ctaPrimary">{t.ctaPrimary}</span>
+      </a>
+      <a class="sp-btn sp-btn-white" href="#mood">
+        <span data-t="ctaSecondary">{t.ctaSecondary}</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="sp-hero-stage" id="sp-hero-stage">
+    <div class="sp-rays" aria-hidden="true"></div>
+    <div class="sp-hill" aria-hidden="true"></div>
+    <img class="sp-peek sp-peek-1" src="/images/spark/resident-frog.webp" alt="" width="320" height="340" />
+    <img class="sp-peek sp-peek-2" src="/images/spark/resident-mushroom.webp" alt="" width="320" height="340" />
+    <img class="sp-peek sp-peek-3" src="/images/spark/resident-cloud.webp" alt="" width="320" height="340" />
+    <img class="sp-peek sp-peek-4" src="/images/spark/resident-candle.webp" alt="" width="320" height="340" />
+    <div class="sp-mascot-wrap">
+      <div class="sp-bubble" id="sp-bubble" aria-live="polite">{t.heroPoke}</div>
+      <button class="sp-mascot" id="sp-mascot" type="button" aria-label={t.heroPoke} data-t-aria="heroPoke">
+        <img src="/images/spark/spark.webp" alt={t.heroImageAlt} data-t-alt="heroImageAlt" width="640" height="768" loading="eager" decoding="async" />
+        <img class="sp-blink" src="/images/spark/spark-blink.webp" alt="" width="640" height="768" loading="eager" decoding="async" />
+      </button>
+    </div>
   </div>
 </header>
 
-<script>
-  import { content, type Lang } from "@/config/landing";
-
-  function updateAppHeroText() {
-    const lang = (window.getCurrentLang?.() || 'en') as Lang;
-    const t = content[lang].app;
-
-    const set = (key: string, value: string) => {
-      const el = document.querySelector(`[data-i18n="${key}"]`);
-      if (el) el.textContent = value;
-    };
-
-    set('appEyebrow', t.eyebrow);
-    set('appHeroLead', t.heroLead);
-    set('appHeroAccent', t.heroAccent);
-    set('appHeroSub', t.heroSub);
-    set('appCtaPrimary', t.ctaPrimary);
-    set('appCtaSecondary', t.ctaSecondary);
-
-    const mascot = document.querySelector('[data-i18n-alt="appHeroImageAlt"]');
-    if (mascot) mascot.setAttribute('alt', t.heroImageAlt);
-  }
-
-  window.addEventListener('langchange', updateAppHeroText);
-  document.addEventListener('DOMContentLoaded', updateAppHeroText);
-  document.addEventListener('astro:page-load', updateAppHeroText);
-</script>
+<div class="sp-ticker" aria-hidden="true">
+  <div class="sp-ticker-track">
+    {[0, 1, 2, 3].map(() =>
+      t.marquee.map((word, i) => (
+        <span class="sp-ticker-item">
+          <span data-t={`marquee.${i}`}>{word}</span>
+          <svg class="sp-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" /></svg>
+        </span>
+      ))
+    )}
+  </div>
+</div>

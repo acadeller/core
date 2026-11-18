@@ -1,0 +1,61 @@
+---
+// AppMood.astro - Interactive Spark Score demo: drag the day, watch Spark's mood change
+import { content, type Lang } from "@/config/landing";
+
+const defaultLang: Lang = "en";
+const t = content[defaultLang].app;
+const states = ["good", "overwhelmed", "drained", "burned"];
+---
+
+<section class="sp-slab sp-mood" id="mood" data-mood="0">
+  <div class="sp-mood-copy">
+    <span class="sp-tag" data-rv data-t="moodKicker">{t.moodKicker}</span>
+    <h2 class="sp-h2" data-rv style="--d: .06s">
+      <span data-t="moodH.0">{t.moodH[0]}</span><span class="sp-mark" data-t="moodH.1">{t.moodH[1]}</span>
+    </h2>
+    <p class="sp-body" data-rv style="--d: .12s" data-t="moodSub">{t.moodSub}</p>
+
+    <div class="sp-dial" data-rv style="--d: .18s">
+      <label class="sp-dial-label" for="sp-range">
+        <span data-t="moodSlider">{t.moodSlider}</span>
+        <output class="sp-dial-out" id="sp-range-out" for="sp-range">1h 30m</output>
+      </label>
+      <input class="sp-range" id="sp-range" type="range" min="0" max="8" step="0.1" value="1.5" />
+      <div class="sp-dial-row">
+        <button class="sp-btn sp-btn-sun sp-btn-sm" id="sp-charge-btn" type="button">
+          <svg class="sp-bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" /></svg>
+          <span data-t="moodReset">{t.moodReset}</span>
+        </button>
+        <span class="sp-hint" data-t="moodHint">{t.moodHint}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sp-phone-wrap" data-rv style="--d: .1s">
+    <div class="sp-phone" id="sp-phone">
+      <div class="sp-phone-screen">
+        <span class="sp-phone-island"></span>
+        <div class="sp-phone-head">
+          <strong data-t="moodGreeting">{t.moodGreeting}</strong>
+          <span id="sp-mood-msg">{t.moods[0][1]}</span>
+        </div>
+        <div class="sp-phone-stage" id="sp-phone-stage">
+          <span class="sp-phone-spot"></span>
+          {states.map((s, i) => (
+            <img class={`sp-state${i === 0 ? " on" : ""}`} src={`/images/spark/state-${s}.webp`} alt="" width="520" height="624" loading="lazy" decoding="async" />
+          ))}
+        </div>
+        <div class="sp-score">
+          <span class="sp-score-num"><span id="sp-score">100</span><small>%</small></span>
+          <span class="sp-score-label" data-t="moodScore">{t.moodScore}</span>
+          <span class="sp-score-bar"><span id="sp-score-fill"></span></span>
+          <span class="sp-mood-title" id="sp-mood-title">{t.moods[0][0]}</span>
+        </div>
+        <div class="sp-stats">
+          <div class="sp-stat"><b id="sp-stat-time">1h 30m</b><span data-t="moodTime">{t.moodTime}</span></div>
+          <div class="sp-stat"><b id="sp-stat-pickups">24</b><span data-t="moodPickups">{t.moodPickups}</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

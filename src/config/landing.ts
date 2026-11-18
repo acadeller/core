@@ -43,13 +43,38 @@ export interface AppContent {
   heroImageAlt: string;
   ctaPrimary: string;
   ctaSecondary: string;
-  featNo: string;
-  featH: [string, string];
-  features: [string, string][];
-  howNo: string;
+  heroPoke: string;
+  heroLines: string[];
+  marquee: string[];
+  moodKicker: string;
+  moodH: [string, string];
+  moodSub: string;
+  moodGreeting: string;
+  moodScore: string;
+  moodTime: string;
+  moodPickups: string;
+  moodSlider: string;
+  moodReset: string;
+  moodHint: string;
+  moods: [string, string][];
+  features: [string, string, string, string][];
+  limitChips: string[];
+  limitShielded: string;
+  chargeLabel: string;
+  chargeEarn: string;
+  journeyDays: string[];
+  journeyStreak: string;
+  townKicker: string;
+  townH: [string, string];
+  townSub: string;
+  townEnergy: string;
+  townPoints: [string, string][];
+  neighboursLabel: string;
+  neighbours: string[];
+  howKicker: string;
   howH: [string, string];
   how: [string, string, string][];
-  privacyNo: string;
+  privacyKicker: string;
   privacyH: [string, string];
   privacyPoints: [string, string][];
   ctaEyebrow: string;
@@ -197,32 +222,71 @@ export const content: Record<Lang, LandingContent> = {
     app: {
       name: "Acadeller Spark",
       tagline: "Your screen time, with a face.",
-      eyebrow: "New · iOS · Screen Time",
-      heroLead: "Meet Spark.",
-      heroAccent: "Your habit, visible.",
-      heroSub: "Spark is a little lightbulb that lives on your iPhone and reflects how you actually use it. The more you scroll, the dimmer it gets. Set limits, run a Charge session, and watch it light back up.",
-      heroImageAlt: "Spark, a smiling lightbulb character, standing in a warm living room",
+      eyebrow: "New for iPhone",
+      heroLead: "Scroll less.",
+      heroAccent: "Glow more.",
+      heroSub: "Spark is a little lightbulb that lives on your iPhone. Doomscroll and it dims. Put the phone down and it lights back up, then builds a tiny town with the energy you earn.",
+      heroImageAlt: "Spark, a smiling lightbulb character",
       ctaPrimary: "Get early access",
-      ctaSecondary: "Talk to us",
-      featNo: "01 / What's inside",
-      featH: ["Four screens. ", "One habit."],
-      features: [
-        ["Spark Score", "One number from 0 to 100 for your day. It starts at 100, dips as screen time climbs past two hours, and takes a smaller hit from every pickup."],
-        ["Limits", "Pick the apps, categories, and websites that eat your day, then shield them. They stay quiet until you say otherwise."],
-        ["Charge", "A timed focus session. Your chosen apps stay blocked until the timer runs out — even if Spark isn't running any more."],
-        ["Journey", "A seven-day trend, your top offenders, and a calendar of every day you finished a Charge. Streaks included."],
+      ctaSecondary: "Watch Spark react",
+      heroPoke: "psst, poke me",
+      heroLines: [
+        "Hey! That tickles.",
+        "I run on focus, not on reels.",
+        "Put the phone down. After this page.",
+        "25 minutes of focus = 50 energy. Just saying.",
+        "One more poke and I'm telling the frog.",
       ],
-      howNo: "02 / How it works",
+      marquee: ["Scroll less", "Glow more", "Shush the noise", "Charge up", "Build a town", "Meet the neighbours"],
+      moodKicker: "Try it",
+      moodH: ["Your day, ", "on Spark's face."],
+      moodSub: "Spark Score is one number from 0 to 100. It starts at 100, dips as your screen time climbs past two hours, and takes a smaller hit from every pickup. Drag the slider and see what your day does to Spark.",
+      moodGreeting: "Good afternoon",
+      moodScore: "Spark Score",
+      moodTime: "Screen time",
+      moodPickups: "Pickups",
+      moodSlider: "Hours on your phone today",
+      moodReset: "Run a Charge",
+      moodHint: "This is a demo. In the app, Spark reads your real Screen Time.",
+      moods: [
+        ["Feeling bright", "Your Spark is bright today."],
+        ["Feeling overwhelmed", "Let's give Spark a little breathing room."],
+        ["Feeling drained", "A quiet moment will do Spark good."],
+        ["Time to rest", "Time for a real break. Spark needs rest."],
+      ],
+      features: [
+        ["Limits", "Shush the apps ", "that eat your day.", "Pick the apps, categories and websites that swallow your hours, then shield them. They stay quiet until you say otherwise."],
+        ["Charge", "Focus now. ", "Scroll later.", "Start a timed focus session and your chosen apps stay blocked until the timer runs out, even if Spark isn't open any more. A 25-minute Charge earns 50 energy."],
+        ["Journey", "Streaks ", "you can see.", "A seven-day trend, your top offenders, and a calendar of every day you finished a Charge."],
+      ],
+      limitChips: ["Social", "Video", "Games", "Shopping", "News"],
+      limitShielded: "Shielded",
+      chargeLabel: "Charging",
+      chargeEarn: "+50 energy",
+      journeyDays: ["M", "T", "W", "T", "F", "S", "S"],
+      journeyStreak: "day streak",
+      townKicker: "Spark Town",
+      townH: ["Focus builds ", "a tiny town."],
+      townSub: "Every Charge earns energy. Spend it on cottages, windmills, pumpkin patches and more land, in a clearing in the forest. Place a house and a new neighbour moves in.",
+      townEnergy: "energy",
+      townPoints: [
+        ["Earn energy", "Finish a Charge and the energy is yours to spend."],
+        ["Build anything", "Every object has an energy price, from a pumpkin patch to a windmill."],
+        ["Meet the neighbours", "They wander around, bump into each other, and stop to chat or dance."],
+      ],
+      neighboursLabel: "The neighbours",
+      neighbours: ["Frog", "Mushroom", "Firefly", "Moth", "Candle", "Cloud"],
+      howKicker: "How it works",
       howH: ["Three steps, ", "then it's automatic."],
       how: [
-        ["01", "Allow Screen Time", "One tap grants Spark read access to your own usage through Apple's Screen Time. No profile to install, no VPN, no account to hand over."],
-        ["02", "Choose what to quiet", "Pick apps, categories or sites once. Spark reuses that selection for both Limits and Charge, so you only decide it a single time."],
-        ["03", "Watch Spark react", "Spark's mood follows your day — bright, overwhelmed, drained, burned out. A Charge session is how you bring it back."],
+        ["1", "Allow Screen Time", "One tap grants Spark read access to your own usage through Apple's Screen Time. No profile to install, no VPN, no account to hand over."],
+        ["2", "Choose what to quiet", "Pick apps, categories or sites once. Spark reuses that selection for both Limits and Charge, so you only decide it a single time."],
+        ["3", "Watch Spark react", "Spark's mood follows your day: bright, overwhelmed, drained, burned out. A Charge session is how you bring it back."],
       ],
-      privacyNo: "03 / Privacy",
+      privacyKicker: "Privacy",
       privacyH: ["Your usage never ", "leaves your phone."],
       privacyPoints: [
-        ["Computed on device", "Your screen time is measured inside Apple's sandboxed report extension. The raw records are never handed to us — Apple's framework enforces that, so it isn't just a promise we're making."],
+        ["Computed on device", "Your screen time is measured inside Apple's sandboxed report extension. The raw records are never handed to us. Apple's framework enforces that, so it isn't just a promise we're making."],
         ["We can't see your apps", "Your selection is stored as opaque system tokens on your device. Even we can't tell which apps you chose to block."],
         ["Only your account leaves", "Name, email, and whether your subscription is active. That's the whole list."],
       ],
@@ -506,32 +570,71 @@ export const content: Record<Lang, LandingContent> = {
     app: {
       name: "Acadeller Spark",
       tagline: "Tu tiempo de pantalla, con cara.",
-      eyebrow: "Nuevo · iOS · Tiempo de uso",
-      heroLead: "Este es Spark.",
-      heroAccent: "Tu hábito, a la vista.",
-      heroSub: "Spark es una bombilla que vive en tu iPhone y refleja cómo lo usas de verdad. Cuanto más scroll, más se apaga. Pon límites, lanza una sesión de Carga y mírala encenderse otra vez.",
-      heroImageAlt: "Spark, una bombilla sonriente, de pie en un salón cálido",
+      eyebrow: "Nuevo para iPhone",
+      heroLead: "Menos scroll.",
+      heroAccent: "Más brillo.",
+      heroSub: "Spark es una bombilla que vive en tu iPhone. Si haces doomscrolling, se apaga. Suelta el móvil y vuelve a encenderse, y con la energía que ganas construye un pueblo diminuto.",
+      heroImageAlt: "Spark, una bombilla sonriente",
       ctaPrimary: "Consigue acceso anticipado",
-      ctaSecondary: "Hablemos",
-      featNo: "01 / Qué incluye",
-      featH: ["Cuatro pantallas. ", "Un hábito."],
-      features: [
-        ["Spark Score", "Un número del 0 al 100 para tu día. Empieza en 100, baja según el tiempo de pantalla pasa de dos horas, y se resiente un poco con cada vez que desbloqueas."],
-        ["Límites", "Elige las apps, categorías y webs que te comen el día y bloquéalas. Se quedan en silencio hasta que tú digas."],
-        ["Carga", "Una sesión de foco con temporizador. Las apps que elijas siguen bloqueadas hasta que acabe — aunque Spark ya no esté abierta."],
-        ["Viaje", "Tu tendencia de siete días, tus apps más pesadas y un calendario con cada día que completaste una Carga. Con rachas."],
+      ctaSecondary: "Mira cómo reacciona",
+      heroPoke: "pst, tócame",
+      heroLines: [
+        "¡Eh! Que hace cosquillas.",
+        "Funciono con foco, no con reels.",
+        "Suelta el móvil. Después de esta página.",
+        "25 minutos de foco = 50 de energía. Ahí lo dejo.",
+        "Un toque más y se lo cuento a la rana.",
       ],
-      howNo: "02 / Cómo funciona",
+      marquee: ["Menos scroll", "Más brillo", "Silencia el ruido", "Cárgate", "Construye un pueblo", "Conoce a los vecinos"],
+      moodKicker: "Pruébalo",
+      moodH: ["Tu día, ", "en la cara de Spark."],
+      moodSub: "Spark Score es un número del 0 al 100. Empieza en 100, baja cuando tu tiempo de pantalla pasa de dos horas, y se resiente un poco cada vez que desbloqueas. Mueve el control y mira lo que tu día le hace a Spark.",
+      moodGreeting: "Buenas tardes",
+      moodScore: "Spark Score",
+      moodTime: "Tiempo de pantalla",
+      moodPickups: "Desbloqueos",
+      moodSlider: "Horas de móvil hoy",
+      moodReset: "Lanza una Carga",
+      moodHint: "Esto es una demo. En la app, Spark lee tu Tiempo de uso real.",
+      moods: [
+        ["Brillando", "Tu Spark brilla hoy."],
+        ["Agobiada", "Vamos a darle un respiro a Spark."],
+        ["Sin energía", "Un momento tranquilo le vendrá bien a Spark."],
+        ["Hora de descansar", "Toca un descanso de verdad. Spark necesita parar."],
+      ],
+      features: [
+        ["Límites", "Silencia las apps ", "que te comen el día.", "Elige las apps, categorías y webs que se tragan tus horas y bloquéalas. Se quedan en silencio hasta que tú digas."],
+        ["Carga", "Foco ahora. ", "Scroll después.", "Lanza una sesión de foco con temporizador y las apps que elijas siguen bloqueadas hasta que acabe, aunque Spark ya no esté abierta. Una Carga de 25 minutos da 50 de energía."],
+        ["Viaje", "Rachas ", "que se ven.", "Tu tendencia de siete días, tus apps más pesadas y un calendario con cada día que completaste una Carga."],
+      ],
+      limitChips: ["Redes", "Vídeo", "Juegos", "Compras", "Noticias"],
+      limitShielded: "Bloqueada",
+      chargeLabel: "Cargando",
+      chargeEarn: "+50 de energía",
+      journeyDays: ["L", "M", "X", "J", "V", "S", "D"],
+      journeyStreak: "días de racha",
+      townKicker: "Spark Town",
+      townH: ["El foco construye ", "un pueblo diminuto."],
+      townSub: "Cada Carga da energía. Gástala en casitas, molinos, huertos de calabazas y más terreno, en un claro del bosque. Coloca una casa y se muda un vecino nuevo.",
+      townEnergy: "de energía",
+      townPoints: [
+        ["Gana energía", "Termina una Carga y la energía es tuya para gastar."],
+        ["Construye lo que quieras", "Cada objeto tiene su precio en energía, desde un huerto de calabazas hasta un molino."],
+        ["Conoce a los vecinos", "Pasean, se cruzan y se paran a charlar o a bailar."],
+      ],
+      neighboursLabel: "Los vecinos",
+      neighbours: ["Rana", "Seta", "Luciérnaga", "Polilla", "Vela", "Nube"],
+      howKicker: "Cómo funciona",
       howH: ["Tres pasos, ", "y ya va solo."],
       how: [
-        ["01", "Permite Tiempo de uso", "Un toque le da a Spark acceso de lectura a tu propio uso a través de Tiempo de uso de Apple. Sin perfiles que instalar, sin VPN, sin dar tu cuenta."],
-        ["02", "Elige qué silenciar", "Escoge apps, categorías o webs una vez. Spark reutiliza esa selección para Límites y para Carga, así que solo lo decides una vez."],
-        ["03", "Mira cómo reacciona", "El ánimo de Spark sigue tu día — brillante, agobiada, sin energía, fundida. Una sesión de Carga es como la recuperas."],
+        ["1", "Permite Tiempo de uso", "Un toque le da a Spark acceso de lectura a tu propio uso a través de Tiempo de uso de Apple. Sin perfiles que instalar, sin VPN, sin dar tu cuenta."],
+        ["2", "Elige qué silenciar", "Escoge apps, categorías o webs una vez. Spark reutiliza esa selección para Límites y para Carga, así que solo lo decides una vez."],
+        ["3", "Mira cómo reacciona", "El ánimo de Spark sigue tu día: brillante, agobiada, sin energía, fundida. Una sesión de Carga es como la recuperas."],
       ],
-      privacyNo: "03 / Privacidad",
+      privacyKicker: "Privacidad",
       privacyH: ["Tu uso nunca ", "sale del móvil."],
       privacyPoints: [
-        ["Se calcula en tu dispositivo", "Tu tiempo de pantalla se mide dentro de la extensión aislada de Apple. Los datos en bruto nunca llegan a nosotros — lo garantiza el propio framework de Apple, así que no es solo una promesa nuestra."],
+        ["Se calcula en tu dispositivo", "Tu tiempo de pantalla se mide dentro de la extensión aislada de Apple. Los datos en bruto nunca llegan a nosotros. Lo garantiza el propio framework de Apple, así que no es solo una promesa nuestra."],
         ["No vemos tus apps", "Tu selección se guarda como tokens opacos del sistema en tu dispositivo. Ni siquiera nosotros sabemos qué apps bloqueaste."],
         ["Solo sale tu cuenta", "Nombre, correo y si tu suscripción está activa. Esa es la lista completa."],
       ],
