@@ -1,6 +1,7 @@
 ---
 // AppHero.astro - Hero for the Acadeller Spark app page: a pokeable Spark on a hill
 import Rig from "./Rig.astro";
+import AppStoreBadge from "./AppStoreBadge.astro";
 import { content, type Lang } from "@/config/landing";
 
 const defaultLang: Lang = "en";
@@ -28,10 +29,7 @@ const twinkles = [1, 2, 3, 4, 5, 6];
     </h1>
     <p class="sp-sub sp-pop" style="--d: .32s" data-t="heroSub">{t.heroSub}</p>
     <div class="sp-cta-row sp-pop" style="--d: .42s">
-      <a class="sp-btn sp-btn-ink" href="#contact">
-        <svg class="sp-bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" /></svg>
-        <span data-t="ctaPrimary">{t.ctaPrimary}</span>
-      </a>
+      <AppStoreBadge />
       <a class="sp-btn sp-btn-white" href="#mood">
         <span data-t="ctaSecondary">{t.ctaSecondary}</span>
       </a>

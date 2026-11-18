@@ -1,6 +1,7 @@
 ---
-// AppCTA.astro - Early-access CTA for the Acadeller Spark app page
+// AppCTA.astro - The closing "get it on the App Store" panel of the Acadeller Spark app page
 import Rig from "./Rig.astro";
+import AppStoreBadge from "./AppStoreBadge.astro";
 import { content, type Lang } from "@/config/landing";
 
 const defaultLang: Lang = "en";
@@ -8,7 +9,7 @@ const t = content[defaultLang];
 const app = t.app;
 ---
 
-<section class="sp-slab sp-cta" id="contact">
+<section class="sp-slab sp-cta" id="download">
   <span id="spark-cta"></span>
   <div class="sp-rays sp-rays-cta" aria-hidden="true"></div>
   <span class="sp-tag" data-rv data-t="ctaEyebrow">{app.ctaEyebrow}</span>
@@ -16,9 +17,6 @@ const app = t.app;
     <span data-t="ctaH.0">{app.ctaH[0]}</span><span data-t="ctaH.1">{app.ctaH[1]}</span>
   </h2>
   <p class="sp-body" data-rv style="--d: .12s" data-t="ctaSub">{app.ctaSub}</p>
-  <a class="sp-btn sp-btn-ink sp-btn-lg" data-rv style="--d: .18s" href={`mailto:${t.ctaMail}?subject=Acadeller%20Spark%20early%20access`}>
-    <svg class="sp-bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" /></svg>
-    <span>{t.ctaMail}</span>
-  </a>
+  <AppStoreBadge size="lg" data-rv style="--d: .18s" />
   <span class="sp-cta-mascot"><Rig kind="spark" mode="wave" offset={1} /></span>
 </section>

@@ -204,6 +204,83 @@
   font-size: clamp(16px, 2.2vw, 22px);
 }
 
+/* The App Store button: black, as Apple draws it, with the page's springy press. */
+.sp-store {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 20px 9px 16px;
+  border: 2.5px solid #000;
+  border-radius: 16px;
+  background: #000;
+  color: #fff;
+  line-height: 1;
+  text-decoration: none;
+  box-shadow: 0 6px 0 rgba(29, 23, 48, 0.55);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.sp-store:hover {
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 0 rgba(29, 23, 48, 0.55);
+}
+
+.sp-store:active {
+  transform: translateY(5px);
+  box-shadow: 0 1px 0 rgba(29, 23, 48, 0.55);
+}
+
+.sp-store:focus-visible {
+  outline: 3px solid var(--s-coral);
+  outline-offset: 4px;
+}
+
+.sp-store svg {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  fill: currentColor;
+}
+
+.sp-store-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+
+.sp-store small {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.sp-store strong {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.sp-store-lg {
+  gap: 14px;
+  padding: 14px 30px 14px 24px;
+  border-radius: 22px;
+}
+
+.sp-store-lg svg {
+  width: 44px;
+  height: 44px;
+}
+
+.sp-store-lg small {
+  font-size: 15px;
+}
+
+.sp-store-lg strong {
+  font-size: 32px;
+}
+
 /* Scroll reveals. `translate` and `scale` leave `transform` free for each piece's own motion. */
 .sp-js [data-rv] {
   opacity: 0;
@@ -254,6 +331,7 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
+  align-items: center;
   gap: 14px;
   margin-top: 30px;
 }
@@ -1055,7 +1133,7 @@
   letter-spacing: -0.05em;
 }
 
-/* ---------- Spark Town ---------- */
+/* ---------- Acadeller Town ---------- */
 
 .sp-town {
   background: linear-gradient(180deg, #cfefff 0%, #cdf0c4 34%, #a6e09d 100%);
@@ -1823,19 +1901,22 @@
   to { transform: rotate(7deg); }
 }
 
-/* ---------- Footer: dusk over Spark Town ---------- */
+/* ---------- Footer: dusk over Acadeller Town ---------- */
 
 .sp-foot {
   position: relative;
   margin-top: 72px;
-  background: linear-gradient(180deg, #251f4d 0%, #4d3b86 26%, #b9668a 44%, #ff9f6b 56%, #ffc873 66%);
+  background: #2d7a4a;
   color: #fff;
   overflow: hidden;
 }
 
+/* Everything in the scene is placed and sized in % of it, so its height follows its width. */
 .sp-foot-scene {
   position: relative;
-  height: clamp(280px, 40vw, 620px);
+  height: 60vw;
+  max-height: 1000px;
+  background: linear-gradient(180deg, #251f4d 0%, #4d3b86 13%, #b9668a 24%, #ff9f6b 32%, #ffc873 40%);
 }
 
 .sp-foot-stars span {
@@ -1849,10 +1930,10 @@
 .sp-foot-word {
   position: absolute;
   left: 50%;
-  top: 8%;
+  top: 4%;
   translate: -50% 0;
   color: var(--s-sun);
-  font-size: clamp(110px, 28vw, 450px);
+  font-size: min(27vw, 450px);
   font-weight: 800;
   line-height: 0.8;
   letter-spacing: -0.06em;
@@ -1867,7 +1948,9 @@
   translate: -50% 0;
   border: 2.5px solid var(--s-ink);
   border-radius: 50%;
-  background: linear-gradient(180deg, #46a363 0%, #2d7a4a 22%);
+  background:
+    radial-gradient(ellipse 60% 16% at 50% 0%, rgba(255, 214, 120, 0.4), transparent 70%),
+    linear-gradient(180deg, #4fae69 0%, #379458 9%, #2d7a4a 32%);
 }
 
 .sp-foot-piece,
@@ -1875,7 +1958,15 @@
 .sp-foot-flyer {
   position: absolute;
   display: block;
-  translate: -50% 0;
+}
+
+/* A piece hangs from the point where it touches the ground; a resident from its feet. */
+.sp-foot-piece {
+  translate: -50% var(--a);
+}
+
+.sp-foot-folk {
+  translate: -50% -98%;
 }
 
 .sp-foot-piece img {
@@ -1886,12 +1977,12 @@
   content: "";
   position: absolute;
   left: 50%;
-  top: 12%;
-  width: 320%;
+  top: 14%;
+  width: 380%;
   aspect-ratio: 1;
   translate: -50% -50%;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(255, 220, 110, 0.85), rgba(255, 220, 110, 0));
+  background: radial-gradient(closest-side, rgba(255, 224, 120, 0.8), rgba(255, 224, 120, 0));
   animation: rig-glow 1.6s ease-in-out infinite alternate;
 }
 
@@ -1900,15 +1991,15 @@
 }
 
 .sp-foot-path-a { animation: sp-stroll-a 9s linear infinite alternate; }
-.sp-foot-path-b { animation: sp-stroll-b 7s linear infinite alternate; }
+.sp-foot-path-b { animation: sp-stroll-b 8s linear infinite alternate; }
 
 .sp-foot-flyer {
-  width: clamp(38px, 4.6vw, 76px);
+  width: 4.6%;
   animation: sp-fly 12s ease-in-out infinite;
 }
 
-.sp-foot-flyer-1 { left: 31%; top: 20%; }
-.sp-foot-flyer-2 { left: 80%; top: 10%; width: clamp(44px, 5.4vw, 90px); animation-duration: 16s; animation-direction: reverse; }
+.sp-foot-flyer-1 { left: 22%; top: 12%; }
+.sp-foot-flyer-2 { left: 82%; top: 8%; width: 5.4%; animation-duration: 16s; animation-direction: reverse; }
 
 .sp-foot-bar {
   position: relative;
@@ -1917,8 +2008,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 18px 36px;
-  margin-top: -2px;
-  padding: 26px clamp(22px, 6vw, 96px) 36px;
+  padding: 30px clamp(22px, 6vw, 96px) 40px;
   background: #2d7a4a;
 }
 
@@ -1969,14 +2059,15 @@
   to { opacity: 1; text-shadow: 0 0 90px rgba(255, 201, 40, 0.8); }
 }
 
+/* Strolls run along the Town's grid lines: two across for every one down. */
 @keyframes sp-stroll-a {
-  from { translate: -50% 0; }
-  to { translate: 130% 0; }
+  from { translate: -50% -98%; }
+  to { translate: 250% -30%; }
 }
 
 @keyframes sp-stroll-b {
-  from { translate: -50% 0; }
-  to { translate: -120% 0; }
+  from { translate: -50% -98%; }
+  to { translate: -330% -34%; }
 }
 
 /* ---------- Smaller screens ---------- */
@@ -2048,15 +2139,17 @@
     font-size: 13px;
   }
 
-  /* The scene keeps its proportions on a phone by being twice as wide as the screen. */
+  /* On a phone the scene is twice as wide as the screen, showing its middle, so the Town
+     doesn't shrink to nothing. */
   .sp-foot-scene {
     width: 200%;
+    height: 120vw;
     margin-left: -50%;
   }
 
   .sp-foot-word {
-    top: 12%;
-    font-size: 34vw;
+    top: 9%;
+    font-size: 36vw;
   }
 
   .sp-foot-bar {

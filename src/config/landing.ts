@@ -41,7 +41,11 @@ export interface AppContent {
   heroAccent: string;
   heroSub: string;
   heroImageAlt: string;
-  ctaPrimary: string;
+  /** The app's App Store page. */
+  storeUrl: string;
+  /** The small first line of the App Store badge; the second is always "App Store". */
+  storeLead: string;
+  storeAria: string;
   ctaSecondary: string;
   navCta: string;
   heroPoke: string;
@@ -231,7 +235,9 @@ export const content: Record<Lang, LandingContent> = {
       heroAccent: "Glow more.",
       heroSub: "Spark is a little lightbulb that lives on your iPhone. Doomscroll and it dims. Put the phone down and it lights back up, then builds a tiny town with the energy you earn.",
       heroImageAlt: "Spark, a smiling lightbulb character",
-      ctaPrimary: "Get early access",
+      storeUrl: "https://apps.apple.com/us/app/acadeller-spark-screen-time/id6801905033",
+      storeLead: "Download on the",
+      storeAria: "Download Acadeller Spark on the App Store",
       ctaSecondary: "Watch Spark react",
       navCta: "Get Spark",
       heroPoke: "psst, poke me",
@@ -271,7 +277,7 @@ export const content: Record<Lang, LandingContent> = {
       chargeEarn: "+50 energy",
       journeyDays: ["M", "T", "W", "T", "F", "S", "S"],
       journeyStreak: "day streak",
-      townKicker: "Spark Town",
+      townKicker: "Acadeller Town",
       townH: ["Focus builds ", "a tiny town."],
       townSub: "Every Charge earns energy. Spend it on cottages, windmills, pumpkin patches and more land, in a clearing in the forest. Place a house and a new neighbour moves in.",
       townEnergy: "energy",
@@ -296,9 +302,9 @@ export const content: Record<Lang, LandingContent> = {
         ["We can't see your apps", "Your selection is stored as opaque system tokens on your device. Even we can't tell which apps you chose to block."],
         ["Only your account leaves", "Name, email, and whether your subscription is active. That's the whole list."],
       ],
-      ctaEyebrow: "Early access",
-      ctaH: ["Want Spark ", "on your phone?"],
-      ctaSub: "Spark is in active development for iOS. Drop us a line and we'll add you to the early access list.",
+      ctaEyebrow: "Out now for iPhone",
+      ctaH: ["Get Spark ", "on your phone."],
+      ctaSub: "Spark is live on the App Store. Download it, allow Screen Time, and watch your day light up.",
       footTagline: "Lights on. Phone down.",
       footContact: "Contact",
       footBy: "Made by Acadeller",
@@ -584,7 +590,9 @@ export const content: Record<Lang, LandingContent> = {
       heroAccent: "Más brillo.",
       heroSub: "Spark es una bombilla que vive en tu iPhone. Si haces doomscrolling, se apaga. Suelta el móvil y vuelve a encenderse, y con la energía que ganas construye un pueblo diminuto.",
       heroImageAlt: "Spark, una bombilla sonriente",
-      ctaPrimary: "Consigue acceso anticipado",
+      storeUrl: "https://apps.apple.com/us/app/acadeller-spark-screen-time/id6801905033",
+      storeLead: "Consíguelo en el",
+      storeAria: "Consigue Acadeller Spark en el App Store",
       ctaSecondary: "Mira cómo reacciona",
       navCta: "Quiero Spark",
       heroPoke: "pst, tócame",
@@ -624,7 +632,7 @@ export const content: Record<Lang, LandingContent> = {
       chargeEarn: "+50 de energía",
       journeyDays: ["L", "M", "X", "J", "V", "S", "D"],
       journeyStreak: "días de racha",
-      townKicker: "Spark Town",
+      townKicker: "Acadeller Town",
       townH: ["El foco construye ", "un pueblo diminuto."],
       townSub: "Cada Carga da energía. Gástala en casitas, molinos, huertos de calabazas y más terreno, en un claro del bosque. Coloca una casa y se muda un vecino nuevo.",
       townEnergy: "de energía",
@@ -649,9 +657,9 @@ export const content: Record<Lang, LandingContent> = {
         ["No vemos tus apps", "Tu selección se guarda como tokens opacos del sistema en tu dispositivo. Ni siquiera nosotros sabemos qué apps bloqueaste."],
         ["Solo sale tu cuenta", "Nombre, correo y si tu suscripción está activa. Esa es la lista completa."],
       ],
-      ctaEyebrow: "Acceso anticipado",
-      ctaH: ["¿Quieres Spark ", "en tu móvil?"],
-      ctaSub: "Spark está en desarrollo activo para iOS. Escríbenos y te añadimos a la lista de acceso anticipado.",
+      ctaEyebrow: "Ya disponible para iPhone",
+      ctaH: ["Llévate a Spark ", "en tu móvil."],
+      ctaSub: "Spark ya está en el App Store. Descárgala, permite Tiempo de uso y mira cómo se ilumina tu día.",
       footTagline: "Luces encendidas. Móvil abajo.",
       footContact: "Contacto",
       footBy: "Hecho por Acadeller",
