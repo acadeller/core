@@ -1946,10 +1946,11 @@ a:hover > .sp-arrow {
   overflow: visible;
 }
 
-.rig-arm-drawn rect {
+.rig-arm-drawn path {
   fill: #fcd727;
   stroke: #f29802;
   stroke-width: 18;
+  stroke-linejoin: round;
 }
 
 .rig-arm-drawn ellipse {

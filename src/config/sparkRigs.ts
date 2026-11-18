@@ -37,9 +37,9 @@ export interface Rig {
   face: { origin: Point; size: Size };
   /** There's a `face-closed` image for blinking. */
   closedFace: boolean;
-  /** Arms drawn here instead of taken from the arm images: a rounded bar from each shoulder,
-   *  `length` between its end centres, `radius` thick, leaning `lean` degrees outward at rest. */
-  drawnArms?: { left: Point; right: Point; length: number; radius: number; lean: number };
+  /** Arms drawn here instead of taken from the arm images (the shape is in Rig.astro): where
+   *  each drawing's box is in the canvas, and the shoulder it turns about. */
+  drawnArms?: { size: Size; left: { origin: Point; pivot: Point }; right: { origin: Point; pivot: Point } };
   /** Eyelids drawn over the face where there's no closed face: [x, y, width, height] in the face image. */
   lids?: [number, number, number, number][];
   armLeft: RigLimb;
@@ -90,9 +90,14 @@ export const rigs: Record<RigKind, Rig> = {
     // Spark's arm images were cut out of a finished drawing: they have no shoulder, just a
     // ragged end where the body was. That's fine for the app, which only swings them a
     // little, but here Spark waves and cheers, and a lifted arm showed the cut, or came up
-    // short when the cut was hidden. So the site draws Spark's arms itself, measured from
-    // those images (place, size, colours), with a round shoulder that can turn any way.
-    drawnArms: { left: [369, 753], right: [876, 753], length: 159, radius: 60, lean: 12.7 },
+    // short when the cut was hidden. So the site draws Spark's arms itself, traced from
+    // those images (the same soft, tapering shape, place and colours), with a round shoulder
+    // added so they can turn any way.
+    drawnArms: {
+      size: [170, 290],
+      left: { origin: [257, 693], pivot: [357, 743] },
+      right: { origin: [816, 693], pivot: [886, 743] },
+    },
     legLeft: { origin: [412, 916], joint: [540, 1004], size: [192, 255] },
     legRight: { origin: [644, 915], joint: [709, 1004], size: [192, 256] },
     extras: [],
