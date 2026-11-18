@@ -82,8 +82,12 @@ export const rigs: Record<RigKind, Rig> = {
       [4, 6, 190, 236],
       [289, 0, 186, 240],
     ],
-    armLeft: { origin: [270, 712], joint: [398, 742], size: [203, 262] },
-    armRight: { origin: [776, 713], joint: [845, 743], size: [202, 261] },
+    // Spark's arms were cut out of a finished drawing: they have no shoulder, just a ragged
+    // end where the body was. The app only swings them a little, about [398, 742] and
+    // [845, 743]. Here they also lift, so they turn about a point well inside the body
+    // instead, and the ragged end stays behind it whatever the angle.
+    armLeft: { origin: [270, 712], joint: [447, 772], size: [203, 262] },
+    armRight: { origin: [776, 713], joint: [796, 772], size: [202, 261] },
     legLeft: { origin: [412, 916], joint: [540, 1004], size: [192, 255] },
     legRight: { origin: [644, 915], joint: [709, 1004], size: [192, 256] },
     extras: [],

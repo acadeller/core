@@ -1978,16 +1978,6 @@ a:hover > .sp-arrow {
   animation: rig-glow calc(var(--period) / 2) ease-in-out infinite alternate;
 }
 
-/* Spark's arms were cut out of a finished drawing, so the end that sat behind the body is
-   ragged. It never shows at rest; trimming it keeps it from showing when an arm lifts. */
-.rig-spark .rig-arm-r {
-  clip-path: inset(0 0 0 27%);
-}
-
-.rig-spark .rig-arm-l {
-  clip-path: inset(0 27% 0 0);
-}
-
 /* An arm hangs down and out from the shoulder and is drawn behind the body, so "up" stops
    about a quarter turn out: any further and it's hidden behind the body. */
 .rig-wave .rig-arm-r {
@@ -2094,10 +2084,10 @@ a:hover > .sp-arrow {
 
 @keyframes rig-wave {
   0%, 56%, 100% { transform: rotate(0deg); }
-  63% { transform: rotate(-78deg); }
-  69% { transform: rotate(-52deg); }
-  75% { transform: rotate(-78deg); }
-  81% { transform: rotate(-52deg); }
+  63% { transform: rotate(-84deg); }
+  69% { transform: rotate(-58deg); }
+  75% { transform: rotate(-84deg); }
+  81% { transform: rotate(-58deg); }
   92% { transform: rotate(0deg); }
 }
 
