@@ -51,13 +51,12 @@ const extra = (e: (typeof rig.extras)[number]) =>
     .filter(Boolean)
     .join("; ");
 
-// A drawn arm (see `drawnArms`). The outline is traced from Spark's right arm image, in that
-// image's own coordinates, with the missing shoulder rounded off at the top: narrow at the
-// shoulder, fuller toward the hand, bowing outward. The left arm is its mirror image. Both
-// hang a little away from the body, as they do in the artwork.
+// A drawn arm (see `drawnArms`): a soft bean hanging straight down from its shoulder at
+// (0, 0), narrow at the shoulder and fuller toward the hand, the size of the artwork's arm.
+// It's leaned outward by the rig's `lean`; the shoulder end sits behind the body.
 const arms = rig.drawnArms;
-const ARM_VIEW = "40 -20 170 290";
-const ARM_PATH = "M64 44 C52 -22 150 -26 160 26 C171 72 190 122 190 184 C190 230 164 250 132 248 C98 246 70 228 66 184 C62 138 71 92 64 44 Z";
+const ARM_VIEW = "-70 -60 140 310";
+const ARM_PATH = "M-37 0 C-37 -50 37 -50 37 0 C40 70 50 120 50 180 C50 215 28 233 0 233 C-28 233 -50 215 -50 180 C-50 120 -40 70 -37 0 Z";
 
 const face = box(rig.face.origin, rig.face.size);
 const lid = ([x, y, w, h]: [number, number, number, number]) =>
@@ -80,12 +79,13 @@ const lid = ([x, y, w, h]: [number, number, number, number]) =>
       (["left", "right"] as const).map((side) => (
         <span
           class={`rig-arm rig-arm-${side[0]} rig-arm-drawn`}
-          style={`${box(arms[side].origin, arms.size, arms[side].pivot)}; rotate: ${side === "left" ? 10 : -10}deg`}
+          style={`${box(arms[side].origin, arms.size, arms[side].pivot)}; rotate: ${side === "left" ? arms.lean : -arms.lean}deg`}
         >
           <svg viewBox={ARM_VIEW}>
-            <g transform={side === "left" ? "translate(250 0) scale(-1 1)" : undefined}>
+            {/* The highlight is on the outer side of each arm. */}
+            <g transform={side === "left" ? "scale(-1 1)" : undefined}>
               <path d={ARM_PATH} />
-              <ellipse cx="150" cy="168" rx="13" ry="44" transform="rotate(-9 150 168)" />
+              <ellipse cx="18" cy="150" rx="11" ry="40" transform="rotate(-4 18 150)" />
             </g>
           </svg>
         </span>
