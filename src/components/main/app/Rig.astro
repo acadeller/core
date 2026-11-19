@@ -51,12 +51,12 @@ const extra = (e: (typeof rig.extras)[number]) =>
     .filter(Boolean)
     .join("; ");
 
-// A drawn arm (see `drawnArms`): a soft bean hanging straight down from its shoulder at
-// (0, 0), narrow at the shoulder and fuller toward the hand, the size of the artwork's arm.
+// A drawn arm (see `drawnArms`): a plump oval hanging straight down from its shoulder at
+// (0, 0), round at both ends and fullest toward the hand, like the arm in the app's artwork.
 // It's leaned outward by the rig's `lean`; the shoulder end sits behind the body.
 const arms = rig.drawnArms;
 const ARM_VIEW = "-70 -60 140 310";
-const ARM_PATH = "M-37 0 C-37 -50 37 -50 37 0 C40 70 50 120 50 180 C50 215 28 233 0 233 C-28 233 -50 215 -50 180 C-50 120 -40 70 -37 0 Z";
+const ARM_PATH = "M0 -40 C40 -40 66 34 66 112 C66 174 42 214 0 214 C-42 214 -66 174 -66 112 C-66 34 -40 -40 0 -40 Z";
 
 const face = box(rig.face.origin, rig.face.size);
 const lid = ([x, y, w, h]: [number, number, number, number]) =>
@@ -85,7 +85,7 @@ const lid = ([x, y, w, h]: [number, number, number, number]) =>
             {/* The highlight is on the outer side of each arm. */}
             <g transform={side === "left" ? "scale(-1 1)" : undefined}>
               <path d={ARM_PATH} />
-              <ellipse cx="18" cy="150" rx="11" ry="40" transform="rotate(-4 18 150)" />
+              <ellipse cx="26" cy="128" rx="11" ry="34" transform="rotate(-6 26 128)" />
             </g>
           </svg>
         </span>
