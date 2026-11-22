@@ -2192,7 +2192,7 @@ a:hover > .sp-arrow {
 .sp-foot {
   position: relative;
   margin-top: 72px;
-  background: #2d7a4a;
+  background: #3d7355;
   color: #fff;
   overflow: hidden;
 }
@@ -2201,7 +2201,7 @@ a:hover > .sp-arrow {
 .sp-foot-scene {
   position: relative;
   aspect-ratio: 5 / 3;
-  background: linear-gradient(180deg, #251f4d 0%, #4d3b86 13%, #b9668a 24%, #ff9f6b 32%, #ffc873 40%);
+  background: linear-gradient(180deg, #33304f 0%, #4d476e 20%, #8f7189 38%, #d9a48f 50%, #efcfa6 60%);
 }
 
 .sp-foot-stars span {
@@ -2215,15 +2215,14 @@ a:hover > .sp-arrow {
 .sp-foot-word {
   position: absolute;
   left: 50%;
-  top: 4%;
+  top: 19%;
   translate: -50% 0;
-  color: var(--s-sun);
+  color: #f4d98a;
   font-size: min(27vw, 450px);
   font-weight: 800;
   line-height: 0.8;
   letter-spacing: -0.06em;
-  text-shadow: 0 0 70px rgba(255, 201, 40, 0.6);
-  animation: sp-ember 4s ease-in-out infinite alternate;
+  text-shadow: 0 0 60px rgba(244, 217, 138, 0.3);
   user-select: none;
 }
 
@@ -2234,8 +2233,8 @@ a:hover > .sp-arrow {
   border: 2.5px solid var(--s-ink);
   border-radius: 50%;
   background:
-    radial-gradient(ellipse 60% 16% at 50% 0%, rgba(255, 214, 120, 0.4), transparent 70%),
-    linear-gradient(180deg, #4fae69 0%, #379458 9%, #2d7a4a 32%);
+    radial-gradient(ellipse 60% 14% at 50% 0%, rgba(244, 217, 138, 0.22), transparent 70%),
+    linear-gradient(180deg, #6fa680 0%, #4f8a65 10%, #3d7355 30%);
 }
 
 .sp-foot-piece,
@@ -2267,7 +2266,7 @@ a:hover > .sp-arrow {
   aspect-ratio: 1;
   translate: -50% -50%;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(255, 224, 120, 0.8), rgba(255, 224, 120, 0));
+  background: radial-gradient(closest-side, rgba(255, 228, 150, 0.5), rgba(255, 228, 150, 0));
   animation: rig-glow 1.6s ease-in-out infinite alternate;
 }
 
@@ -2283,8 +2282,8 @@ a:hover > .sp-arrow {
   animation: sp-fly 12s ease-in-out infinite;
 }
 
-.sp-foot-flyer-1 { left: 22%; top: 12%; }
-.sp-foot-flyer-2 { left: 82%; top: 8%; width: 5.4%; animation-duration: 16s; animation-direction: reverse; }
+.sp-foot-flyer-1 { left: 16%; top: 22%; }
+.sp-foot-flyer-2 { left: 84%; top: 14%; width: 5.4%; animation-duration: 16s; animation-direction: reverse; }
 
 .sp-foot-bar {
   position: relative;
@@ -2294,7 +2293,7 @@ a:hover > .sp-arrow {
   justify-content: space-between;
   gap: 18px 36px;
   padding: 30px clamp(22px, 6vw, 96px) 40px;
-  background: #2d7a4a;
+  background: #3d7355;
 }
 
 .sp-foot-brand {
@@ -2339,10 +2338,6 @@ a:hover > .sp-arrow {
   color: rgba(255, 255, 255, 0.82);
 }
 
-@keyframes sp-ember {
-  from { opacity: 0.92; text-shadow: 0 0 40px rgba(255, 201, 40, 0.4); }
-  to { opacity: 1; text-shadow: 0 0 90px rgba(255, 201, 40, 0.8); }
-}
 
 /* Strolls run along the Town's grid lines: two across for every one down. */
 @keyframes sp-stroll-a {
@@ -2944,31 +2939,6 @@ a:hover > .sp-arrow {
   height: 18px;
 }
 
-/* Process */
-
-.st-process {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: clamp(18px, 2.4vw, 32px);
-}
-
-.st-step-no {
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  background: var(--s-sun);
-  font-size: 17px;
-  font-weight: 700;
-}
-
-.landing-page .spark .st-step .st-h3 {
-  margin: 20px 0 8px;
-}
-
-.st-step .st-body {
-  font-size: 15px;
-}
-
 /* Contact */
 
 .st-contact {
@@ -3041,10 +3011,6 @@ a:hover > .sp-arrow {
     grid-template-columns: 1fr;
   }
 
-  .st-process {
-    grid-template-columns: 1fr 1fr;
-  }
-
   .st-service {
     grid-template-columns: 52px minmax(0, 1fr) 20px;
   }
@@ -3084,10 +3050,6 @@ a:hover > .sp-arrow {
 
   .st-strip li + li::before {
     margin: 0 10px;
-  }
-
-  .st-process {
-    grid-template-columns: 1fr;
   }
 
   .st-neighbours-label {
@@ -3154,7 +3116,7 @@ a:hover > .sp-arrow {
 
 /* The studio's name is nearly twice as long as Spark's. */
 .sp-foot-studio .sp-foot-word {
-  top: 9%;
+  top: 27%;
   font-size: min(16.5vw, 280px);
 }
 
@@ -3260,7 +3222,7 @@ a:hover > .sp-arrow {
   }
 
   .sp-foot-word {
-    top: 9%;
+    top: 25%;
     font-size: 36vw;
   }
 

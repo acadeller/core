@@ -12,11 +12,12 @@ export interface Props {
 const { word } = Astro.props;
 
 // The Town's art is drawn from above (isometric), so it only looks at home on ground that's
-// also seen from above. The hill is a tall slope filling most of the scene, and everything
+// also seen from above. The hill is a slope filling the lower half of the scene, under a
+// wide, calm sky, and everything
 // stands ON it at its own depth rather than along the skyline: `x` and `y` are where a thing
 // touches the ground, in % of the scene, and things further down the slope are nearer, so
 // they're drawn larger and in front.
-const CREST = 34; // % of the scene's height above the top of the hill, at its middle
+const CREST = 50; // % of the scene's height above the top of the hill, at its middle
 const HALF_WIDTH = 92; // the hill ellipse's half width, % of the scene's width
 /** The skyline at `x`: nothing may stand above it. */
 const skyline = (x: number) => {
@@ -30,28 +31,17 @@ const scale = (y: number) => 0.8 + 0.75 * near(y);
 // name, x, y, width at the skyline (% of the scene's width), and how much of the image's
 // height is above the point where it touches the ground.
 const things: [string, number, number, number, number][] = [
-  ["tree", 5, 49, 9.5, 88],
-  ["windmill", 15, 50, 10.5, 82],
-  ["tree", 26, 43, 8, 88],
-  ["cottage", 35, 50, 11.5, 72],
-  ["lamp", 44.5, 46, 3.6, 90],
-  ["bench", 57, 46, 4.6, 74],
-  ["house", 68, 51, 12, 74],
-  ["tree", 80, 45, 8, 88],
-  ["tree", 93, 51, 9.5, 88],
-  ["hay-bale", 9, 65, 4.4, 74],
-  ["scarecrow", 22, 66, 3.8, 86],
-  ["pumpkins", 31, 71, 5, 70],
-  ["well", 43, 63, 4.2, 84],
-  ["stall", 60, 67, 5.6, 82],
-  ["flower-bed", 74, 70, 5, 70],
-  ["tree", 89, 70, 8.5, 88],
-  ["tree", 3, 87, 8.5, 88],
-  ["flower-bed", 16, 85, 5, 70],
-  ["bench", 37, 83, 4.6, 74],
-  ["lamp", 52, 81, 3.6, 90],
-  ["pumpkins", 66, 87, 5, 70],
-  ["hay-bale", 81, 86, 4.4, 74],
+  ["tree", 7, 63, 9.5, 88],
+  ["windmill", 19, 62, 10.5, 82],
+  ["cottage", 34, 63, 11.5, 72],
+  ["lamp", 43.5, 59, 3.6, 90],
+  ["bench", 57, 59, 4.6, 74],
+  ["house", 68, 64, 12, 74],
+  ["tree", 81, 60, 8, 88],
+  ["tree", 93, 66, 9.5, 88],
+  ["flower-bed", 22, 84, 5, 70],
+  ["well", 41, 80, 4.2, 84],
+  ["pumpkins", 74, 86, 5, 70],
 ];
 
 const scene = things.map(([name, x, y, width, anchor]) => {
@@ -60,17 +50,16 @@ const scene = things.map(([name, x, y, width, anchor]) => {
 });
 
 const folk: { kind: RigKind; x: number; y: number; width: number; mode: "idle" | "sway" | "hop" | "walk"; path?: string }[] = [
-  { kind: "spark", x: 50, y: 48, width: 5.4, mode: "sway" },
-  { kind: "frog", x: 27, y: 58, width: 3.8, mode: "walk", path: "a" },
-  { kind: "mushroom", x: 71, y: 60, width: 3.8, mode: "walk", path: "b" },
-  { kind: "candle", x: 50, y: 70, width: 3.8, mode: "idle" },
-  { kind: "cloud", x: 41, y: 84, width: 3.8, mode: "hop" },
+  { kind: "spark", x: 50, y: 62, width: 5.4, mode: "sway" },
+  { kind: "frog", x: 30, y: 73, width: 3.8, mode: "walk", path: "a" },
+  { kind: "mushroom", x: 68, y: 75, width: 3.8, mode: "walk", path: "b" },
+  { kind: "candle", x: 55, y: 88, width: 3.8, mode: "idle" },
 ];
 const people = folk.map((f) => ({ ...f, width: f.width * scale(f.y) }));
 
-const stars = Array.from({ length: 18 }, (_, i) => ({
+const stars = Array.from({ length: 14 }, (_, i) => ({
   left: (i * 61 + 7) % 100,
-  top: (i * 37 + 5) % 30,
+  top: (i * 37 + 5) % 38,
   size: 2 + (i % 3),
   delay: (i * 0.37) % 3,
 }));

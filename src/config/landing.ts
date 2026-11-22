@@ -99,7 +99,6 @@ export interface AppContent {
 export interface LandingContent {
   nav: string[];
   cta: string;
-  eyebrow: string;
   heroLead: string;
   heroAccent: string;
   heroSub: string;
@@ -129,9 +128,6 @@ export interface LandingContent {
     link: string;
     linkUrl: string;
   };
-  procNo: string;
-  procH: [string, string];
-  process: [string, string, string][];
   ctaEyebrow: string;
   ctaH: [string, string];
   ctaSub: string;
@@ -166,7 +162,6 @@ export const content: Record<Lang, LandingContent> = {
   en: {
     nav: ["Work", "Services", "Process", "Contact"],
     cta: "Start a project",
-    eyebrow: "Now booking · Q3 2026",
     heroLead: "Software, designed",
     heroAccent: "for the way you work.",
     heroSub: "Acadeller is a software studio turning ambitious product ideas into shipped reality — web platforms, mobile apps, and AI tools, built end-to-end by a tight team of engineers and designers.",
@@ -202,14 +197,6 @@ export const content: Record<Lang, LandingContent> = {
       link: "App Store →",
       linkUrl: "https://apps.apple.com/es/app/nika-tcg-optcg-scanner/id6758277197",
     },
-    procNo: "03 / Process",
-    procH: ["How we ", "actually work."],
-    process: [
-      ["01", "Discover", "Listen, audit, and frame the real problem before touching a pixel."],
-      ["02", "Design", "Wireframes, then hi-fi, then working demos. Decisions in a week."],
-      ["03", "Build", "Ship in slices. Weekly releases. You see progress every Friday."],
-      ["04", "Scale", "Measure, iterate, and hand over with documentation that doesn't lie."],
-    ],
     ctaEyebrow: "Get in touch",
     ctaH: ["Let's build ", "something together."],
     ctaSub: "Have a project in mind? Send us a brief and we'll get back to you within one business day.",
@@ -535,7 +522,6 @@ export const content: Record<Lang, LandingContent> = {
   es: {
     nav: ["Trabajos", "Servicios", "Proceso", "Contacto"],
     cta: "Empezar proyecto",
-    eyebrow: "Disponible · Q3 2026",
     heroLead: "Software diseñado",
     heroAccent: "para cómo trabajas.",
     heroSub: "Acadeller es un estudio de software que convierte ideas ambiciosas en producto real — plataformas web, apps móviles y herramientas de IA, construidas de principio a fin por un equipo pequeño de ingenieros y diseñadores.",
@@ -571,14 +557,6 @@ export const content: Record<Lang, LandingContent> = {
       link: "App Store →",
       linkUrl: "https://apps.apple.com/es/app/nika-tcg-optcg-scanner/id6758277197",
     },
-    procNo: "03 / Proceso",
-    procH: ["Cómo ", "trabajamos."],
-    process: [
-      ["01", "Descubrir", "Escuchar, auditar y enmarcar el problema antes de tocar un pixel."],
-      ["02", "Diseñar", "Wireframes, luego hi-fi, luego demos vivas. Decisiones en una semana."],
-      ["03", "Construir", "Entregar por partes. Releases semanales. Ves progreso cada viernes."],
-      ["04", "Escalar", "Medir, iterar y entregar con documentación que no miente."],
-    ],
     ctaEyebrow: "Contacto",
     ctaH: ["Construyamos algo ", "juntos."],
     ctaSub: "¿Tienes un proyecto en mente? Envíanos un brief y te responderemos en un día laborable.",
