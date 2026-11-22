@@ -31,17 +31,8 @@ const scale = (y: number) => 0.8 + 0.75 * near(y);
 // name, x, y, width at the skyline (% of the scene's width), and how much of the image's
 // height is above the point where it touches the ground.
 const things: [string, number, number, number, number][] = [
-  ["tree", 7, 63, 9.5, 88],
-  ["windmill", 19, 62, 10.5, 82],
-  ["cottage", 34, 63, 11.5, 72],
-  ["lamp", 43.5, 59, 3.6, 90],
-  ["bench", 57, 59, 4.6, 74],
-  ["house", 68, 64, 12, 74],
-  ["tree", 81, 60, 8, 88],
-  ["tree", 93, 66, 9.5, 88],
-  ["flower-bed", 22, 84, 5, 70],
-  ["well", 41, 80, 4.2, 84],
-  ["pumpkins", 74, 86, 5, 70],
+  ["tree", 31, 64, 10.5, 88],
+  ["tree", 69, 64, 10.5, 88],
 ];
 
 const scene = things.map(([name, x, y, width, anchor]) => {
@@ -51,9 +42,6 @@ const scene = things.map(([name, x, y, width, anchor]) => {
 
 const folk: { kind: RigKind; x: number; y: number; width: number; mode: "idle" | "sway" | "hop" | "walk"; path?: string }[] = [
   { kind: "spark", x: 50, y: 62, width: 5.4, mode: "sway" },
-  { kind: "frog", x: 30, y: 73, width: 3.8, mode: "walk", path: "a" },
-  { kind: "mushroom", x: 68, y: 75, width: 3.8, mode: "walk", path: "b" },
-  { kind: "candle", x: 55, y: 88, width: 3.8, mode: "idle" },
 ];
 const people = folk.map((f) => ({ ...f, width: f.width * scale(f.y) }));
 
