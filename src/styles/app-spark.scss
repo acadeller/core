@@ -2215,7 +2215,7 @@ a:hover > .sp-arrow {
 .sp-foot-word {
   position: absolute;
   left: 50%;
-  top: 28%;
+  top: 25%;
   translate: -50% 0;
   color: var(--s-sun);
   font-size: min(27vw, 450px);
@@ -3123,7 +3123,7 @@ a:hover > .sp-arrow {
 
 /* The studio's name is nearly twice as long as Spark's. */
 .sp-foot-studio .sp-foot-word {
-  top: 35.5%;
+  top: 29%;
   font-size: min(19vw, 320px);
 }
 
@@ -3201,7 +3201,7 @@ a:hover > .sp-arrow {
   }
 
   .sp-foot-studio .sp-foot-word {
-    top: 44%;
+    top: 40%;
     font-size: 21vw;
   }
 
@@ -3230,7 +3230,7 @@ a:hover > .sp-arrow {
   }
 
   .sp-foot-word {
-    top: 36%;
+    top: 34%;
     font-size: 36vw;
   }
 
