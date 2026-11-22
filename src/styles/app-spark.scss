@@ -2200,8 +2200,8 @@ a:hover > .sp-arrow {
 /* Everything in the scene is placed and sized in % of it, so its height follows its width. */
 .sp-foot-scene {
   position: relative;
-  aspect-ratio: 5 / 3;
-  background: linear-gradient(180deg, #251f4d 0%, #4d3b86 19%, #b9668a 35%, #ff9f6b 47%, #ffc873 59%);
+  aspect-ratio: 2 / 1;
+  background: linear-gradient(180deg, #251f4d 0%, #4d3b86 23%, #b9668a 42%, #ff9f6b 56%, #ffc873 70%);
 }
 
 .sp-foot-stars span {
@@ -2215,7 +2215,7 @@ a:hover > .sp-arrow {
 .sp-foot-word {
   position: absolute;
   left: 50%;
-  top: 19%;
+  top: 28%;
   translate: -50% 0;
   color: var(--s-sun);
   font-size: min(27vw, 450px);
@@ -2247,6 +2247,7 @@ a:hover > .sp-arrow {
 
 /* A piece hangs from the point where it touches the ground; a resident from its feet. */
 .sp-foot-piece {
+  left: var(--x);
   translate: -50% var(--a);
 }
 
@@ -3122,8 +3123,8 @@ a:hover > .sp-arrow {
 
 /* The studio's name is nearly twice as long as Spark's. */
 .sp-foot-studio .sp-foot-word {
-  top: 27%;
-  font-size: min(16.5vw, 280px);
+  top: 35.5%;
+  font-size: min(19vw, 320px);
 }
 
 .sp-foot-studio .sp-foot-brand {
@@ -3200,6 +3201,7 @@ a:hover > .sp-arrow {
   }
 
   .sp-foot-studio .sp-foot-word {
+    top: 44%;
     font-size: 21vw;
   }
 
@@ -3228,9 +3230,17 @@ a:hover > .sp-arrow {
   }
 
   .sp-foot-word {
-    top: 25%;
+    top: 36%;
     font-size: 36vw;
   }
+
+  /* Only the middle half of the scene shows, so the trees come in toward it. */
+  .sp-foot-piece {
+    left: calc(50% + (var(--x) - 50%) * 0.6);
+  }
+
+  .sp-foot-flyer-1 { left: 31%; }
+  .sp-foot-flyer-2 { left: 65%; }
 
   .sp-foot-bar {
     flex-direction: column;
