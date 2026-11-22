@@ -2192,7 +2192,7 @@ a:hover > .sp-arrow {
 .sp-foot {
   position: relative;
   margin-top: 72px;
-  background: #3d7355;
+  background: #2d7a4a;
   color: #fff;
   overflow: hidden;
 }
@@ -2201,7 +2201,7 @@ a:hover > .sp-arrow {
 .sp-foot-scene {
   position: relative;
   aspect-ratio: 5 / 3;
-  background: linear-gradient(180deg, #33304f 0%, #4d476e 20%, #8f7189 38%, #d9a48f 50%, #efcfa6 60%);
+  background: linear-gradient(180deg, #251f4d 0%, #4d3b86 19%, #b9668a 35%, #ff9f6b 47%, #ffc873 59%);
 }
 
 .sp-foot-stars span {
@@ -2217,12 +2217,13 @@ a:hover > .sp-arrow {
   left: 50%;
   top: 19%;
   translate: -50% 0;
-  color: #f4d98a;
+  color: var(--s-sun);
   font-size: min(27vw, 450px);
   font-weight: 800;
   line-height: 0.8;
   letter-spacing: -0.06em;
-  text-shadow: 0 0 60px rgba(244, 217, 138, 0.3);
+  text-shadow: 0 0 70px rgba(255, 201, 40, 0.6);
+  animation: sp-ember 4s ease-in-out infinite alternate;
   user-select: none;
 }
 
@@ -2233,8 +2234,8 @@ a:hover > .sp-arrow {
   border: 2.5px solid var(--s-ink);
   border-radius: 50%;
   background:
-    radial-gradient(ellipse 60% 14% at 50% 0%, rgba(244, 217, 138, 0.22), transparent 70%),
-    linear-gradient(180deg, #6fa680 0%, #4f8a65 10%, #3d7355 30%);
+    radial-gradient(ellipse 60% 16% at 50% 0%, rgba(255, 214, 120, 0.4), transparent 70%),
+    linear-gradient(180deg, #4fae69 0%, #379458 9%, #2d7a4a 32%);
 }
 
 .sp-foot-piece,
@@ -2266,7 +2267,7 @@ a:hover > .sp-arrow {
   aspect-ratio: 1;
   translate: -50% -50%;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(255, 228, 150, 0.5), rgba(255, 228, 150, 0));
+  background: radial-gradient(closest-side, rgba(255, 224, 120, 0.8), rgba(255, 224, 120, 0));
   animation: rig-glow 1.6s ease-in-out infinite alternate;
 }
 
@@ -2293,7 +2294,7 @@ a:hover > .sp-arrow {
   justify-content: space-between;
   gap: 18px 36px;
   padding: 30px clamp(22px, 6vw, 96px) 40px;
-  background: #3d7355;
+  background: #2d7a4a;
 }
 
 .sp-foot-brand {
@@ -2340,6 +2341,11 @@ a:hover > .sp-arrow {
 
 
 /* Strolls run along the Town's grid lines: two across for every one down. */
+@keyframes sp-ember {
+  from { opacity: 0.92; text-shadow: 0 0 40px rgba(255, 201, 40, 0.4); }
+  to { opacity: 1; text-shadow: 0 0 90px rgba(255, 201, 40, 0.8); }
+}
+
 @keyframes sp-stroll-a {
   from { translate: -50% -98%; }
   to { translate: 250% -30%; }
