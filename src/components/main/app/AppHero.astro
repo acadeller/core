@@ -1,57 +1,60 @@
 ---
-// AppHero.astro - Hero for the Acadeller Spark app page: the pitch, the App Store button, a
-// few stickers of what the app shows, and a pokeable Spark on its hill
+// AppHero.astro - Hero for the Acadeller Spark app page, everything on one centred column:
+// Spark, lit and lively and waiting to be poked, then the line, then one big App Store
+// button. The light it gives off ripples out behind, and the neighbours float at the edges.
 import AppStoreBadge from "./AppStoreBadge.astro";
-import SparkSky from "./SparkSky.astro";
-import SparkStage from "./SparkStage.astro";
+import Rig from "./Rig.astro";
 import { content, type Lang } from "@/config/landing";
+import type { RigKind } from "@/config/sparkRigs";
 
 const defaultLang: Lang = "en";
 const t = content[defaultLang].app;
+
+const friends: [kind: RigKind, mode: "idle" | "sway" | "hop" | "fly"][] = [
+  ["cloud", "sway"],
+  ["frog", "hop"],
+  ["moth", "fly"],
+  ["mushroom", "sway"],
+];
 ---
 
-<header class="sp-slab sp-hero" id="top">
-  <SparkSky />
-
-  <div class="sp-stickers" aria-hidden="true">
-    <div class="sp-sticker sp-sticker-score sp-pop" style="--d: .5s">
-      <span class="sp-sticker-label" data-t="moodScore">{t.moodScore}</span>
-      <strong>87<small>%</small></strong>
-      <span class="sp-sticker-bar"><i></i></span>
-    </div>
-    <div class="sp-sticker sp-sticker-streak sp-pop" style="--d: .62s">
-      <strong>7</strong>
-      <span data-t="journeyStreak">{t.journeyStreak}</span>
-    </div>
-    <div class="sp-sticker sp-sticker-energy sp-pop" style="--d: .56s">
-      <svg class="sp-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" /></svg>
-      <span data-t="chargeEarn">{t.chargeEarn}</span>
-    </div>
-    <div class="sp-sticker sp-sticker-shield sp-pop" style="--d: .68s">
-      <svg viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h1zm2 0h6V7a3 3 0 0 0-6 0v3z" /></svg>
-      <span>
-        <b data-t="limitChips.0">{t.limitChips[0]}</b>
-        <em data-t="limitShielded">{t.limitShielded}</em>
-      </span>
-    </div>
+<header class="sp-hero" id="top">
+  <div class="sp-hero-light" aria-hidden="true">
+    {[0, 1, 2, 3].map((i) => <span class="sp-hero-ring" style={`--i: ${i}`} />)}
   </div>
+  {friends.map(([kind, mode], i) => (
+    <span class={`sp-hero-friend sp-hero-friend-${i + 1}`} aria-hidden="true">
+      <span><Rig kind={kind} mode={mode} offset={i * 0.9} /></span>
+    </span>
+  ))}
 
-  <div class="sp-hero-copy">
-    <span class="sp-pill sp-pop" style="--d: 0s">
+  <div class="sp-hero-in">
+    <div class="sp-hero-stage sp-pop" id="sp-hero-stage" style="--d: 0s">
+      <span class="sp-hero-rays" aria-hidden="true"></span>
+      <span class="sp-hero-halo" aria-hidden="true"></span>
+      {[1, 2, 3, 4, 5, 6].map((i) => (
+        <svg class={`sp-hero-glint sp-hero-glint-${i}`} viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 7 4 10 12 12-8 2-11 5-12 12-1-7-4-10-12-12 8-2 11-5 12-12z" /></svg>
+      ))}
+      <span class="sp-hero-shadow" aria-hidden="true"></span>
+      <div class="sp-bubble" id="sp-bubble" aria-live="polite">{t.heroPoke}</div>
+      <button class="sp-mascot" id="sp-mascot" type="button" aria-label={t.heroPoke} data-t-aria="heroPoke">
+        <span class="sp-live"><Rig kind="spark" mode="wave" /></span>
+      </button>
+    </div>
+
+    <h1 class="sp-h1">
+      <span class="sp-line sp-pop" style="--d: .1s" data-t="heroLead">{t.heroLead}</span>
+      <span class="sp-line sp-pop sp-mark" style="--d: .2s" data-t="heroAccent">{t.heroAccent}</span>
+    </h1>
+    <p class="sp-sub sp-pop" style="--d: .3s" data-t="heroSub">{t.heroSub}</p>
+    <div class="sp-cta-row sp-pop" style="--d: .4s">
+      <AppStoreBadge size="lg" />
+    </div>
+    <span class="sp-hero-note sp-pop" style="--d: .5s">
       <span class="sp-pill-dot"></span>
       <span data-t="eyebrow">{t.eyebrow}</span>
     </span>
-    <h1 class="sp-h1">
-      <span class="sp-line sp-pop" style="--d: .08s" data-t="heroLead">{t.heroLead}</span>
-      <span class="sp-line sp-pop sp-mark" style="--d: .2s" data-t="heroAccent">{t.heroAccent}</span>
-    </h1>
-    <p class="sp-sub sp-pop" style="--d: .32s" data-t="heroSub">{t.heroSub}</p>
-    <div class="sp-cta-row sp-pop" style="--d: .42s">
-      <AppStoreBadge size="lg" />
-    </div>
   </div>
-
-  <SparkStage />
 </header>
 
 <div class="sp-ticker" aria-hidden="true">

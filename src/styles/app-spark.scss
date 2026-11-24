@@ -320,29 +320,317 @@ a:hover > .sp-arrow {
   animation-delay: var(--d, 0s);
 }
 
-/* ---------- Hero ---------- */
+/* ---------- Hero ----------
+   One centred column on the page's own paper: Spark, the line, the App Store button. */
 
 .sp-hero {
   --px: 0;
   --py: 0;
-  padding-top: clamp(30px, 4vw, 54px);
-  padding-bottom: 0;
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: calc(100svh - 86px);
+  padding: clamp(8px, 2vh, 28px) 20px clamp(36px, 6vh, 64px);
   text-align: center;
-  background:
-    radial-gradient(ellipse 70% 42% at 50% 100%, rgba(255, 221, 120, 0.95), rgba(255, 221, 120, 0) 70%),
-    linear-gradient(180deg, #6fc3ff 0%, #a9dcff 46%, #dff2ff 100%);
 }
 
-.sp-hero-copy {
+.sp-hero-in {
   position: relative;
-  z-index: 3;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
+.spark .sp-hero .sp-h1 {
+  margin-top: clamp(14px, 2.4vh, 28px);
+  font-size: clamp(44px, min(7.4vw, 11vh), 104px);
+}
+
 .sp-hero .sp-sub {
-  max-width: 36em;
+  max-width: 40em;
+  font-size: clamp(15px, 1.25vw, 18px);
+  margin-top: clamp(14px, 2vh, 22px);
+}
+
+.sp-hero .sp-cta-row {
+  margin-top: clamp(20px, 3.2vh, 34px);
+}
+
+/* The one thing to press, so it's big. */
+.sp-hero .sp-store-lg {
+  padding: 16px 38px 16px 30px;
+  border-radius: 999px;
+  animation: sp-store-glow 2.8s ease-out infinite;
+}
+
+.sp-hero .sp-store-lg svg {
+  width: 48px;
+  height: 48px;
+}
+
+.sp-hero .sp-store-lg strong {
+  font-size: 34px;
+}
+
+.sp-hero-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 20px;
+  color: rgba(29, 23, 48, 0.62);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Spark's light, rippling out across the page from where it stands. */
+.sp-hero-light {
+  position: absolute;
+  left: 50%;
+  top: clamp(110px, 17vh, 180px);
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.sp-hero-light::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(1500px, 150vw);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 213, 79, 0.62), rgba(255, 226, 130, 0.3) 38%, rgba(255, 233, 166, 0) 70%);
+}
+
+.sp-hero-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(1700px, 170vw);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border: clamp(18px, 3.4vw, 54px) solid rgba(255, 201, 40, 0.34);
+  border-radius: 50%;
+  opacity: 0;
+  animation: sp-ripple 8s linear infinite;
+  animation-delay: calc(var(--i) * -2s);
+}
+
+/* The neighbours, floating at the edges and leaning a little toward the pointer. */
+.sp-hero-friend {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  width: clamp(64px, 8.4vw, 124px);
+  translate: calc(var(--px) * var(--drift, 30) * 1px) calc(var(--py) * var(--drift, 30) * 1px);
+  transition: translate 0.5s ease-out;
+}
+
+.sp-hero-friend > span {
+  display: block;
+  animation: sp-bob 5s ease-in-out infinite;
+}
+
+.sp-hero-friend-1 { left: 9%; top: 15%; --drift: 44; }
+.sp-hero-friend-2 { left: 15%; bottom: 17%; --drift: -26; }
+.sp-hero-friend-3 { right: 10%; top: 12%; --drift: -40; width: clamp(70px, 9.4vw, 140px); }
+.sp-hero-friend-4 { right: 14%; bottom: 19%; --drift: 30; }
+.sp-hero-friend-2 > span { animation-delay: -1.6s; }
+.sp-hero-friend-3 > span { animation-duration: 3.6s; animation-delay: -0.8s; }
+.sp-hero-friend-4 > span { animation-delay: -3.1s; }
+
+/* Spark's spot: rays turning behind, a halo that breathes with the bulb, glints popping
+   around it, and a shadow that shrinks when it leaves the ground. */
+.sp-hero-stage {
+  position: relative;
+  width: clamp(130px, min(13vw, 20vh), 220px);
+  translate: calc(var(--px) * 18px) calc(var(--py) * 8px);
+  transition: translate 0.4s ease-out;
+}
+
+.sp-hero-rays {
+  position: absolute;
+  left: 50%;
+  top: 36%;
+  width: 330%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(rgba(255, 201, 40, 0.75) 0 7deg, rgba(255, 255, 255, 0) 7deg 20deg);
+  -webkit-mask-image: radial-gradient(circle, transparent 24%, #000 30%, transparent 68%);
+  mask-image: radial-gradient(circle, transparent 24%, #000 30%, transparent 68%);
+  animation: sp-spin 36s linear infinite, sp-rays-beat 8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.sp-hero-halo {
+  position: absolute;
+  left: 50%;
+  top: 36%;
+  width: 190%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #fff 0, rgba(255, 244, 196, 0.95) 34%, rgba(255, 213, 79, 0) 100%);
+  animation: sp-halo 8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.sp-hero-stage:has(.sp-mascot.boing) .sp-hero-halo {
+  animation: sp-bloom 0.9s ease-out;
+}
+
+.sp-hero-glint {
+  position: absolute;
+  width: 15%;
+  fill: #fff;
+  stroke: var(--s-ink);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  scale: 0;
+  animation: sp-glint 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.sp-hero-glint-1 { left: -34%; top: 6%; }
+.sp-hero-glint-2 { right: -30%; top: 38%; width: 11%; fill: var(--s-sun); animation-delay: -0.7s; }
+.sp-hero-glint-3 { left: -22%; top: 56%; width: 10%; fill: var(--s-sun); animation-delay: -1.6s; }
+.sp-hero-glint-4 { right: -40%; top: -4%; width: 9%; animation-delay: -2.3s; }
+.sp-hero-glint-5 { left: 8%; top: -16%; width: 9%; fill: var(--s-sun); animation-delay: -3.1s; }
+.sp-hero-glint-6 { right: -12%; top: 70%; width: 8%; animation-delay: -2.8s; }
+
+.sp-hero-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: -3%;
+  width: 62%;
+  height: 7%;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: rgba(29, 23, 48, 0.2);
+  animation: sp-live-shadow 8s ease-in-out infinite;
+}
+
+.sp-hero .sp-bubble {
+  left: 88%;
+  top: 4%;
+}
+
+/* Spark's own eight seconds, in step with its wave (Rig.astro's `wave`, slowed to match):
+   a hop with a squash either side, a look to the left and to the right, the wave, then the
+   bulb flickers, shivers and comes back brighter. */
+.sp-live {
+  display: block;
+  container-type: inline-size;
+  transform-origin: 50% 100%;
+  animation: sp-live 8s ease-in-out infinite, sp-live-light 8s linear infinite;
+}
+
+.sp-live .rig-wave .rig-arm-r {
+  animation-duration: 8s;
+}
+
+/* The face turns to the pointer. */
+.sp-live .rig-face,
+.sp-live .rig-lid {
+  translate: calc(var(--px) * 7cqw) calc(var(--py) * 5cqw);
+  transition: translate 0.25s ease-out;
+}
+
+/* A poke: a leap with a full spin. */
+.sp-hero .sp-mascot.boing {
+  transform-origin: 50% 55%;
+  animation: sp-poke 0.9s cubic-bezier(0.3, 0.6, 0.3, 1);
+}
+
+@keyframes sp-live {
+  0%, 6% { transform: none; }
+  9% { transform: scale(1.08, 0.9); }
+  14% { transform: translateY(-17%) scale(0.95, 1.07) rotate(-3deg); }
+  19% { transform: scale(1.07, 0.92); }
+  22% { transform: translateY(-5%) scale(0.98, 1.03); }
+  25%, 30% { transform: none; }
+  36%, 42% { transform: rotate(-7deg); }
+  48%, 53% { transform: rotate(6deg); }
+  58%, 84% { transform: none; }
+  86% { transform: translateX(-2.5%) rotate(-1.5deg); }
+  88% { transform: translateX(2.5%) rotate(1.5deg); }
+  90% { transform: translateX(-1.5%); }
+  93% { transform: scale(1.05); }
+  100% { transform: none; }
+}
+
+@keyframes sp-live-light {
+  0%, 84% { filter: none; }
+  86% { filter: brightness(0.72) saturate(0.7); }
+  87.5% { filter: brightness(1.06); }
+  89.5% { filter: brightness(0.76) saturate(0.75); }
+  93% { filter: brightness(1.16) saturate(1.15) drop-shadow(0 0 22px rgba(255, 213, 79, 0.95)); }
+  100% { filter: none; }
+}
+
+@keyframes sp-live-shadow {
+  0%, 9% { scale: 1; opacity: 1; }
+  14% { scale: 0.62; opacity: 0.55; }
+  19% { scale: 1.06; opacity: 1; }
+  22% { scale: 0.88; opacity: 0.85; }
+  25%, 100% { scale: 1; opacity: 1; }
+}
+
+@keyframes sp-halo {
+  0%, 84%, 100% { scale: 1; opacity: 0.9; }
+  42% { scale: 1.1; opacity: 1; }
+  86% { scale: 0.86; opacity: 0.35; }
+  87.5% { scale: 1; opacity: 0.9; }
+  89.5% { scale: 0.86; opacity: 0.4; }
+  93% { scale: 1.38; opacity: 1; }
+}
+
+@keyframes sp-rays-beat {
+  0%, 84%, 100% { opacity: 0.75; scale: 1; }
+  86%, 89.5% { opacity: 0.2; scale: 0.94; }
+  93% { opacity: 1; scale: 1.14; }
+}
+
+@keyframes sp-bloom {
+  0% { scale: 1; opacity: 0.9; }
+  30% { scale: 1.9; opacity: 1; }
+  100% { scale: 1; opacity: 0.9; }
+}
+
+@keyframes sp-poke {
+  0% { transform: none; }
+  16% { transform: scale(1.14, 0.82); }
+  50% { transform: translateY(-46%) scale(0.94, 1.08) rotate(180deg); }
+  78% { transform: translateY(0) scale(1.1, 0.9) rotate(360deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes sp-glint {
+  0%, 55%, 100% { scale: 0; rotate: 0deg; }
+  70% { scale: 1; rotate: 40deg; }
+  85% { scale: 0.7; rotate: 70deg; }
+}
+
+@keyframes sp-ripple {
+  from { scale: 0.08; opacity: 0; }
+  12% { opacity: 1; }
+  to { scale: 1; opacity: 0; }
+}
+
+@keyframes sp-bob {
+  0%, 100% { translate: 0 0; rotate: -3deg; }
+  50% { translate: 0 -16px; rotate: 3deg; }
+}
+
+@keyframes sp-store-glow {
+  0% { box-shadow: 0 6px 0 rgba(29, 23, 48, 0.55), 0 0 0 0 rgba(255, 201, 40, 0.75); }
+  70%, 100% { box-shadow: 0 6px 0 rgba(29, 23, 48, 0.55), 0 0 0 22px rgba(255, 201, 40, 0); }
 }
 
 .sp-cta-row {
@@ -352,70 +640,6 @@ a:hover > .sp-arrow {
   align-items: center;
   gap: 14px;
   margin-top: 30px;
-}
-
-.sp-sky {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  translate: calc(var(--px) * -18px) calc(var(--py) * -12px);
-  transition: translate 0.4s ease-out;
-}
-
-.sp-cloud {
-  position: absolute;
-  width: 150px;
-  height: 46px;
-  border-radius: 999px;
-  background: #fff;
-  opacity: 0.9;
-  animation: sp-drift 38s linear infinite;
-}
-
-.sp-cloud::before,
-.sp-cloud::after {
-  content: "";
-  position: absolute;
-  bottom: 40%;
-  border-radius: 50%;
-  background: #fff;
-}
-
-.sp-cloud::before {
-  left: 16%;
-  width: 42%;
-  aspect-ratio: 1;
-}
-
-.sp-cloud::after {
-  right: 14%;
-  width: 32%;
-  aspect-ratio: 1;
-}
-
-.sp-cloud-1 { top: 9%; left: -12%; }
-.sp-cloud-2 { top: 30%; left: -12%; scale: 0.7; animation-duration: 52s; animation-delay: -20s; }
-.sp-cloud-3 { top: 52%; left: -12%; scale: 1.2; animation-duration: 44s; animation-delay: -31s; }
-.sp-cloud-4 { top: 18%; left: -12%; scale: 0.55; animation-duration: 60s; animation-delay: -45s; }
-
-.sp-twinkle {
-  position: absolute;
-  width: 26px;
-  fill: #fff;
-  animation: sp-twinkle 2.6s ease-in-out infinite;
-}
-
-.sp-twinkle-1 { top: 14%; left: 12%; }
-.sp-twinkle-2 { top: 34%; left: 5%; width: 16px; animation-delay: -0.7s; }
-.sp-twinkle-3 { top: 20%; right: 9%; width: 34px; animation-delay: -1.3s; fill: var(--s-sun); }
-.sp-twinkle-4 { top: 46%; right: 5%; width: 18px; animation-delay: -1.9s; }
-.sp-twinkle-5 { top: 58%; left: 16%; width: 20px; animation-delay: -0.4s; fill: var(--s-sun); }
-.sp-twinkle-6 { top: 62%; right: 18%; width: 14px; animation-delay: -1.1s; }
-
-.sp-hero-stage {
-  position: relative;
-  height: clamp(340px, 42vw, 560px);
-  margin: 26px calc(clamp(22px, 5vw, 76px) * -1) 0;
 }
 
 .sp-rays {
@@ -435,190 +659,6 @@ a:hover > .sp-arrow {
   pointer-events: none;
 }
 
-.sp-hill {
-  position: absolute;
-  left: 50%;
-  top: 64%;
-  width: 190%;
-  height: 150%;
-  translate: -50% 0;
-  border: 2.5px solid var(--s-ink);
-  border-radius: 50%;
-  background: linear-gradient(180deg, #9be08f 0%, var(--s-grass) 6%, #63c06a 22%);
-}
-
-.sp-peek {
-  position: absolute;
-  display: block;
-  width: clamp(58px, 8vw, 104px);
-  translate: calc(var(--px) * 14px) 0;
-  transition: translate 0.4s ease-out;
-}
-
-.sp-peek-1 { left: 27%; bottom: 26%; }
-.sp-peek-2 { right: 26%; bottom: 26%; }
-.sp-peek-3 { left: 20%; bottom: 13%; width: clamp(50px, 6.6vw, 88px); z-index: 90; }
-.sp-peek-4 { right: 20%; bottom: 12%; width: clamp(50px, 6.6vw, 88px); z-index: 90; }
-
-/* Bits of the Town on the slope in front, each hung from where it touches the ground. */
-.sp-stage-piece {
-  position: absolute;
-  display: block;
-  translate: -50% var(--a);
-  pointer-events: none;
-}
-
-.sp-stage-piece img {
-  width: 100%;
-}
-
-/* Stickers of what the app shows, stuck either side of the headline on wide screens. */
-.sp-stickers {
-  display: none;
-}
-
-@media (min-width: 1180px) {
-  .sp-stickers {
-    display: block;
-  }
-}
-
-.sp-sticker {
-  position: absolute;
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 14px 18px;
-  border: 2.5px solid var(--s-ink);
-  border-radius: 22px;
-  background: #fff;
-  box-shadow: 0 6px 0 var(--s-ink);
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.15;
-  text-align: left;
-  translate: calc(var(--px) * var(--drift, 20) * 1px) calc(var(--py) * var(--drift, 20) * 1px);
-  transition: translate 0.4s ease-out;
-}
-
-.sp-sticker-score {
-  left: 5%;
-  top: 19%;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
-  width: 168px;
-  rotate: -7deg;
-}
-
-.sp-sticker-label {
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  opacity: 0.6;
-}
-
-.sp-sticker-score strong {
-  font-size: 46px;
-  font-weight: 800;
-  letter-spacing: -0.05em;
-  line-height: 1;
-}
-
-.sp-sticker-score small {
-  font-size: 22px;
-}
-
-.sp-sticker-bar {
-  width: 100%;
-  height: 9px;
-  border-radius: 999px;
-  background: rgba(29, 23, 48, 0.12);
-  overflow: hidden;
-}
-
-.sp-sticker-bar i {
-  display: block;
-  width: 87%;
-  height: 100%;
-  border-radius: inherit;
-  background: #58b368;
-}
-
-.sp-sticker-streak {
-  --drift: -26;
-  left: 9%;
-  top: 43%;
-  flex-direction: column;
-  gap: 2px;
-  width: 104px;
-  background: var(--s-sun);
-  text-align: center;
-  rotate: 6deg;
-}
-
-.sp-sticker-streak strong {
-  font-size: 50px;
-  font-weight: 800;
-  letter-spacing: -0.05em;
-  line-height: 1;
-}
-
-.sp-sticker-energy {
-  --drift: -22;
-  right: 6%;
-  top: 21%;
-  background: var(--s-ink);
-  color: var(--s-sun);
-  font-size: 18px;
-  font-weight: 800;
-  box-shadow: 0 6px 0 #000;
-  rotate: 7deg;
-}
-
-.sp-sticker-shield {
-  --drift: 28;
-  right: 9%;
-  top: 41%;
-  background: var(--s-lilac);
-  rotate: -5deg;
-}
-
-.sp-sticker-shield svg {
-  width: 30px;
-  height: 30px;
-  padding: 6px;
-  border-radius: 10px;
-  background: var(--s-ink);
-  fill: var(--s-sun);
-}
-
-.sp-sticker-shield span {
-  display: flex;
-  flex-direction: column;
-}
-
-.sp-sticker-shield b {
-  font-size: 16px;
-  font-weight: 800;
-}
-
-.sp-sticker-shield em {
-  font-size: 12px;
-  font-style: normal;
-  font-weight: 600;
-  opacity: 0.7;
-}
-
-.sp-flyer {
-  position: absolute;
-  right: 17%;
-  top: 2%;
-  display: block;
-  width: clamp(46px, 5.4vw, 76px);
-  animation: sp-fly 11s ease-in-out infinite;
-}
 
 .sp-mascot-wrap {
   position: absolute;
@@ -1704,6 +1744,7 @@ a:hover > .sp-arrow {
 
 /* ---------- Navigation ---------- */
 
+/* A plain bar on the page's paper: the name on one side, the way in on the other. */
 .sp-nav {
   position: relative;
   z-index: 60;
@@ -1711,13 +1752,9 @@ a:hover > .sp-arrow {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  width: min(1320px, calc(100% - 32px));
-  margin: 0 auto 18px;
-  padding: 8px 10px 8px 16px;
-  border: 2.5px solid var(--s-ink);
-  border-radius: 999px;
-  background: #fff;
-  box-shadow: 0 5px 0 var(--s-ink);
+  width: min(1320px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 8px 0;
 }
 
 .sp-brand {
@@ -1766,18 +1803,18 @@ a:hover > .sp-arrow {
 }
 
 .sp-btn-xs {
-  padding: 11px 16px;
-  font-size: 14px;
+  padding: 12px 20px;
+  font-size: 15px;
   white-space: nowrap;
-  box-shadow: 0 4px 0 #000;
+  box-shadow: none;
 }
 
 .sp-btn-xs:hover {
-  box-shadow: 0 6px 0 #000;
+  box-shadow: none;
 }
 
 .sp-nav .lang-switch {
-  border: 2px solid var(--s-ink);
+  border: 1.5px solid rgba(29, 23, 48, 0.16);
   border-radius: 999px;
   background: #fff;
   overflow: hidden;
@@ -1793,7 +1830,7 @@ a:hover > .sp-arrow {
 }
 
 .sp-nav .lang-switch button + button {
-  border-left: 2px solid var(--s-ink);
+  border-left: 1.5px solid rgba(29, 23, 48, 0.16);
 }
 
 .sp-nav .lang-switch button.on {
@@ -3291,6 +3328,22 @@ a:hover > .sp-arrow {
 
 /* ---------- Smaller screens ---------- */
 
+@media (max-width: 1080px) {
+  .sp-hero-friend-2,
+  .sp-hero-friend-4 {
+    display: none;
+  }
+
+  .sp-hero-friend-1 { left: 4%; }
+  .sp-hero-friend-3 { right: 4%; }
+}
+
+@media (max-width: 760px) {
+  .sp-hero-friend {
+    display: none;
+  }
+}
+
 @media (max-width: 980px) {
   .sp-mood {
     grid-template-columns: 1fr;
@@ -3328,30 +3381,14 @@ a:hover > .sp-arrow {
     margin-bottom: 28px;
   }
 
-  .sp-peek-3,
-  .sp-peek-4 {
-    display: none;
-  }
 
-  .sp-peek-1 { left: 9%; }
-  .sp-peek-2 { right: 9%; }
 
-  .sp-stage-piece {
-    display: none;
-  }
 
   .sp-foot-studio .sp-foot-word {
     top: 36.5%;
     font-size: 21vw;
   }
 
-  .sp-flyer {
-    right: 8%;
-  }
-
-  .sp-nav {
-    padding-left: 10px;
-  }
 
   .spark-studio .sp-nav {
     padding: 10px 16px;
@@ -3417,6 +3454,17 @@ a:hover > .sp-arrow {
     left: 66%;
     top: -6%;
     font-size: 13px;
+  }
+
+  .sp-hero .sp-bubble {
+    left: 80%;
+    top: -8%;
+    max-width: 136px;
+  }
+
+  .sp-hero-stage {
+    width: 150px;
+    margin-top: 26px;
   }
 
   .sp-btn {
