@@ -385,247 +385,82 @@ a:hover > .sp-arrow {
   text-transform: uppercase;
 }
 
-/* Spark's light, rippling out across the page from where it stands. */
+/* A little of Spark's light on the paper behind it. */
 .sp-hero-light {
   position: absolute;
   left: 50%;
   top: clamp(110px, 17vh, 180px);
-  width: 0;
-  height: 0;
+  width: min(900px, 120vw);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 213, 79, 0.3), rgba(255, 233, 166, 0) 100%);
   pointer-events: none;
 }
 
-.sp-hero-light::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: min(1500px, 150vw);
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(255, 213, 79, 0.62), rgba(255, 226, 130, 0.3) 38%, rgba(255, 233, 166, 0) 70%);
-}
-
-.sp-hero-ring {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: min(1700px, 170vw);
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  border: clamp(18px, 3.4vw, 54px) solid rgba(255, 201, 40, 0.34);
-  border-radius: 50%;
-  opacity: 0;
-  animation: sp-ripple 8s linear infinite;
-  animation-delay: calc(var(--i) * -2s);
-}
-
-/* The neighbours, floating at the edges and leaning a little toward the pointer. */
-.sp-hero-friend {
-  position: absolute;
-  z-index: 1;
-  display: block;
-  width: clamp(64px, 8.4vw, 124px);
-  translate: calc(var(--px) * var(--drift, 30) * 1px) calc(var(--py) * var(--drift, 30) * 1px);
-  transition: translate 0.5s ease-out;
-}
-
-.sp-hero-friend > span {
-  display: block;
-  animation: sp-bob 5s ease-in-out infinite;
-}
-
-.sp-hero-friend-1 { left: 9%; top: 15%; --drift: 44; }
-.sp-hero-friend-2 { left: 15%; bottom: 17%; --drift: -26; }
-.sp-hero-friend-3 { right: 10%; top: 12%; --drift: -40; width: clamp(70px, 9.4vw, 140px); }
-.sp-hero-friend-4 { right: 14%; bottom: 19%; --drift: 30; }
-.sp-hero-friend-2 > span { animation-delay: -1.6s; }
-.sp-hero-friend-3 > span { animation-duration: 3.6s; animation-delay: -0.8s; }
-.sp-hero-friend-4 > span { animation-delay: -3.1s; }
-
-/* Spark's spot: rays turning behind, a halo that breathes with the bulb, glints popping
-   around it, and a shadow that shrinks when it leaves the ground. */
+/* Spark's spot. The figure is a canvas with room around the body for its halo, the rays of
+   a recharge and the reactions that fly out of the phone, so it's wider and taller than
+   Spark looks; the room above it overlaps whatever is over the stage. */
 .sp-hero-stage {
   position: relative;
-  width: clamp(130px, min(13vw, 20vh), 220px);
-  translate: calc(var(--px) * 18px) calc(var(--py) * 8px);
-  transition: translate 0.4s ease-out;
+  width: clamp(210px, min(21vw, 31vh), 340px);
 }
 
-.sp-hero-rays {
-  position: absolute;
-  left: 50%;
-  top: 36%;
-  width: 330%;
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  border-radius: 50%;
-  background: repeating-conic-gradient(rgba(255, 201, 40, 0.75) 0 7deg, rgba(255, 255, 255, 0) 7deg 20deg);
-  -webkit-mask-image: radial-gradient(circle, transparent 24%, #000 30%, transparent 68%);
-  mask-image: radial-gradient(circle, transparent 24%, #000 30%, transparent 68%);
-  animation: sp-spin 36s linear infinite, sp-rays-beat 8s ease-in-out infinite;
+.sp-fig-wrap {
+  display: block;
+}
+
+.sp-fig {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1120 / 1330;
+  margin-top: -20.5%;
   pointer-events: none;
 }
 
-.sp-hero-halo {
-  position: absolute;
-  left: 50%;
-  top: 36%;
-  width: 190%;
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, #fff 0, rgba(255, 244, 196, 0.95) 34%, rgba(255, 213, 79, 0) 100%);
-  animation: sp-halo 8s ease-in-out infinite;
-  pointer-events: none;
+/* Spark's charge, in the colour of its glass. */
+.sp-fig-meter {
+  --level: 1;
+  --tone: var(--s-sun);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: -3%;
+  color: var(--s-ink);
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
-.sp-hero-stage:has(.sp-mascot.boing) .sp-hero-halo {
-  animation: sp-bloom 0.9s ease-out;
-}
-
-.sp-hero-glint {
-  position: absolute;
-  width: 15%;
-  fill: #fff;
+.sp-fig-meter svg {
+  width: 15px;
+  height: 15px;
+  fill: var(--tone);
   stroke: var(--s-ink);
   stroke-width: 1.6;
   stroke-linejoin: round;
-  scale: 0;
-  animation: sp-glint 4s ease-in-out infinite;
-  pointer-events: none;
 }
 
-.sp-hero-glint-1 { left: -34%; top: 6%; }
-.sp-hero-glint-2 { right: -30%; top: 38%; width: 11%; fill: var(--s-sun); animation-delay: -0.7s; }
-.sp-hero-glint-3 { left: -22%; top: 56%; width: 10%; fill: var(--s-sun); animation-delay: -1.6s; }
-.sp-hero-glint-4 { right: -40%; top: -4%; width: 9%; animation-delay: -2.3s; }
-.sp-hero-glint-5 { left: 8%; top: -16%; width: 9%; fill: var(--s-sun); animation-delay: -3.1s; }
-.sp-hero-glint-6 { right: -12%; top: 70%; width: 8%; animation-delay: -2.8s; }
-
-.sp-hero-shadow {
-  position: absolute;
-  left: 50%;
-  bottom: -3%;
-  width: 62%;
-  height: 7%;
-  translate: -50% 0;
-  border-radius: 50%;
-  background: rgba(29, 23, 48, 0.2);
-  animation: sp-live-shadow 8s ease-in-out infinite;
+.sp-fig-meter-bar {
+  width: clamp(90px, 46%, 150px);
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(29, 23, 48, 0.12);
+  overflow: hidden;
 }
 
-.sp-hero .sp-bubble {
-  left: 88%;
-  top: 4%;
-}
-
-/* Spark's own eight seconds, in step with its wave (Rig.astro's `wave`, slowed to match):
-   a hop with a squash either side, a look to the left and to the right, the wave, then the
-   bulb flickers, shivers and comes back brighter. */
-.sp-live {
+.sp-fig-meter-bar i {
   display: block;
-  container-type: inline-size;
-  transform-origin: 50% 100%;
-  animation: sp-live 8s ease-in-out infinite, sp-live-light 8s linear infinite;
+  width: calc(var(--level) * 100%);
+  height: 100%;
+  border-radius: 999px;
+  background: var(--tone);
 }
 
-.sp-live .rig-wave .rig-arm-r {
-  animation-duration: 8s;
-}
-
-/* The face turns to the pointer. */
-.sp-live .rig-face,
-.sp-live .rig-lid {
-  translate: calc(var(--px) * 7cqw) calc(var(--py) * 5cqw);
-  transition: translate 0.25s ease-out;
-}
-
-/* A poke: a leap with a full spin. */
-.sp-hero .sp-mascot.boing {
-  transform-origin: 50% 55%;
-  animation: sp-poke 0.9s cubic-bezier(0.3, 0.6, 0.3, 1);
-}
-
-@keyframes sp-live {
-  0%, 6% { transform: none; }
-  9% { transform: scale(1.08, 0.9); }
-  14% { transform: translateY(-17%) scale(0.95, 1.07) rotate(-3deg); }
-  19% { transform: scale(1.07, 0.92); }
-  22% { transform: translateY(-5%) scale(0.98, 1.03); }
-  25%, 30% { transform: none; }
-  36%, 42% { transform: rotate(-7deg); }
-  48%, 53% { transform: rotate(6deg); }
-  58%, 84% { transform: none; }
-  86% { transform: translateX(-2.5%) rotate(-1.5deg); }
-  88% { transform: translateX(2.5%) rotate(1.5deg); }
-  90% { transform: translateX(-1.5%); }
-  93% { transform: scale(1.05); }
-  100% { transform: none; }
-}
-
-@keyframes sp-live-light {
-  0%, 84% { filter: none; }
-  86% { filter: brightness(0.72) saturate(0.7); }
-  87.5% { filter: brightness(1.06); }
-  89.5% { filter: brightness(0.76) saturate(0.75); }
-  93% { filter: brightness(1.16) saturate(1.15) drop-shadow(0 0 22px rgba(255, 213, 79, 0.95)); }
-  100% { filter: none; }
-}
-
-@keyframes sp-live-shadow {
-  0%, 9% { scale: 1; opacity: 1; }
-  14% { scale: 0.62; opacity: 0.55; }
-  19% { scale: 1.06; opacity: 1; }
-  22% { scale: 0.88; opacity: 0.85; }
-  25%, 100% { scale: 1; opacity: 1; }
-}
-
-@keyframes sp-halo {
-  0%, 84%, 100% { scale: 1; opacity: 0.9; }
-  42% { scale: 1.1; opacity: 1; }
-  86% { scale: 0.86; opacity: 0.35; }
-  87.5% { scale: 1; opacity: 0.9; }
-  89.5% { scale: 0.86; opacity: 0.4; }
-  93% { scale: 1.38; opacity: 1; }
-}
-
-@keyframes sp-rays-beat {
-  0%, 84%, 100% { opacity: 0.75; scale: 1; }
-  86%, 89.5% { opacity: 0.2; scale: 0.94; }
-  93% { opacity: 1; scale: 1.14; }
-}
-
-@keyframes sp-bloom {
-  0% { scale: 1; opacity: 0.9; }
-  30% { scale: 1.9; opacity: 1; }
-  100% { scale: 1; opacity: 0.9; }
-}
-
-@keyframes sp-poke {
-  0% { transform: none; }
-  16% { transform: scale(1.14, 0.82); }
-  50% { transform: translateY(-46%) scale(0.94, 1.08) rotate(180deg); }
-  78% { transform: translateY(0) scale(1.1, 0.9) rotate(360deg); }
-  100% { transform: rotate(360deg); }
-}
-
-@keyframes sp-glint {
-  0%, 55%, 100% { scale: 0; rotate: 0deg; }
-  70% { scale: 1; rotate: 40deg; }
-  85% { scale: 0.7; rotate: 70deg; }
-}
-
-@keyframes sp-ripple {
-  from { scale: 0.08; opacity: 0; }
-  12% { opacity: 1; }
-  to { scale: 1; opacity: 0; }
-}
-
-@keyframes sp-bob {
-  0%, 100% { translate: 0 0; rotate: -3deg; }
-  50% { translate: 0 -16px; rotate: 3deg; }
+.sp-fig-meter b {
+  width: 3.2em;
+  text-align: left;
 }
 
 @keyframes sp-store-glow {
@@ -3328,22 +3163,6 @@ a:hover > .sp-arrow {
 
 /* ---------- Smaller screens ---------- */
 
-@media (max-width: 1080px) {
-  .sp-hero-friend-2,
-  .sp-hero-friend-4 {
-    display: none;
-  }
-
-  .sp-hero-friend-1 { left: 4%; }
-  .sp-hero-friend-3 { right: 4%; }
-}
-
-@media (max-width: 760px) {
-  .sp-hero-friend {
-    display: none;
-  }
-}
-
 @media (max-width: 980px) {
   .sp-mood {
     grid-template-columns: 1fr;
@@ -3456,15 +3275,9 @@ a:hover > .sp-arrow {
     font-size: 13px;
   }
 
-  .sp-hero .sp-bubble {
-    left: 80%;
-    top: -8%;
-    max-width: 136px;
-  }
-
   .sp-hero-stage {
-    width: 150px;
-    margin-top: 26px;
+    width: 230px;
+    margin-top: 10px;
   }
 
   .sp-btn {

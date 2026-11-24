@@ -1,45 +1,21 @@
 ---
 // AppHero.astro - Hero for the Acadeller Spark app page, everything on one centred column:
-// Spark, lit and lively and waiting to be poked, then the line, then one big App Store
-// button. The light it gives off ripples out behind, and the neighbours float at the edges.
+// Spark, then the line, then one big App Store button. Spark is glued to its phone and
+// loses its charge the longer it scrolls, until a recharge brings it back (SparkPhoneFigure).
 import AppStoreBadge from "./AppStoreBadge.astro";
-import Rig from "./Rig.astro";
+import SparkPhoneFigure from "./SparkPhoneFigure.astro";
 import { content, type Lang } from "@/config/landing";
-import type { RigKind } from "@/config/sparkRigs";
 
 const defaultLang: Lang = "en";
 const t = content[defaultLang].app;
-
-const friends: [kind: RigKind, mode: "idle" | "sway" | "hop" | "fly"][] = [
-  ["cloud", "sway"],
-  ["frog", "hop"],
-  ["moth", "fly"],
-  ["mushroom", "sway"],
-];
 ---
 
 <header class="sp-hero" id="top">
-  <div class="sp-hero-light" aria-hidden="true">
-    {[0, 1, 2, 3].map((i) => <span class="sp-hero-ring" style={`--i: ${i}`} />)}
-  </div>
-  {friends.map(([kind, mode], i) => (
-    <span class={`sp-hero-friend sp-hero-friend-${i + 1}`} aria-hidden="true">
-      <span><Rig kind={kind} mode={mode} offset={i * 0.9} /></span>
-    </span>
-  ))}
+  <div class="sp-hero-light" aria-hidden="true"></div>
 
   <div class="sp-hero-in">
-    <div class="sp-hero-stage sp-pop" id="sp-hero-stage" style="--d: 0s">
-      <span class="sp-hero-rays" aria-hidden="true"></span>
-      <span class="sp-hero-halo" aria-hidden="true"></span>
-      {[1, 2, 3, 4, 5, 6].map((i) => (
-        <svg class={`sp-hero-glint sp-hero-glint-${i}`} viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 7 4 10 12 12-8 2-11 5-12 12-1-7-4-10-12-12 8-2 11-5 12-12z" /></svg>
-      ))}
-      <span class="sp-hero-shadow" aria-hidden="true"></span>
-      <div class="sp-bubble" id="sp-bubble" aria-live="polite">{t.heroPoke}</div>
-      <button class="sp-mascot" id="sp-mascot" type="button" aria-label={t.heroPoke} data-t-aria="heroPoke">
-        <span class="sp-live"><Rig kind="spark" mode="wave" /></span>
-      </button>
+    <div class="sp-hero-stage sp-pop" style="--d: 0s">
+      <SparkPhoneFigure />
     </div>
 
     <h1 class="sp-h1">
