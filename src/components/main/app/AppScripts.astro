@@ -60,11 +60,12 @@
     const stage = root.querySelector<HTMLElement>("#sp-hero-stage");
     const mascot = root.querySelector<HTMLElement>("#sp-mascot");
     const bubble = root.querySelector<HTMLElement>("#sp-bubble");
-    if (!stage || !mascot || !bubble) return;
+    if (!stage || !mascot) return;
 
     let pokes = 0;
     let cheering = 0;
     const say = () => {
+      if (!bubble) return;
       const lines = copy().heroLines;
       bubble.textContent = pokes === 0 ? copy().heroPoke : lines[(pokes - 1) % lines.length];
     };

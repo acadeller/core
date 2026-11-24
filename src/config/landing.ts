@@ -134,6 +134,9 @@ export interface LandingContent {
   ctaMail: string;
   ctaPick: string;
   ctaBubble: string;
+  /** The contact panel's little chat: a brief coming in, and the reply. */
+  ctaThread: [string, string];
+  ctaReply: string;
   footTag: string;
   footLinks: string;
   footLinksList: [string, string][];
@@ -204,6 +207,8 @@ export const content: Record<Lang, LandingContent> = {
     ctaMail: "contacto@acadeller.com",
     ctaPick: "Or tell us what you're building:",
     ctaBubble: "Say hi!",
+    ctaThread: ["Hi! We have an idea for an app and could use a hand.", "Love it. Let's set up a call tomorrow ⚡"],
+    ctaReply: "Replies within a day",
     footTag: "A small software studio building thoughtful products for ambitious teams. Spain.",
     footLinks: "Links",
     footLinksList: [
@@ -565,6 +570,8 @@ export const content: Record<Lang, LandingContent> = {
     ctaMail: "contacto@acadeller.com",
     ctaPick: "O cuéntanos qué quieres construir:",
     ctaBubble: "¡Di hola!",
+    ctaThread: ["¡Hola! Tenemos una idea para una app y nos vendría bien ayuda.", "Nos encanta. ¿Hablamos mañana? ⚡"],
+    ctaReply: "Respondemos en un día",
     footTag: "Un estudio de software pequeño que construye productos cuidados para equipos ambiciosos.",
     footLinks: "Enlaces",
     footLinksList: [

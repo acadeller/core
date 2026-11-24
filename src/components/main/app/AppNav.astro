@@ -1,7 +1,7 @@
 ---
 // AppNav.astro - The navigation of the pages in the Spark style; it scrolls away with the
 // page. On the app page it is Spark's; with `studio` it is Acadeller's: the name, the
-// language, Spark one click away and the way to start a project.
+// language, and nothing else.
 import LanguageSwitcher from "@/components/LanguageSwitcher.astro";
 import { content, type Lang } from "@/config/landing";
 
@@ -15,7 +15,6 @@ const { studio = false, base = "" } = Astro.props;
 const defaultLang: Lang = "en";
 const t = content[defaultLang];
 const app = t.app;
-const link = (href: string) => (href.startsWith("#") ? `${base}${href}` : href);
 ---
 
 <nav class="sp-nav" aria-label={studio ? "Acadeller" : "Spark"}>
@@ -25,17 +24,7 @@ const link = (href: string) => (href.startsWith("#") ? `${base}${href}` : href);
   </a>
   <div class="sp-nav-right">
     <LanguageSwitcher />
-    {studio ? (
-      <>
-        <a class="sp-nav-spark" href="/app">
-          <svg class="sp-bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" /></svg>
-          Spark
-        </a>
-        <a class="sp-btn sp-btn-ink sp-btn-xs" href={link("#contact")}>
-          <span data-t="/cta">{t.cta}</span>
-        </a>
-      </>
-    ) : (
+    {!studio && (
       <a class="sp-btn sp-btn-ink sp-btn-xs" href={app.storeUrl} target="_blank" rel="noopener">
         <svg class="sp-bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" /></svg>
         <span data-t="navCta">{app.navCta}</span>

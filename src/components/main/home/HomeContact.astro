@@ -1,6 +1,7 @@
 ---
 // HomeContact.astro - The studio's closing "let's build something" panel: the email, a few
-// one-click ways to say what you're building, and Spark with two neighbours saying hi.
+// one-click ways to say what you're building, and beside them a brief coming in, Spark's
+// reply, and Spark with two neighbours.
 import Rig from "../app/Rig.astro";
 import { content, type Lang } from "@/config/landing";
 
@@ -40,12 +41,21 @@ const stars = Array.from({ length: 16 }, (_, i) => ({
         ))}
       </div>
     </div>
+    <div class="st-contact-side">
+    <div class="st-contact-thread" aria-hidden="true">
+      <p class="st-msg st-msg-in" data-t="/ctaThread.0">{t.ctaThread[0]}</p>
+      <p class="st-msg st-msg-out">
+        <img src="/images/spark/head.webp" alt="" width="160" height="164" />
+        <span data-t="/ctaThread.1">{t.ctaThread[1]}</span>
+      </p>
+      <span class="st-msg-meta"><i></i><span data-t="/ctaReply">{t.ctaReply}</span></span>
+    </div>
     <div class="st-contact-art" aria-hidden="true">
       <span class="st-contact-sun"></span>
-      <span class="st-contact-say" data-t="/ctaBubble">{t.ctaBubble}</span>
       <span class="st-contact-friend st-contact-friend-1"><Rig kind="frog" mode="sway" offset={0.4} /></span>
       <span class="st-contact-friend st-contact-friend-2"><Rig kind="mushroom" mode="sway" offset={1.3} /></span>
       <span class="st-contact-spark"><Rig kind="spark" mode="hop" offset={1} /></span>
+    </div>
     </div>
   </div>
 </section>

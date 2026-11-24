@@ -1183,9 +1183,9 @@ a:hover > .sp-arrow {
 .sp-town {
   /* Two columns so the copy, the Town and its neighbours fit on one screen. */
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   align-items: center;
-  gap: 28px clamp(28px, 4vw, 56px);
+  gap: 28px clamp(24px, 3vw, 44px);
   padding-block: clamp(28px, 3.4vw, 48px);
   background: linear-gradient(180deg, #cfefff 0%, #cdf0c4 34%, #a6e09d 100%);
   --s-mark: #fff;
@@ -2412,6 +2412,13 @@ a:hover > .sp-arrow {
   justify-content: center;
 }
 
+.st-apple {
+  width: 18px;
+  height: 18px;
+  margin-top: -3px;
+  fill: currentColor;
+}
+
 /* The cast, lined up on a rising sun. */
 .st-cast {
   --px: 0;
@@ -2423,7 +2430,6 @@ a:hover > .sp-arrow {
   gap: clamp(8px, 2.6vw, 38px);
   width: 100%;
   margin-top: clamp(28px, 4vw, 52px);
-  border-bottom: 1px solid var(--st-line);
   overflow: hidden;
 }
 
@@ -2807,10 +2813,106 @@ a:hover > .sp-arrow {
   translate: 0 -3px;
 }
 
+/* The right column runs the panel's full height: the chat at the top, Spark at the foot. */
+.st-contact-side {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.st-contact-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(380px, 100%);
+  margin-left: auto;
+}
+
+.st-msg {
+  max-width: 88%;
+  margin: 0;
+  padding: 14px 18px;
+  font-size: 15px;
+  line-height: 1.45;
+  opacity: 0;
+  translate: 0 12px;
+}
+
+.st-contact.in .st-msg,
+.spark:not(.sp-js) .st-contact .st-msg {
+  animation: st-msg-in 0.5s var(--s-spring) forwards;
+}
+
+.st-msg-in {
+  align-self: flex-start;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 20px 20px 20px 6px;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.86);
+  animation-delay: 0.4s;
+}
+
+.st-msg-out {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  align-self: flex-end;
+  border-radius: 20px 20px 6px 20px;
+  background: var(--s-sun);
+  color: var(--s-ink);
+  font-weight: 600;
+  animation-delay: 1.3s;
+}
+
+.st-msg-out img {
+  flex: none;
+  width: 26px;
+  height: auto;
+}
+
+.st-msg-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-end;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 13px;
+  opacity: 0;
+}
+
+.st-contact.in .st-msg-meta,
+.spark:not(.sp-js) .st-contact .st-msg-meta {
+  animation: st-msg-in 0.5s ease 1.9s forwards;
+}
+
+.st-msg-meta i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #5fd38a;
+  box-shadow: 0 0 0 4px rgba(95, 211, 138, 0.18);
+}
+
+@keyframes st-msg-in {
+  to { opacity: 1; translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .st-msg,
+  .st-msg-meta {
+    opacity: 1;
+    translate: none;
+    animation: none;
+  }
+}
+
 .st-contact-art {
   position: relative;
-  justify-self: center;
-  width: min(270px, 62%);
+  align-self: center;
+  width: min(300px, 64%);
 }
 
 .st-contact-sun {
