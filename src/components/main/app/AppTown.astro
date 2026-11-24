@@ -63,59 +63,63 @@ const roster: RigKind[] = ["frog", "mushroom", "firefly", "moth", "candle", "clo
 ---
 
 <section class="sp-slab sp-town" id="town">
-  <div class="sp-town-head">
-    <span class="sp-tag" data-rv data-t="townKicker">{t.townKicker}</span>
-    <h2 class="sp-h2" data-rv style="--d: .06s">
-      <span data-t="townH.0">{t.townH[0]}</span><span class="sp-mark" data-t="townH.1">{t.townH[1]}</span>
-    </h2>
-    <p class="sp-body" data-rv style="--d: .12s" data-t="townSub">{t.townSub}</p>
-  </div>
+  <div class="sp-town-copy">
+    <div class="sp-town-head">
+      <span class="sp-tag" data-rv data-t="townKicker">{t.townKicker}</span>
+      <h2 class="sp-h2" data-rv style="--d: .06s">
+        <span data-t="townH.0">{t.townH[0]}</span><span class="sp-mark" data-t="townH.1">{t.townH[1]}</span>
+      </h2>
+      <p class="sp-body" data-rv style="--d: .12s" data-t="townSub">{t.townSub}</p>
+    </div>
 
-  <div class="sp-town-stage" id="sp-town-stage" data-rv-stage style={`padding-top: ${STAGE_H}%`}>
-    <span class="sp-energy">
-      <svg class="sp-bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" /></svg>
-      <b id="sp-energy">0</b>
-      <span data-t="townEnergy">{t.townEnergy}</span>
-    </span>
-    <span class="sp-lawn sp-lawn-side" style={`width: ${lawnSide}%; top: ${lawnTop}%`}></span>
-    <span class="sp-lawn" style={`width: ${lawnSide}%; top: ${lawnTop}%`}></span>
-    {scene.map((p) => (
-      <span
-        class="sp-piece"
-        style={`left: ${p.left}%; top: ${p.top}%; width: ${p.width}%; z-index: ${p.z}; --a: -${p.anchor}%; --i: ${p.i}`}
-      >
-        <img src={`/images/spark/town-${p.name}.webp`} alt="" loading="lazy" decoding="async" />
-      </span>
-    ))}
-    {walking.map((w, i) => (
-      <span
-        class={`sp-walker sp-walk-${w.walk}`}
-        style={`left: ${w.left}%; top: ${w.top}%; width: ${w.width}%; z-index: ${w.z + 4}`}
-      >
-        <Rig kind={w.name} mode="walk" offset={i * 0.23} />
-      </span>
-    ))}
-  </div>
-
-  <div class="sp-town-points">
-    {t.townPoints.map(([title, desc], i) => (
-      <div class="sp-point" data-rv style={`--d: ${i * 0.08}s`}>
-        <span class="sp-point-no">{i + 1}</span>
-        <h3 data-t={`townPoints.${i}.0`}>{title}</h3>
-        <p data-t={`townPoints.${i}.1`}>{desc}</p>
-      </div>
-    ))}
-  </div>
-
-  <div class="sp-roster" data-rv>
-    <span class="sp-roster-label" data-t="neighboursLabel">{t.neighboursLabel}</span>
-    <ul>
-      {roster.map((name, i) => (
-        <li style={`--i: ${i}`}>
-          <span class="sp-avatar"><Rig kind={name} offset={i * 0.9} /></span>
-          <span data-t={`neighbours.${i}`}>{t.neighbours[i]}</span>
-        </li>
+    <div class="sp-town-points">
+      {t.townPoints.map(([title, desc], i) => (
+        <div class="sp-point" data-rv style={`--d: ${i * 0.08}s`}>
+          <span class="sp-point-no">{i + 1}</span>
+          <h3 data-t={`townPoints.${i}.0`}>{title}</h3>
+          <p data-t={`townPoints.${i}.1`}>{desc}</p>
+        </div>
       ))}
-    </ul>
+    </div>
+  </div>
+
+  <div class="sp-town-play">
+    <div class="sp-town-stage" id="sp-town-stage" data-rv-stage style={`padding-top: ${STAGE_H}%`}>
+      <span class="sp-energy">
+        <svg class="sp-bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" /></svg>
+        <b id="sp-energy">0</b>
+        <span data-t="townEnergy">{t.townEnergy}</span>
+      </span>
+      <span class="sp-lawn sp-lawn-side" style={`width: ${lawnSide}%; top: ${lawnTop}%`}></span>
+      <span class="sp-lawn" style={`width: ${lawnSide}%; top: ${lawnTop}%`}></span>
+      {scene.map((p) => (
+        <span
+          class="sp-piece"
+          style={`left: ${p.left}%; top: ${p.top}%; width: ${p.width}%; z-index: ${p.z}; --a: -${p.anchor}%; --i: ${p.i}`}
+        >
+          <img src={`/images/spark/town-${p.name}.webp`} alt="" loading="lazy" decoding="async" />
+        </span>
+      ))}
+      {walking.map((w, i) => (
+        <span
+          class={`sp-walker sp-walk-${w.walk}`}
+          style={`left: ${w.left}%; top: ${w.top}%; width: ${w.width}%; z-index: ${w.z + 4}`}
+        >
+          <Rig kind={w.name} mode="walk" offset={i * 0.23} />
+        </span>
+      ))}
+    </div>
+
+    <div class="sp-roster" data-rv>
+      <span class="sp-roster-label" data-t="neighboursLabel">{t.neighboursLabel}</span>
+      <ul>
+        {roster.map((name, i) => (
+          <li style={`--i: ${i}`}>
+            <span class="sp-avatar"><Rig kind={name} offset={i * 0.9} /></span>
+            <span data-t={`neighbours.${i}`}>{t.neighbours[i]}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
   </div>
 </section>

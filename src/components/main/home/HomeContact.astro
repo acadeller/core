@@ -1,27 +1,50 @@
 ---
-// HomeContact.astro - The studio's closing "let's build something" panel
+// HomeContact.astro - The studio's closing "let's build something" panel: the email, a few
+// one-click ways to say what you're building, and Spark with two neighbours saying hi.
 import Rig from "../app/Rig.astro";
 import { content, type Lang } from "@/config/landing";
 
 const defaultLang: Lang = "en";
 const t = content[defaultLang];
+const mail = `mailto:${t.ctaMail}`;
+
+const stars = Array.from({ length: 16 }, (_, i) => ({
+  left: (i * 53 + 11) % 100,
+  top: (i * 29 + 7) % 62,
+  size: 2 + (i % 3),
+  delay: (i * 0.41) % 3,
+}));
 ---
 
 <section class="st-section" id="contact">
   <div class="st-card st-contact" data-rv>
+    <div class="st-contact-stars" aria-hidden="true">
+      {stars.map((s) => (
+        <span style={`left: ${s.left}%; top: ${s.top}%; width: ${s.size}px; height: ${s.size}px; animation-delay: -${s.delay}s`} />
+      ))}
+    </div>
     <div class="st-contact-copy">
       <span class="st-label" data-t="/ctaEyebrow">{t.ctaEyebrow}</span>
       <h2 class="st-h2">
         <span data-t="/ctaH.0">{t.ctaH[0]}</span><span class="st-sun" data-t="/ctaH.1">{t.ctaH[1]}</span>
       </h2>
       <p class="st-body" data-t="/ctaSub">{t.ctaSub}</p>
-      <a class="st-btn st-btn-sun" href={`mailto:${t.ctaMail}`}>
+      <a class="st-btn st-btn-sun" href={mail}>
         <span>{t.ctaMail}</span>
         <svg class="sp-arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
       </a>
+      <p class="st-contact-pick" data-t="/ctaPick">{t.ctaPick}</p>
+      <div class="st-contact-chips">
+        {t.services.slice(0, 4).map(([name], i) => (
+          <a href={`${mail}?subject=${encodeURIComponent(name)}`} data-t={`/services.${i}.0`}>{name}</a>
+        ))}
+      </div>
     </div>
     <div class="st-contact-art" aria-hidden="true">
       <span class="st-contact-sun"></span>
+      <span class="st-contact-say" data-t="/ctaBubble">{t.ctaBubble}</span>
+      <span class="st-contact-friend st-contact-friend-1"><Rig kind="frog" mode="sway" offset={0.4} /></span>
+      <span class="st-contact-friend st-contact-friend-2"><Rig kind="mushroom" mode="sway" offset={1.3} /></span>
       <span class="st-contact-spark"><Rig kind="spark" mode="hop" offset={1} /></span>
     </div>
   </div>

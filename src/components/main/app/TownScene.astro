@@ -17,7 +17,7 @@ const { word } = Astro.props;
 // stands ON it at its own depth rather than along the skyline: `x` and `y` are where a thing
 // touches the ground, in % of the scene, and things further down the slope are nearer, so
 // they're drawn larger and in front.
-const CREST = 60; // % of the scene's height above the top of the hill, at its middle
+const CREST = 55; // % of the scene's height above the top of the hill, at its middle
 const HALF_WIDTH = 92; // the hill ellipse's half width, % of the scene's width
 /** The skyline at `x`: nothing may stand above it. */
 const skyline = (x: number) => {
@@ -31,8 +31,8 @@ const scale = (y: number) => 0.8 + 0.75 * near(y);
 // name, x, y, width at the skyline (% of the scene's width), and how much of the image's
 // height is above the point where it touches the ground.
 const things: [string, number, number, number, number][] = [
-  ["tree", 20, 74, 10.5, 88],
-  ["tree", 80, 74, 10.5, 88],
+  ["tree", 7, 72, 10.5, 88],
+  ["tree", 93, 72, 10.5, 88],
 ];
 
 const scene = things.map(([name, x, y, width, anchor]) => {
@@ -41,7 +41,7 @@ const scene = things.map(([name, x, y, width, anchor]) => {
 });
 
 const folk: { kind: RigKind; x: number; y: number; width: number; mode: "idle" | "sway" | "hop" | "walk"; path?: string }[] = [
-  { kind: "spark", x: 50, y: 72, width: 5.4, mode: "sway" },
+  { kind: "spark", x: 50, y: 68, width: 5.4, mode: "sway" },
 ];
 const people = folk.map((f) => ({ ...f, width: f.width * scale(f.y) }));
 

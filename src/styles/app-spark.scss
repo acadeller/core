@@ -1306,6 +1306,12 @@ a:hover > .sp-arrow {
 /* ---------- Acadeller Town ---------- */
 
 .sp-town {
+  /* Two columns so the copy, the Town and its neighbours fit on one screen. */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 28px clamp(28px, 4vw, 56px);
+  padding-block: clamp(28px, 3.4vw, 48px);
   background: linear-gradient(180deg, #cfefff 0%, #cdf0c4 34%, #a6e09d 100%);
   --s-mark: #fff;
 }
@@ -1313,15 +1319,23 @@ a:hover > .sp-arrow {
 .sp-town-head {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
+  align-items: flex-start;
+}
+
+.sp-town .sp-h2 {
+  font-size: clamp(34px, 3.6vw, 50px);
+}
+
+.sp-town .sp-body {
+  margin-top: 14px;
+  font-size: 16px;
 }
 
 .sp-town-stage {
   position: relative;
-  width: min(940px, 100%);
+  width: 100%;
   height: 0;
-  margin: clamp(30px, 6vw, 70px) auto 0;
+  margin-top: 30px;
 }
 
 .sp-lawn {
@@ -1424,24 +1438,28 @@ a:hover > .sp-arrow {
 
 .sp-town-points {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-  margin-top: clamp(34px, 5vw, 60px);
+  gap: 10px;
+  margin-top: 20px;
 }
 
+/* The number sits beside its title and text. */
 .sp-point {
-  padding: 24px;
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  column-gap: 12px;
+  padding: 10px 16px;
   border: 2.5px solid var(--s-ink);
-  border-radius: 26px;
+  border-radius: 20px;
   background: #fff;
-  box-shadow: 0 5px 0 var(--s-ink);
+  box-shadow: 0 4px 0 var(--s-ink);
 }
 
 .sp-point-no {
+  grid-row: span 2;
   display: inline-grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   background: var(--s-ink);
   color: var(--s-sun);
@@ -1449,27 +1467,23 @@ a:hover > .sp-arrow {
   font-weight: 800;
 }
 
-.spark .sp-point h3,
-.spark .sp-step h3,
-.spark .sp-privacy-point h3 {
-  font-size: 21px;
+.spark .sp-point h3 {
+  font-size: 17px;
   font-weight: 800;
   letter-spacing: -0.025em;
   line-height: 1.15;
-  margin: 14px 0 8px;
+  margin: 4px 0 2px;
 }
 
-.sp-point p,
-.sp-step p,
-.sp-privacy-point p {
+.sp-point p {
   margin: 0;
-  font-size: 15px;
-  line-height: 1.55;
+  font-size: 13.5px;
+  line-height: 1.5;
   color: color-mix(in srgb, var(--s-ink) 78%, transparent);
 }
 
 .sp-roster {
-  margin-top: 34px;
+  margin-top: 22px;
   text-align: center;
 }
 
@@ -1482,28 +1496,31 @@ a:hover > .sp-arrow {
 
 .sp-roster ul {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: center;
-  gap: 14px 22px;
-  margin: 16px 0 0;
+  gap: 10px 8px;
+  margin: 12px 0 0;
   padding: 0;
   list-style: none;
 }
 
 .sp-roster li {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 96px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  font-size: 14px;
+  gap: 6px;
+  font-size: 13px;
   font-weight: 700;
 }
 
 .sp-avatar {
   display: grid;
   place-items: end center;
-  width: 92px;
-  height: 92px;
+  width: 56px;
+  height: 56px;
   border: 2.5px solid var(--s-ink);
   border-radius: 50%;
   background: #fff;
@@ -1534,120 +1551,6 @@ a:hover > .sp-arrow {
 .sp-roster li:hover .rig-arm-r {
   animation: none;
   transform: rotate(-95deg);
-}
-
-/* ---------- How it works ---------- */
-
-.sp-how {
-  width: min(1320px, calc(100% - 32px));
-  margin: 70px auto 60px;
-}
-
-.sp-how-head {
-  text-align: center;
-}
-
-.sp-h2-theme .sp-mark {
-  color: var(--s-ink);
-  padding: 0 0.12em;
-  background: var(--s-sun);
-  border-radius: 0.14em;
-}
-
-.sp-steps {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  margin-top: 44px;
-}
-
-.sp-step {
-  width: 100%;
-  margin: 0;
-  padding: 34px 28px 32px;
-  transition: rotate 0.35s var(--s-spring), transform 0.35s var(--s-spring);
-}
-
-.sp-step-1 { background: var(--s-sky); rotate: -1.6deg; }
-.sp-step-2 { background: var(--s-cream); rotate: 1.2deg; }
-.sp-step-3 { background: #ffd3c7; rotate: -1deg; }
-
-.sp-step:hover {
-  rotate: 0deg;
-  transform: translateY(-8px);
-}
-
-.sp-step-no {
-  display: grid;
-  place-items: center;
-  width: 64px;
-  height: 64px;
-  border: 2.5px solid var(--s-ink);
-  border-radius: 20px;
-  background: var(--s-ink);
-  color: var(--s-sun);
-  font-size: 32px;
-  font-weight: 800;
-  rotate: -6deg;
-}
-
-/* ---------- Privacy ---------- */
-
-.sp-privacy {
-  background: var(--s-ink);
-  color: #fff;
-  padding-bottom: clamp(70px, 9vw, 120px);
-}
-
-.landing-page .spark .sp-privacy :is(h2, h3) {
-  color: #fff;
-}
-
-.sp-privacy .sp-mark {
-  background: none;
-  color: var(--s-sun);
-}
-
-.sp-privacy-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: clamp(22px, 3vw, 44px);
-  margin-top: 44px;
-}
-
-.sp-privacy-point svg {
-  width: 40px;
-  height: 40px;
-  fill: var(--s-sun);
-}
-
-.sp-privacy-point p {
-  color: rgba(255, 255, 255, 0.74);
-}
-
-.sp-privacy-more {
-  margin: 34px 0 0;
-  font-size: 15px;
-  font-weight: 700;
-}
-
-.sp-privacy-more a {
-  color: inherit;
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
-}
-
-.sp-privacy-more a {
-  color: var(--s-sun);
-}
-
-.sp-privacy-peek {
-  position: absolute;
-  right: clamp(18px, 6vw, 90px);
-  bottom: 14px;
-  display: block;
-  width: clamp(64px, 7vw, 92px);
 }
 
 /* ---------- CTA ---------- */
@@ -1802,8 +1705,7 @@ a:hover > .sp-arrow {
 /* ---------- Navigation ---------- */
 
 .sp-nav {
-  position: sticky;
-  top: 12px;
+  position: relative;
   z-index: 60;
   display: flex;
   align-items: center;
@@ -1839,37 +1741,21 @@ a:hover > .sp-arrow {
   scale: 1.15;
 }
 
-.sp-nav-links {
-  display: flex;
+.sp-nav-spark {
+  display: inline-flex;
   align-items: center;
-  gap: 4px;
-}
-
-.sp-nav-links a {
-  padding: 8px 14px;
+  gap: 6px;
+  padding: 10px 16px;
   border-radius: 999px;
+  background: var(--s-sun);
   color: var(--s-ink);
-  font-size: 15px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 700;
   text-decoration: none;
   transition: background-color 0.15s ease;
 }
 
-.sp-nav-links a:hover {
-  background: rgba(29, 23, 48, 0.08);
-}
-
-.sp-nav-links .sp-nav-spark {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-left: 6px;
-  border: 2px solid var(--s-ink);
-  background: var(--s-sun);
-  font-weight: 800;
-}
-
-.sp-nav-links .sp-nav-spark:hover {
+.sp-nav-spark:hover {
   background: var(--s-sun-2);
 }
 
@@ -2197,11 +2083,16 @@ a:hover > .sp-arrow {
   overflow: hidden;
 }
 
-/* Everything in the scene is placed and sized in % of it, so its height follows its width. */
+/* Everything in the scene is placed and sized in % of it, so its height follows its width.
+   The empty top of the sky and the bare grass under the Town are cropped off (margins in %
+   are of the width: the scene is half as tall as it is wide), and it's its own stacking
+   context so the bar can sit over the grass it cuts off. */
 .sp-foot-scene {
   position: relative;
-  aspect-ratio: 2 / 1;
-  background: linear-gradient(180deg, #251f4d 0%, #4d3b86 23%, #b9668a 42%, #ff9f6b 56%, #ffc873 70%);
+  z-index: 0;
+  margin: -4% 0 -11%;
+  aspect-ratio: 20 / 11;
+  background: linear-gradient(180deg, #251f4d 0%, #4d3b86 21%, #b9668a 39%, #ff9f6b 52%, #ffc873 65%);
 }
 
 .sp-foot-stars span {
@@ -2215,7 +2106,7 @@ a:hover > .sp-arrow {
 .sp-foot-word {
   position: absolute;
   left: 50%;
-  top: 25%;
+  top: 23%;
   translate: -50% 0;
   color: var(--s-sun);
   font-size: min(27vw, 450px);
@@ -2293,8 +2184,8 @@ a:hover > .sp-arrow {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 18px 36px;
-  padding: 30px clamp(22px, 6vw, 96px) 40px;
+  gap: 14px 36px;
+  padding: 18px clamp(22px, 6vw, 96px) 26px;
   background: #2d7a4a;
 }
 
@@ -2386,15 +2277,19 @@ a:hover > .sp-arrow {
   translate: 0 0;
 }
 
+/* The studio's nav is a plain bar across the top, in the hero's paper. */
+.spark-studio {
+  padding-top: 0;
+}
+
 .spark-studio .sp-nav {
-  width: var(--st-width);
-  margin-bottom: 0;
-  padding: 7px 8px 7px 14px;
-  border: 1px solid var(--st-line);
-  background: rgba(255, 255, 255, 0.86);
-  box-shadow: 0 10px 34px -22px rgba(29, 23, 48, 0.5);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  width: 100%;
+  margin: 0;
+  padding: 12px max(24px, calc((100% - 1160px) / 2));
+  border: 0;
+  border-radius: 0;
+  background: #fbfaf6;
+  box-shadow: none;
 }
 
 .spark-studio .sp-brand {
@@ -2404,16 +2299,6 @@ a:hover > .sp-arrow {
 
 .spark-studio .sp-brand img {
   width: 32px;
-}
-
-.spark-studio .sp-nav-links a {
-  font-size: 14px;
-  font-weight: 500;
-}
-
-.spark-studio .sp-nav-links .sp-nav-spark {
-  border: 0;
-  font-weight: 700;
 }
 
 .spark-studio .sp-nav .lang-switch {
@@ -2946,21 +2831,37 @@ a:hover > .sp-arrow {
   height: 18px;
 }
 
-/* Contact */
+/* Contact: a night panel with Spark and two neighbours on a rising sun, asking you to say hi */
 
 .st-contact {
+  position: relative;
   display: grid;
-  grid-template-columns: 1.6fr 1fr;
+  grid-template-columns: 1.5fr 1fr;
   gap: 24px;
   align-items: end;
   padding: clamp(32px, 6vw, 84px);
   padding-bottom: 0;
   border-color: transparent;
-  background: var(--s-ink);
+  background:
+    radial-gradient(ellipse 70% 90% at 82% 110%, rgba(255, 201, 40, 0.2), transparent 70%),
+    var(--s-ink);
   overflow: hidden;
 }
 
+.st-contact-stars {
+  position: absolute;
+  inset: 0;
+}
+
+.st-contact-stars span {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  animation: sp-twinkle 3s ease-in-out infinite;
+}
+
 .st-contact-copy {
+  position: relative;
   padding-bottom: clamp(32px, 6vw, 84px);
 }
 
@@ -2984,31 +2885,283 @@ a:hover > .sp-arrow {
   font-size: 17px;
 }
 
-/* Spark on the same rising sun as the hero's. */
+.st-contact .st-btn-sun {
+  padding: 18px 28px;
+  font-size: clamp(16px, 1.5vw, 19px);
+  box-shadow: 0 0 0 0 rgba(255, 201, 40, 0.5);
+  animation: st-ping 2.6s ease-out infinite;
+}
+
+.st-contact .st-btn-sun:hover {
+  animation: none;
+  scale: 1.04;
+}
+
+.st-contact .st-btn-sun:hover .sp-arrow {
+  translate: 4px 0;
+}
+
+.st-contact .sp-arrow {
+  transition: translate 0.2s ease;
+}
+
+.st-contact-pick {
+  margin: 34px 0 12px;
+  color: rgba(255, 255, 255, 0.66);
+  font-size: 14px;
+}
+
+.st-contact-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.st-contact-chips a {
+  padding: 9px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, translate 0.2s var(--s-spring);
+}
+
+.st-contact-chips a:hover {
+  border-color: var(--s-sun);
+  background: var(--s-sun);
+  color: var(--s-ink);
+  translate: 0 -3px;
+}
+
 .st-contact-art {
   position: relative;
   justify-self: center;
-  width: min(210px, 56%);
+  width: min(270px, 62%);
 }
 
 .st-contact-sun {
   position: absolute;
   left: 50%;
   bottom: 0;
-  width: 190%;
+  width: 200%;
   aspect-ratio: 2 / 1;
   translate: -50% 0;
   border-radius: 999px 999px 0 0;
-  background: rgba(255, 201, 40, 0.2);
+  background: linear-gradient(180deg, rgba(255, 201, 40, 0.5), rgba(255, 159, 28, 0.22));
+  box-shadow:
+    0 0 0 clamp(14px, 2.4vw, 30px) rgba(255, 201, 40, 0.1),
+    0 0 0 clamp(30px, 5vw, 64px) rgba(255, 201, 40, 0.05);
+  animation: st-sun-breathe 4s ease-in-out infinite alternate;
 }
 
 .st-contact-spark {
   position: relative;
   display: block;
+  transition: translate 0.4s var(--s-spring);
+}
+
+.st-contact:hover .st-contact-spark {
+  translate: 0 -8px;
+}
+
+.st-contact-friend {
+  position: absolute;
+  bottom: 0;
+  width: 36%;
+}
+
+.st-contact-friend-1 { left: -34%; }
+.st-contact-friend-2 { right: -34%; }
+
+.st-contact-say {
+  position: absolute;
+  left: 78%;
+  top: -4%;
+  z-index: 2;
+  padding: 9px 16px;
+  border-radius: 999px 999px 999px 4px;
+  background: #fff;
+  color: var(--s-ink);
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  rotate: 5deg;
+  animation: st-say 3s ease-in-out infinite;
+}
+
+@keyframes st-ping {
+  0% { box-shadow: 0 0 0 0 rgba(255, 201, 40, 0.5); }
+  70%, 100% { box-shadow: 0 0 0 18px rgba(255, 201, 40, 0); }
+}
+
+@keyframes st-sun-breathe {
+  from { scale: 1; }
+  to { scale: 1.05; }
+}
+
+@keyframes st-say {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -6px; }
 }
 
 .spark-studio .sp-foot {
   margin-top: clamp(90px, 12vw, 160px);
+}
+
+/* ---------- Blog ----------
+   The blog keeps its own markup and layout (landing.scss); here it takes the studio's look:
+   its colours whatever theme was once chosen, hairlines, round corners, Poppins throughout. */
+
+.st-blog {
+  --paper: #fbfaf6;
+  --ink: #1d1730;
+  --ink-2: rgba(29, 23, 48, 0.72);
+  --ink-3: rgba(29, 23, 48, 0.55);
+  --line: rgba(29, 23, 48, 0.12);
+  --acc: #ffc928;
+  --acc-ink: #1d1730;
+  --acc-2: #b36b00;
+}
+
+.st-blog :is(.breadcrumb, .blog-card-meta, .sidebar-section h4, .sidebar-box li a span, .blog-pagination a, .blog-pagination span, .blog-single-meta, .blog-tags h5, .blog-share h5) {
+  font-family: "Poppins", system-ui, sans-serif;
+}
+
+.st-blog .blog-header {
+  padding-top: clamp(48px, 7vw, 90px);
+  border-bottom: 0;
+}
+
+.landing-page .st-blog .blog-header h1,
+.landing-page .st-blog .blog-single h1 {
+  font-weight: 700;
+  letter-spacing: -0.05em;
+}
+
+.st-blog .breadcrumb {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.st-blog .blog-container {
+  padding-top: 24px;
+}
+
+.st-blog .blog-card {
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: none;
+  overflow: hidden;
+  transition: translate 0.3s var(--s-spring), box-shadow 0.3s ease;
+}
+
+.st-blog .blog-card:hover {
+  transform: none;
+  translate: 0 -5px;
+  box-shadow: 0 18px 40px -22px rgba(29, 23, 48, 0.35);
+}
+
+.st-blog .blog-card-image {
+  border-bottom: 1px solid var(--line);
+}
+
+.st-blog .blog-card-category {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--s-cream);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+
+.st-blog .blog-card h3 {
+  letter-spacing: -0.03em;
+}
+
+.st-blog .blog-card-link {
+  padding-bottom: 0;
+  border-bottom: 0;
+  font-size: 14px;
+}
+
+.st-blog .blog-sidebar {
+  top: 24px;
+}
+
+.st-blog .sidebar-section h4 {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.st-blog .sidebar-box {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: #fff;
+}
+
+.st-blog .tag-item {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #fff;
+  transition: background-color 0.15s ease, border-color 0.15s ease, translate 0.2s var(--s-spring);
+}
+
+.st-blog .tag-item:hover {
+  border-color: var(--acc);
+  translate: 0 -2px;
+}
+
+.st-blog .blog-pagination a,
+.st-blog .blog-pagination span {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.st-blog .blog-pagination a:hover {
+  transform: none;
+  border-color: var(--ink);
+  box-shadow: none;
+}
+
+.st-blog .blog-pagination .active {
+  border-color: var(--acc);
+  box-shadow: none;
+}
+
+.st-blog .blog-single-image,
+.st-blog .blog-content img {
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: none;
+}
+
+.st-blog .blog-content pre {
+  border: 0;
+  border-radius: 18px;
+}
+
+.st-blog .blog-content blockquote {
+  border-radius: 0 16px 16px 0;
+}
+
+.st-blog .blog-content :not(pre) > code {
+  border-radius: 6px;
+}
+
+.st-blog .blog-share a {
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+
+.st-blog .related-posts {
+  border-top: 1px solid var(--line);
 }
 
 @media (max-width: 900px) {
@@ -3123,7 +3276,7 @@ a:hover > .sp-arrow {
 
 /* The studio's name is nearly twice as long as Spark's. */
 .sp-foot-studio .sp-foot-word {
-  top: 29%;
+  top: 26.5%;
   font-size: min(19vw, 320px);
 }
 
@@ -3163,18 +3316,9 @@ a:hover > .sp-arrow {
     width: min(420px, 100%);
   }
 
-  .sp-town-points,
-  .sp-steps,
-  .sp-privacy-grid {
-    grid-template-columns: 1fr;
-  }
 
-  .sp-nav-links a:not(.sp-nav-spark) {
-    display: none;
-  }
-
-  .sp-step {
-    rotate: 0deg;
+  .sp-town {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -3196,12 +3340,8 @@ a:hover > .sp-arrow {
     display: none;
   }
 
-  .sp-nav-links {
-    display: none;
-  }
-
   .sp-foot-studio .sp-foot-word {
-    top: 40%;
+    top: 36.5%;
     font-size: 21vw;
   }
 
@@ -3213,8 +3353,34 @@ a:hover > .sp-arrow {
     padding-left: 10px;
   }
 
+  .spark-studio .sp-nav {
+    padding: 10px 16px;
+  }
+
   .sp-brand span {
     display: none;
+  }
+
+  .sp-brand img {
+    flex: none;
+  }
+
+  .sp-nav-right {
+    gap: 6px;
+  }
+
+  .sp-nav-spark,
+  .spark-studio .sp-nav .sp-btn-xs {
+    padding: 9px 12px;
+    font-size: 13px;
+  }
+
+  .spark-studio .sp-nav {
+    padding-inline: 14px;
+  }
+
+  .spark-studio .sp-nav .lang-switch button {
+    padding: 7px 8px;
   }
 
   .sp-nav .sp-btn-xs {
@@ -3226,17 +3392,17 @@ a:hover > .sp-arrow {
      doesn't shrink to nothing. */
   .sp-foot-scene {
     width: 200%;
-    margin-left: -50%;
+    margin: -8% 0 -22% -50%;
   }
 
   .sp-foot-word {
-    top: 34%;
+    top: 31%;
     font-size: 36vw;
   }
 
   /* Only the middle half of the scene shows, so the trees come in toward it. */
   .sp-foot-piece {
-    left: calc(50% + (var(--x) - 50%) * 0.6);
+    left: calc(50% + (var(--x) - 50%) * 0.48);
   }
 
   .sp-foot-flyer-1 { left: 31%; }
@@ -3260,7 +3426,7 @@ a:hover > .sp-arrow {
 
   .sp-town-stage {
     width: calc(100% + 28px);
-    margin-top: 74px;
+    margin-top: 56px;
     margin-left: -14px;
   }
 
@@ -3278,9 +3444,17 @@ a:hover > .sp-arrow {
     width: 96px;
   }
 
+  .sp-roster ul {
+    flex-wrap: wrap;
+  }
+
+  .sp-roster li {
+    flex: 0 0 auto;
+  }
+
   .sp-avatar {
-    width: 74px;
-    height: 74px;
+    width: 58px;
+    height: 58px;
   }
 }
 

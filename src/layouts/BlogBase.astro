@@ -1,10 +1,14 @@
 ---
-// BlogBase.astro - Base layout for blog pages with new theme system
+// BlogBase.astro - Base layout for the blog pages (posts, tags, categories, authors), in the
+// studio's look: its nav on top, its footer below, and the blog's own parts restyled to match
+// (see "Blog" in app-spark.scss).
 import config from "@/config/config.json";
 import { plainify } from "@/lib/utils/textConverter";
-import LandingNav from "@/partials/LandingNav.astro";
-import LandingFooter from "@/partials/LandingFooter.astro";
+import AppNav from "../components/main/app/AppNav.astro";
+import AppFooter from "../components/main/app/AppFooter.astro";
+import AppScripts from "../components/main/app/AppScripts.astro";
 import "@/styles/main.scss";
+import "@/styles/app-spark.scss";
 import { ViewTransitions } from 'astro:transitions';
 
 export interface Props {
@@ -30,14 +34,6 @@ const pageDescription = plainify(description || config.metadata.meta_description
 
     <!-- Favicon -->
     <link rel="shortcut icon" href={config.site.favicon} />
-
-    <!-- Theme initialization - prevent flash -->
-    <script is:inline>
-      (function() {
-        const theme = localStorage.getItem('acadeller.theme') || 'paper';
-        document.documentElement.setAttribute('data-theme', theme);
-      })();
-    </script>
 
     <!-- Title -->
     <title>{pageTitle}</title>
@@ -74,12 +70,15 @@ const pageDescription = plainify(description || config.metadata.meta_description
     <ViewTransitions />
   </head>
   <body>
-    <div class="landing-page">
-      <LandingNav />
+    <div class="landing-page landing-page-bare">
       <main id="main-content">
-        <slot />
+        <div class="spark spark-studio st-blog" id="spark">
+          <AppNav studio base="/" />
+          <slot />
+          <AppFooter studio />
+        </div>
+        <AppScripts />
       </main>
-      <LandingFooter />
     </div>
   </body>
 </html>

@@ -132,6 +132,8 @@ export interface LandingContent {
   ctaH: [string, string];
   ctaSub: string;
   ctaMail: string;
+  ctaPick: string;
+  ctaBubble: string;
   footTag: string;
   footLinks: string;
   footLinksList: [string, string][];
@@ -139,9 +141,8 @@ export interface LandingContent {
   footSocial: string;
   footMeta: string;
   seeWork: string;
-  /** The studio home page's own copy: its nav and the section that shows Spark off. */
+  /** The studio home page's own copy: the section that shows Spark off. */
   home: {
-    nav: [label: string, href: string][];
     sparkTag: string;
     sparkH: [string, string];
     sparkBody: string;
@@ -201,6 +202,8 @@ export const content: Record<Lang, LandingContent> = {
     ctaH: ["Let's build ", "something together."],
     ctaSub: "Have a project in mind? Send us a brief and we'll get back to you within one business day.",
     ctaMail: "contacto@acadeller.com",
+    ctaPick: "Or tell us what you're building:",
+    ctaBubble: "Say hi!",
     footTag: "A small software studio building thoughtful products for ambitious teams. Spain.",
     footLinks: "Links",
     footLinksList: [
@@ -216,7 +219,6 @@ export const content: Record<Lang, LandingContent> = {
     footMeta: "© 2026 Acadeller · Crafted in Spain",
     seeWork: "See our work",
     home: {
-      nav: [["Work", "#work"], ["Services", "#services"], ["Blog", "/blog"], ["Contact", "#contact"]],
       sparkTag: "Our own app · Out now",
       sparkH: ["Meet Spark, ", "the app we built for ourselves."],
       sparkBody: "Spark is a little lightbulb that lives on your iPhone and shows how you actually use it. Scroll too much and it dims. Focus and it lights back up, then builds Acadeller Town with the energy you earn.",
@@ -561,6 +563,8 @@ export const content: Record<Lang, LandingContent> = {
     ctaH: ["Construyamos algo ", "juntos."],
     ctaSub: "¿Tienes un proyecto en mente? Envíanos un brief y te responderemos en un día laborable.",
     ctaMail: "contacto@acadeller.com",
+    ctaPick: "O cuéntanos qué quieres construir:",
+    ctaBubble: "¡Di hola!",
     footTag: "Un estudio de software pequeño que construye productos cuidados para equipos ambiciosos.",
     footLinks: "Enlaces",
     footLinksList: [
@@ -576,7 +580,6 @@ export const content: Record<Lang, LandingContent> = {
     footMeta: "© 2026 Acadeller · Hecho en España",
     seeWork: "Ver trabajos",
     home: {
-      nav: [["Trabajos", "#work"], ["Servicios", "#services"], ["Blog", "/blog"], ["Contacto", "#contact"]],
       sparkTag: "Nuestra propia app · Ya disponible",
       sparkH: ["Este es Spark, ", "la app que hicimos para nosotros."],
       sparkBody: "Spark es una bombilla que vive en tu iPhone y refleja cómo lo usas de verdad. Si te pasas con el scroll, se apaga. Con foco vuelve a encenderse, y con la energía que ganas construye Acadeller Town.",

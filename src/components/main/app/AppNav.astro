@@ -1,12 +1,13 @@
 ---
-// AppNav.astro - The floating navigation of the pages in the Spark style. On the app page it
-// is Spark's; with `studio` it is Acadeller's, with the studio's links and Spark one click away.
+// AppNav.astro - The navigation of the pages in the Spark style; it scrolls away with the
+// page. On the app page it is Spark's; with `studio` it is Acadeller's: the name, the
+// language, Spark one click away and the way to start a project.
 import LanguageSwitcher from "@/components/LanguageSwitcher.astro";
 import { content, type Lang } from "@/config/landing";
 
 export interface Props {
   studio?: boolean;
-  /** Put before the studio's in-page links when the nav isn't on the home page ("/"). */
+  /** Put before the studio's in-page link when the nav isn't on the home page ("/"). */
   base?: string;
 }
 
@@ -22,23 +23,18 @@ const link = (href: string) => (href.startsWith("#") ? `${base}${href}` : href);
     <img src="/images/spark/head.webp" alt="" width="160" height="164" />
     <span>{studio ? "acadeller" : "Spark"}</span>
   </a>
-  {studio && (
-    <div class="sp-nav-links">
-      {t.home.nav.map(([label, href], i) => (
-        <a href={link(href)} data-t={`/home.nav.${i}.0`}>{label}</a>
-      ))}
-      <a class="sp-nav-spark" href="/app">
-        <svg class="sp-bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" /></svg>
-        Spark
-      </a>
-    </div>
-  )}
   <div class="sp-nav-right">
     <LanguageSwitcher />
     {studio ? (
-      <a class="sp-btn sp-btn-ink sp-btn-xs" href={link("#contact")}>
-        <span data-t="/cta">{t.cta}</span>
-      </a>
+      <>
+        <a class="sp-nav-spark" href="/app">
+          <svg class="sp-bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" /></svg>
+          Spark
+        </a>
+        <a class="sp-btn sp-btn-ink sp-btn-xs" href={link("#contact")}>
+          <span data-t="/cta">{t.cta}</span>
+        </a>
+      </>
     ) : (
       <a class="sp-btn sp-btn-ink sp-btn-xs" href={app.storeUrl} target="_blank" rel="noopener">
         <svg class="sp-bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" /></svg>
