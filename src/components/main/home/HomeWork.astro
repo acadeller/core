@@ -1,0 +1,47 @@
+---
+// HomeWork.astro - Selected client work, two cards side by side
+import HomeHead from "./HomeHead.astro";
+import { content, type Lang } from "@/config/landing";
+
+const defaultLang: Lang = "en";
+const t = content[defaultLang];
+const projects = [
+  { key: "feectory", image: "/images/feectory-preview.png", alt: "Feectory - The growth factory for app developers" },
+  { key: "nika", image: "/images/nika-preview.png", alt: "Nika TCG - One Piece Card Game Scanner" },
+] as const;
+---
+
+<section class="st-section" id="work">
+  <HomeHead label="/workNo" labelText={t.workNo} title={["/workH.0", "/workH.1"]} titleText={t.workH} />
+  <div class="st-work">
+    {projects.map(({ key, image, alt }, n) => {
+      const p = t[key];
+      return (
+        <article class="st-card st-project" data-rv style={`--d: ${n * 0.08}s`}>
+          <a class="st-project-shot" href={p.linkUrl} target="_blank" rel="noopener" tabindex="-1">
+            <img src={image} alt={alt} loading="lazy" decoding="async" />
+          </a>
+          <div class="st-project-meta">
+            <span class="st-badge" data-t={`/${key}.tag`}>{p.tag}</span>
+            <span data-t={`/${key}.type`}>{p.type}</span>
+            <span>{p.year}</span>
+          </div>
+          <h3 class="st-h3">{p.title}</h3>
+          <p class="st-body" data-t={`/${key}.desc`}>{p.desc}</p>
+          <dl class="st-kv">
+            {p.kv.map(([k, v], i) => (
+              <div>
+                <dt data-t={`/${key}.kv.${i}.0`}>{k}</dt>
+                <dd data-t={`/${key}.kv.${i}.1`}>{v}</dd>
+              </div>
+            ))}
+          </dl>
+          <a class="st-link" href={p.linkUrl} target="_blank" rel="noopener">
+            <span data-t={`/${key}.link`}>{p.link}</span>
+            <svg class="sp-arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </a>
+        </article>
+      );
+    })}
+  </div>
+</section>

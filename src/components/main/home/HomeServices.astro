@@ -1,0 +1,26 @@
+---
+// HomeServices.astro - What the studio does, as a ruled list. Each line has one of Spark's
+// neighbours in a dot beside it, the page's one motif.
+import HomeHead from "./HomeHead.astro";
+import Rig from "../app/Rig.astro";
+import { content, type Lang } from "@/config/landing";
+import type { RigKind } from "@/config/sparkRigs";
+
+const defaultLang: Lang = "en";
+const t = content[defaultLang];
+const cast: RigKind[] = ["moth", "cloud", "frog", "firefly", "candle"];
+---
+
+<section class="st-section" id="services">
+  <HomeHead label="/servNo" labelText={t.servNo} title={["/servH.0", "/servH.1"]} titleText={t.servH} />
+  <div class="st-services">
+    {t.services.map(([title, desc], i) => (
+      <a class="st-service" href="#contact" data-rv style={`--d: ${i * 0.05}s`}>
+        <span class={`st-dot st-dot-${i + 1}`} aria-hidden="true"><Rig kind={cast[i % cast.length]} offset={i * 0.8} /></span>
+        <h3 class="st-h3" data-t={`/services.${i}.0`}>{title}</h3>
+        <p class="st-body" data-t={`/services.${i}.1`}>{desc}</p>
+        <svg class="sp-arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </a>
+    ))}
+  </div>
+</section>

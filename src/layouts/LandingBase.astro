@@ -14,9 +14,11 @@ export interface Props {
   image?: string;
   noindex?: boolean;
   canonical?: string;
+  /** false: the page brings its own navigation and footer (the Spark app page). */
+  chrome?: boolean;
 }
 
-const { title, meta_title, description, image, noindex, canonical } = Astro.props;
+const { title, meta_title, description, image, noindex, canonical, chrome = true } = Astro.props;
 
 const pageTitle = plainify(meta_title || title || "Acadeller · Software Studio");
 const pageDescription = plainify(description || "A software studio turning ambitious product ideas into shipped reality — web platforms, mobile apps, and AI tools.");
@@ -74,12 +76,12 @@ const pageDescription = plainify(description || "A software studio turning ambit
     <ViewTransitions />
   </head>
   <body>
-    <div class="landing-page">
-      <LandingNav />
+    <div class:list={["landing-page", { "landing-page-bare": !chrome }]}>
+      {chrome && <LandingNav />}
       <main id="main-content">
         <slot />
       </main>
-      <LandingFooter />
+      {chrome && <LandingFooter />}
     </div>
   </body>
 </html>

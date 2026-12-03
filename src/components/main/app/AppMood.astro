@@ -1,0 +1,37 @@
+---
+// AppMood.astro - Interactive Spark Score demo: drag the day, watch Spark's mood change
+import SparkPhone from "./SparkPhone.astro";
+import { content, type Lang } from "@/config/landing";
+
+const defaultLang: Lang = "en";
+const t = content[defaultLang].app;
+---
+
+<section class="sp-slab sp-mood" id="mood" data-mood="0">
+  <div class="sp-mood-copy">
+    <span class="sp-tag" data-rv data-t="moodKicker">{t.moodKicker}</span>
+    <h2 class="sp-h2" data-rv style="--d: .06s">
+      <span data-t="moodH.0">{t.moodH[0]}</span><span class="sp-mark" data-t="moodH.1">{t.moodH[1]}</span>
+    </h2>
+    <p class="sp-body" data-rv style="--d: .12s" data-t="moodSub">{t.moodSub}</p>
+
+    <div class="sp-dial" data-rv style="--d: .18s">
+      <label class="sp-dial-label" for="sp-range">
+        <span data-t="moodSlider">{t.moodSlider}</span>
+        <output class="sp-dial-out" id="sp-range-out" for="sp-range">1h 30m</output>
+      </label>
+      <input class="sp-range" id="sp-range" type="range" min="0" max="7.5" step="0.1" value="1.5" />
+      <div class="sp-dial-row">
+        <button class="sp-btn sp-btn-sun sp-btn-sm" id="sp-charge-btn" type="button">
+          <svg class="sp-bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" /></svg>
+          <span data-t="moodReset">{t.moodReset}</span>
+        </button>
+        <span class="sp-hint" data-t="moodHint">{t.moodHint}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sp-phone-wrap" data-rv style="--d: .1s">
+    <SparkPhone />
+  </div>
+</section>

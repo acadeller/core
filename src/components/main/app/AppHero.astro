@@ -1,65 +1,47 @@
 ---
-// AppHero.astro - Hero section for the Acadeller Spark app page
+// AppHero.astro - Hero for the Acadeller Spark app page, everything on one centred column:
+// Spark, then the line, then one big App Store button. Spark is glued to its phone and
+// loses its charge the longer it scrolls, until a recharge brings it back (SparkPhoneFigure).
+import AppStoreBadge from "./AppStoreBadge.astro";
+import SparkPhoneFigure from "./SparkPhoneFigure.astro";
 import { content, type Lang } from "@/config/landing";
 
-const defaultLang: Lang = 'en';
+const defaultLang: Lang = "en";
 const t = content[defaultLang].app;
 ---
 
-<header class="landing-hero app-hero" id="top">
-  <span class="hero-eyebrow" data-i18n="appEyebrow">{t.eyebrow}</span>
-  <h1>
-    <span data-i18n="appHeroLead">{t.heroLead}</span><br/>
-    <span class="accent" data-i18n="appHeroAccent">{t.heroAccent}</span>
-  </h1>
-  <img
-    class="app-hero-mascot"
-    src="/images/spark-mascot.png"
-    alt={t.heroImageAlt}
-    data-i18n-alt="appHeroImageAlt"
-    width="750"
-    height="900"
-    loading="eager"
-    decoding="async"
-  />
-  <p class="hero-sub" data-i18n="appHeroSub">{t.heroSub}</p>
-  <div class="hero-cta">
-    <a class="landing-btn landing-btn-accent" href="#spark-cta">
-      <span class="btn-text" data-i18n="appCtaPrimary">{t.ctaPrimary}</span>
-      <svg class="landing-btn-arrow" viewBox="0 0 14 14" fill="none">
-        <path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    </a>
-    <a class="landing-btn landing-btn-ghost" href="/contacto">
-      <span class="btn-text" data-i18n="appCtaSecondary">{t.ctaSecondary}</span>
-    </a>
+<header class="sp-hero" id="top">
+  <div class="sp-hero-light" aria-hidden="true"></div>
+
+  <div class="sp-hero-in">
+    <div class="sp-hero-stage sp-pop" style="--d: 0s">
+      <SparkPhoneFigure />
+    </div>
+
+    <h1 class="sp-h1">
+      <span class="sp-line sp-pop" style="--d: .1s" data-t="heroLead">{t.heroLead}</span>
+      <span class="sp-line sp-pop sp-mark" style="--d: .2s" data-t="heroAccent">{t.heroAccent}</span>
+    </h1>
+    <p class="sp-sub sp-pop" style="--d: .3s" data-t="heroSub">{t.heroSub}</p>
+    <div class="sp-cta-row sp-pop" style="--d: .4s">
+      <AppStoreBadge size="lg" />
+    </div>
+    <span class="sp-hero-note sp-pop" style="--d: .5s">
+      <span class="sp-pill-dot"></span>
+      <span data-t="eyebrow">{t.eyebrow}</span>
+    </span>
   </div>
 </header>
 
-<script>
-  import { content, type Lang } from "@/config/landing";
-
-  function updateAppHeroText() {
-    const lang = (window.getCurrentLang?.() || 'en') as Lang;
-    const t = content[lang].app;
-
-    const set = (key: string, value: string) => {
-      const el = document.querySelector(`[data-i18n="${key}"]`);
-      if (el) el.textContent = value;
-    };
-
-    set('appEyebrow', t.eyebrow);
-    set('appHeroLead', t.heroLead);
-    set('appHeroAccent', t.heroAccent);
-    set('appHeroSub', t.heroSub);
-    set('appCtaPrimary', t.ctaPrimary);
-    set('appCtaSecondary', t.ctaSecondary);
-
-    const mascot = document.querySelector('[data-i18n-alt="appHeroImageAlt"]');
-    if (mascot) mascot.setAttribute('alt', t.heroImageAlt);
-  }
-
-  window.addEventListener('langchange', updateAppHeroText);
-  document.addEventListener('DOMContentLoaded', updateAppHeroText);
-  document.addEventListener('astro:page-load', updateAppHeroText);
-</script>
+<div class="sp-ticker" aria-hidden="true">
+  <div class="sp-ticker-track">
+    {[0, 1, 2, 3].map(() =>
+      t.marquee.map((word, i) => (
+        <span class="sp-ticker-item">
+          <span data-t={`marquee.${i}`}>{word}</span>
+          <svg class="sp-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" /></svg>
+        </span>
+      ))
+    )}
+  </div>
+</div>

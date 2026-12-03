@@ -1,0 +1,57 @@
+---
+// AppFooter.astro - The footer of the pages in the Spark style: dusk over Acadeller Town,
+// with everyone still up. With `studio` the name in the sky and the links are Acadeller's.
+import TownScene from "./TownScene.astro";
+import { content, SOCIALS, type Lang } from "@/config/landing";
+
+export interface Props {
+  studio?: boolean;
+}
+
+const { studio = false } = Astro.props;
+const defaultLang: Lang = "en";
+const t = content[defaultLang];
+const app = t.app;
+const year = new Date().getFullYear();
+---
+
+<footer class:list={["sp-foot", { "sp-foot-studio": studio }]}>
+  <TownScene word={studio ? "acadeller" : "Spark"} />
+
+  {studio ? (
+    <div class="sp-foot-bar">
+      <div class="sp-foot-brand">
+        <strong>acadeller</strong>
+        <span data-t="/footTag">{t.footTag}</span>
+      </div>
+      <nav class="sp-foot-links" aria-label="Footer">
+        <a href="/app">Spark</a>
+        <a href="/blog">Blog</a>
+        <a href="/contacto" data-t="footContact">{app.footContact}</a>
+        {SOCIALS.map(([name, url]) => (
+          <a href={url} target="_blank" rel="noopener">{name}</a>
+        ))}
+      </nav>
+      <p class="sp-foot-legal">
+        <span>© {year} Acadeller</span>
+        <a href={`mailto:${t.ctaMail}`}>{t.ctaMail}</a>
+      </p>
+    </div>
+  ) : (
+    <div class="sp-foot-bar">
+      <div class="sp-foot-brand">
+        <strong>Spark</strong>
+        <span data-t="footTagline">{app.footTagline}</span>
+      </div>
+      <nav class="sp-foot-links" aria-label="Footer">
+        <a href="/app/privacy" data-t="privacyLabel">{app.privacyLabel}</a>
+        <a href="/app/terms" data-t="termsLabel">{app.termsLabel}</a>
+        <a href={`mailto:${t.ctaMail}`} data-t="footContact">{app.footContact}</a>
+      </nav>
+      <p class="sp-foot-legal">
+        <span>© {year}</span>
+        <a href="/" data-t="footBy">{app.footBy}</a>
+      </p>
+    </div>
+  )}
+</footer>

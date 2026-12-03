@@ -1,0 +1,789 @@
+---
+// SparkPhoneFigure.astro - Spark glued to its phone, drawn on a canvas: the thumb flicks,
+// the screen's light flickers over its face and reactions pop out, and the longer it scrolls
+// the more charge it loses: bright, overwhelmed, drained, then burned out, until a recharge
+// brings it back. The figure and the scrolling are the app's own onboarding animation
+// (SparkPhoneAnimation.swift on SparkFigure.swift in the Spark repo), ported line for line;
+// the fading light borrows its colours and faces from SparkDrainAnimation.swift. A small
+// meter under Spark follows its charge. Reduced motion shows the still, bright pose.
+export interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<span class:list={["sp-fig-wrap", className]} aria-hidden="true">
+  <canvas class="sp-fig" data-spark-fig width="1120" height="1330"></canvas>
+  <span class="sp-fig-meter" data-spark-meter>
+    <svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" /></svg>
+    <span class="sp-fig-meter-bar"><i></i></span>
+    <b>100%</b>
+  </span>
+</span>
+
+<script>
+  type Pt = [number, number];
+
+  // ---- Motion helpers (SparkMotion) ----
+  const smoothstep = (a: number, b: number, x: number) => {
+    const t = Math.min(Math.max((x - a) / (b - a), 0), 1);
+    return t * t * (3 - 2 * t);
+  };
+  /** Fades in over a…b and out over c…d. */
+  const fade = (t: number, a: number, b: number, c: number, d: number) => smoothstep(a, b, t) * (1 - smoothstep(c, d, t));
+  const blinkAt = (u: number, length = 0.2) => {
+    if (u <= 0 || u >= length) return 0;
+    const close = length * 0.3;
+    return u < close ? smoothstep(0, close, u) : 1 - smoothstep(length * 0.55, length, u);
+  };
+
+  // ---- Colours, sampled from the illustration ----
+  const rgb = (r: number, g: number, b: number, a = 1) =>
+    `rgba(${Math.round(r * 255)}, ${Math.round(g * 255)}, ${Math.round(b * 255)}, ${a})`;
+  // Spark's body colours: `bright` is the welcome illustration, the others are sampled from
+  // the energy-state illustrations, so the figure can blend between them as its light fades.
+  type RGB = [number, number, number];
+  type Palette = { glass: RGB; rim: RGB; limb: RGB; wire: RGB; filament: RGB; lid: RGB };
+  const hex = (v: number): RGB => [((v >> 16) & 255) / 255, ((v >> 8) & 255) / 255, (v & 255) / 255];
+  const BRIGHT: Palette = { glass: [0.992, 0.796, 0.196], rim: [0.992, 0.722, 0.012], limb: [0.984, 0.776, 0.086], wire: [0.988, 0.733, 0.027], filament: [1, 1, 1], lid: [0.95, 0.68, 0.1] };
+  const OVERWHELMED: Palette = { glass: hex(0xfdaf4b), rim: hex(0xf98910), limb: hex(0xfdaf4b), wire: hex(0xfa9a2e), filament: [1, 0.88, 0.76], lid: hex(0xf29433) };
+  const DRAINED: Palette = { glass: hex(0xf57045), rim: hex(0xef5123), limb: hex(0xf57045), wire: hex(0xf0602f), filament: [0.99, 0.78, 0.69], lid: hex(0xe85a34) };
+  const BURNED_OUT: Palette = { glass: hex(0x8c8a88), rim: hex(0x6e6c6a), limb: hex(0x8c8a88), wire: hex(0x7a7876), filament: [0.85, 0.85, 0.84], lid: hex(0x7e7c7a) };
+  const mixPalette = (a: Palette, b: Palette, amount: number): Palette => {
+    const t = Math.min(Math.max(amount, 0), 1);
+    const mix = (x: RGB, y: RGB): RGB => [x[0] + (y[0] - x[0]) * t, x[1] + (y[1] - x[1]) * t, x[2] + (y[2] - x[2]) * t];
+    return { glass: mix(a.glass, b.glass), rim: mix(a.rim, b.rim), limb: mix(a.limb, b.limb), wire: mix(a.wire, b.wire), filament: mix(a.filament, b.filament), lid: mix(a.lid, b.lid) };
+  };
+  // The palette of the frame being drawn.
+  let GLASS: RGB = BRIGHT.glass;
+  let RIM = rgb(...BRIGHT.rim), LIMB = rgb(...BRIGHT.limb), WIRE = rgb(...BRIGHT.wire);
+  let FILAMENT = rgb(...BRIGHT.filament), LID = rgb(...BRIGHT.lid);
+  const usePalette = (p: Palette) => {
+    GLASS = p.glass;
+    RIM = rgb(...p.rim);
+    LIMB = rgb(...p.limb);
+    WIRE = rgb(...p.wire);
+    FILAMENT = rgb(...p.filament);
+    LID = rgb(...p.lid);
+  };
+  const LIT_GLASS: RGB = [1, 0.875, 0.4];
+  const INK = rgb(0.125, 0.114, 0.098);
+  const TONGUE = rgb(0.98, 0.463, 0.518);
+  const METAL = rgb(0.318, 0.318, 0.318);
+  const DARK_METAL = rgb(0.298, 0.298, 0.298);
+  const METAL_EDGE = rgb(0.22, 0.22, 0.22);
+  const CASING = rgb(0.19, 0.19, 0.2);
+  const CASING_EDGE = rgb(0.31, 0.31, 0.33);
+  const CAMERA = rgb(0.11, 0.11, 0.12);
+  const LENS = rgb(0.36, 0.37, 0.41);
+  const HEART = rgb(1, 0.3, 0.43);
+  const CHAT = rgb(0.24, 0.55, 1);
+  const PLAY = rgb(1, 0.23, 0.19);
+  const TINTS: [number, number, number][] = [
+    [0.45, 0.75, 1],
+    [1, 0.55, 0.75],
+    [0.62, 0.56, 1],
+    [0.4, 0.88, 0.85],
+  ];
+  const LINE = 17;
+  const DEG = Math.PI / 180;
+
+  // ---- Geometry helpers ----
+  const circle = ([x, y]: Pt, r: number) => {
+    const p = new Path2D();
+    p.arc(x, y, r, 0, Math.PI * 2);
+    return p;
+  };
+
+  /** Catmull-Rom spline through the points. */
+  const smoothCurve = (points: Pt[], closed = false) => {
+    const n = points.length;
+    const at = (i: number) => (closed ? points[(i + n) % n] : points[Math.min(Math.max(i, 0), n - 1)]);
+    const path = new Path2D();
+    path.moveTo(points[0][0], points[0][1]);
+    for (let i = 0; i < (closed ? n : n - 1); i++) {
+      const p0 = at(i - 1), p1 = at(i), p2 = at(i + 1), p3 = at(i + 2);
+      path.bezierCurveTo(
+        p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6,
+        p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6,
+        p2[0], p2[1],
+      );
+    }
+    if (closed) path.closePath();
+    return path;
+  };
+
+  const star = ([cx, cy]: Pt, radius: number) => {
+    const path = new Path2D();
+    for (let i = 0; i < 8; i++) {
+      const angle = (i * Math.PI) / 4 - Math.PI / 2;
+      const r = i % 2 === 0 ? radius : radius * 0.28;
+      const x = cx + Math.cos(angle) * r, y = cy + Math.sin(angle) * r;
+      if (i === 0) path.moveTo(x, y);
+      else path.lineTo(x, y);
+    }
+    path.closePath();
+    return path;
+  };
+
+  /** A limb along a quadratic curve that widens from the shoulder into the hand. */
+  const limbPaths = (shoulder: Pt, elbow: Pt, hand: Pt, upper: number, wrist: number, swell: [number, number]) => {
+    const near: Pt[] = [], far: Pt[] = [];
+    for (let step = 0; step <= 28; step++) {
+      const t = step / 28, u = 1 - t;
+      const x = u * u * shoulder[0] + 2 * u * t * elbow[0] + t * t * hand[0];
+      const y = u * u * shoulder[1] + 2 * u * t * elbow[1] + t * t * hand[1];
+      const dx = 2 * u * (elbow[0] - shoulder[0]) + 2 * t * (hand[0] - elbow[0]);
+      const dy = 2 * u * (elbow[1] - shoulder[1]) + 2 * t * (hand[1] - elbow[1]);
+      const length = Math.max(Math.hypot(dx, dy), 0.001);
+      const radius = upper + (wrist - upper) * smoothstep(swell[0], swell[1], t);
+      near.push([x - (dy / length) * radius, y + (dx / length) * radius]);
+      far.push([x + (dy / length) * radius, y - (dx / length) * radius]);
+    }
+    const tube = new Path2D();
+    [...near, ...far.reverse()].forEach(([x, y], i) => (i === 0 ? tube.moveTo(x, y) : tube.lineTo(x, y)));
+    tube.closePath();
+    return { tube, shoulder: circle(shoulder, upper) };
+  };
+
+  // ---- The figure's fixed shapes (pixels of the source artwork, from the hip, y down) ----
+  const leg = smoothCurve(
+    [[-50, -30], [-50, 14], [-52, 30], [-56, 46], [-63, 62], [-76, 74], [-100, 82], [-122, 78], [-136, 66], [-142, 50], [-138, 34], [-128, 18], [-116, 4], [-111, -30]],
+    true,
+  );
+
+  const bulb = (() => {
+    const path = new Path2D();
+    path.moveTo(169, -150);
+    path.lineTo(171, -196);
+    path.bezierCurveTo(177, -255.7, 222.8, -304.5, 251.8, -332);
+    path.ellipse(0, -572, 356.5, 339, 0, 45.06 * DEG, -225.06 * DEG, true);
+    path.bezierCurveTo(-222.8, -304.5, -177, -255.7, -171, -196);
+    path.lineTo(-169, -150);
+    path.closePath();
+    return path;
+  })();
+
+  const outsideBulb = (() => {
+    const path = new Path2D();
+    path.rect(-3000, -4000, 6000, 8000);
+    path.addPath(bulb);
+    return path;
+  })();
+
+  const filament = smoothCurve([
+    [-119, -265], [-92, -259], [-53, -273], [-41, -294], [-40, -318], [-51, -339], [-70, -347], [-89, -340],
+    [-99, -318], [-91, -295], [-53, -273], [-32, -262], [-11.5, -261], [9, -262], [30, -273], [68, -295],
+    [76, -318], [66, -340], [47, -347], [28, -339], [17, -318], [18, -294], [30, -273], [69, -259], [96, -265],
+  ]);
+
+  const mouthShape = smoothCurve(
+    [[-64, -465], [-56, -468], [-40, -463], [-16, -460], [8, -463], [32, -469], [42, -463], [46, -445], [40, -413], [24, -391], [8, -380], [-12, -376], [-32, -379], [-48, -389], [-62, -404], [-71, -425], [-73, -446], [-70, -460]],
+    true,
+  );
+
+  const eyes = [
+    { center: [-142.7, -525.1] as Pt, half: 72.25, top: 92, floor: 80.5, pupil: [-122, -503] as Pt },
+    { center: [135.8, -519.3] as Pt, half: 75.75, top: 95, floor: 82.5, pupil: [112, -496] as Pt },
+  ];
+
+  const eyeShape = (eye: (typeof eyes)[number]) => {
+    const [cx, cy] = eye.center, w = eye.half, floor = cy + eye.floor;
+    const path = new Path2D();
+    path.moveTo(cx + w, cy);
+    path.arcTo(cx + w, floor, cx, floor, 52);
+    path.arcTo(cx - w, floor, cx - w, cy, 41);
+    path.lineTo(cx - w, cy);
+    path.ellipse(cx, cy, w, eye.top, 0, Math.PI, Math.PI * 2);
+    path.closePath();
+    return path;
+  };
+  const eyeShapes = eyes.map(eyeShape);
+
+  /** A ridge of the screw base: square-ish top, rounded ends and a bottom that bows downward. */
+  const ridgeShape = (w: number, top: number, bottom: number, sag: number, r: number) => {
+    const side = bottom - sag, cap = 28;
+    const knee = side - (2 * sag * r) / (w - r);
+    const path = new Path2D();
+    path.moveTo(-w + cap, top);
+    path.lineTo(w - cap, top);
+    path.quadraticCurveTo(w, top, w, top + cap);
+    path.lineTo(w, side - r);
+    path.quadraticCurveTo(w, knee, w - r, side);
+    path.quadraticCurveTo(0, bottom + sag, -w + r, side);
+    path.quadraticCurveTo(-w, knee, -w, side - r);
+    path.lineTo(-w, top + cap);
+    path.quadraticCurveTo(-w, top, -w + cap, top);
+    path.closePath();
+    return path;
+  };
+  // Bottom ridge first so each ridge above overlaps the one below.
+  const ridges = ([
+    [165, -120, 0, 18, 58, DARK_METAL, 8],
+    [187, -160, -51, 7, 34, METAL, 17],
+    [197.5, -195, -115, 8, 34, METAL, 17],
+  ] as const).map(([w, top, bottom, sag, corner, fill, underside]) => ({
+    edge: ridgeShape(w, top, bottom, sag, corner),
+    face: ridgeShape(w - 16, top, bottom - underside, sag, corner - 10),
+    fill,
+  }));
+
+  const roundRect = (x: number, y: number, w: number, h: number, r: number) => {
+    const path = new Path2D();
+    path.roundRect(x, y, w, h, r);
+    return path;
+  };
+
+  // ---- The phone scene (SparkPhoneScene) ----
+  const BOUNDS = { x: -560, y: -1190, width: 1120, height: 1330 };
+  const PERIOD = 6.6;
+  // The fading light, in seconds into its own loop of three reaction periods: when each state
+  // starts to take over, and when the recharge snaps it back.
+  const DRAIN_PERIOD = PERIOD * 3;
+  const TO_OVERWHELMED: Pt = [3.5, 7.5];
+  const TO_DRAINED: Pt = [8.5, 12.5];
+  const TO_BURNED: Pt = [13.6, 15.4];
+  const RECHARGE = 17.3;
+  const FLICK_EVERY = 1.1;
+  const REACTIONS: [time: number, kind: "heart" | "chat" | "play"][] = [[0.55, "heart"], [2.75, "chat"], [4.95, "play"]];
+  const REACTION_LIFE = 1.7;
+
+  type Ctx = CanvasRenderingContext2D;
+
+  function drawEye(ctx: Ctx, index: number, blink: number, look: Pt, sparkle: number, lids: number, dazed: number) {
+    const eye = eyes[index];
+    if (dazed > 0.01) {
+      // X's that grow in place of the eyes.
+      const reach = 44 * dazed, cx = eye.center[0], cy = eye.center[1] + 12;
+      ctx.beginPath();
+      ctx.moveTo(cx - reach, cy - reach);
+      ctx.lineTo(cx + reach, cy + reach);
+      ctx.moveTo(cx + reach, cy - reach);
+      ctx.lineTo(cx - reach, cy + reach);
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 21;
+      ctx.lineCap = "round";
+      ctx.stroke();
+      return;
+    }
+    const openness = 1 - Math.min(Math.max(blink, 0), 1);
+    // Lids close toward a line a little below the middle of the eye.
+    const hx = eye.center[0], hy = eye.center[1] + eye.floor * 0.25;
+    if (openness <= 0.12) {
+      const width = eye.half * 0.78;
+      ctx.beginPath();
+      ctx.moveTo(hx - width, hy);
+      ctx.quadraticCurveTo(hx, hy + 14, hx + width, hy);
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 17;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.stroke();
+      return;
+    }
+    ctx.save();
+    ctx.translate(hx, hy);
+    ctx.scale(1, openness);
+    ctx.translate(-hx, -hy);
+    ctx.fillStyle = "#fff";
+    ctx.fill(eyeShapes[index]);
+    ctx.clip(eyeShapes[index]);
+    const px = eye.pupil[0] + look[0], py = eye.pupil[1] + look[1];
+    ctx.save();
+    ctx.translate(px, py);
+    ctx.rotate(6 * DEG);
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 42.5, 60, 0, 0, Math.PI * 2);
+    ctx.fillStyle = INK;
+    ctx.fill();
+    ctx.restore();
+    // The catch-light sits on the pupil's rim, as in the drawing.
+    ctx.fillStyle = "#fff";
+    ctx.fill(circle([px - 27, py - 32], 15 * (1 + 0.3 * sparkle)));
+    if (sparkle > 0.01) {
+      ctx.fill(circle([px + 14, py + 26], 8 * sparkle));
+      ctx.fill(star([px + 18, py - 22], 17 * sparkle));
+    }
+    if (lids > 0.01) {
+      // Heavy, tired eyelids; the lower edge sags a little in the middle.
+      const top = eye.center[1] - eye.top;
+      const edge = top + (eye.top + eye.floor) * lids;
+      const left = eye.center[0] - eye.half - 4, right = eye.center[0] + eye.half + 4;
+      ctx.beginPath();
+      ctx.moveTo(left, top - 4);
+      ctx.lineTo(right, top - 4);
+      ctx.lineTo(right, edge - 6);
+      ctx.quadraticCurveTo(eye.center[0], edge + 12, left, edge - 6);
+      ctx.closePath();
+      ctx.fillStyle = LID;
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  /** Worried eyebrows, raised at the inner ends. */
+  function drawBrows(ctx: Ctx, worry: number) {
+    ctx.save();
+    ctx.globalAlpha = Math.min(worry * 2, 1);
+    eyes.forEach((eye, i) => {
+      const side = i === 0 ? -1 : 1;
+      const top = eye.center[1] - eye.top - 18;
+      const ox = eye.center[0] + side * 40, ix = eye.center[0] - side * 34, iy = top - 40 * worry;
+      ctx.beginPath();
+      ctx.moveTo(ox, top);
+      ctx.quadraticCurveTo((ox + ix) / 2, Math.min(top, iy) - 8, ix, iy);
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 15;
+      ctx.lineCap = "round";
+      ctx.stroke();
+    });
+    ctx.restore();
+  }
+
+  function drawMouth(ctx: Ctx, amount: number, curve: number, wobble: number) {
+    const open = Math.max(amount, 0);
+    // Small values fade from the closed smile into a small open mouth.
+    const opening = Math.min(open / 0.25, 1);
+    if (opening < 1) {
+      ctx.save();
+      ctx.globalAlpha = 1 - opening;
+      ctx.beginPath();
+      if (wobble > 0.01 || curve !== 1) {
+        // A frown is smaller than the smile, and a tired mouth narrows into a squiggle.
+        const half = 36 * (1 - 0.3 * Math.max(-curve, 0)) * (1 - 0.35 * wobble);
+        for (let step = 0; step <= 24; step++) {
+          const u = step / 24;
+          const x = -14 - half + 2 * half * u;
+          const y = -450 + 64 * u * (1 - u) * curve + 6 * wobble * Math.sin(3 * Math.PI * u);
+          if (step === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+      } else {
+        ctx.moveTo(-50, -450);
+        ctx.quadraticCurveTo(-14, -418, 22, -450);
+      }
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 16;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.stroke();
+      ctx.restore();
+    }
+    if (opening <= 0) return;
+    ctx.save();
+    ctx.globalAlpha = opening;
+    ctx.translate(-14, -463);
+    ctx.scale(0.9 + 0.1 * Math.min(open, 1.3), open);
+    ctx.translate(14, 463);
+    ctx.fillStyle = INK;
+    ctx.fill(mouthShape);
+    ctx.clip(mouthShape);
+    ctx.beginPath();
+    ctx.ellipse(-14, -394, 47, 33, 0, 0, Math.PI * 2);
+    ctx.fillStyle = TONGUE;
+    ctx.fill();
+    ctx.restore();
+  }
+
+  /** An outlined arm in front of the body; the glass rim runs over it where it leaves the body. */
+  function drawFrontArm(ctx: Ctx, shoulder: Pt, elbow: Pt, hand: Pt, upper: number, wrist: number) {
+    const outline = limbPaths(shoulder, elbow, hand, upper + LINE, wrist + LINE, [0.5, 1]);
+    const fill = limbPaths(shoulder, elbow, hand, upper, wrist, [0.5, 1]);
+    ctx.fillStyle = RIM;
+    ctx.fill(outline.tube);
+    ctx.fill(outline.shoulder);
+    ctx.fillStyle = LIMB;
+    ctx.fill(fill.tube);
+    ctx.fill(fill.shoulder);
+    ctx.save();
+    ctx.clip(outline.tube);
+    ctx.clip(outsideBulb, "evenodd");
+    ctx.beginPath();
+    ctx.rect(-1000, -2000, 2000, 1804);
+    ctx.clip();
+    ctx.strokeStyle = RIM;
+    ctx.lineWidth = LINE * 2;
+    ctx.stroke(bulb);
+    ctx.restore();
+  }
+
+  /** A mitten hand with a finger crease curling around whatever it grips. */
+  function drawMitten(ctx: Ctx, center: Pt, radius: number, grip: number) {
+    ctx.fillStyle = RIM;
+    ctx.fill(circle(center, radius + LINE));
+    ctx.fillStyle = LIMB;
+    ctx.fill(circle(center, radius));
+    ctx.beginPath();
+    ctx.arc(center[0], center[1], radius * 0.55, (grip - 70) * DEG, (grip + 70) * DEG);
+    ctx.strokeStyle = RIM;
+    ctx.lineWidth = 10;
+    ctx.lineCap = "round";
+    ctx.stroke();
+  }
+
+  /** The back of the phone, leaning toward Spark so its outline slants and one edge shows. */
+  function drawPhone(ctx: Ctx, center: Pt, tilt: number) {
+    ctx.save();
+    ctx.translate(center[0], center[1]);
+    ctx.rotate(tilt * DEG);
+    ctx.transform(1, 0, 0.2, 1, 0, 0);
+    ctx.fillStyle = CASING_EDGE;
+    ctx.fill(roundRect(-58, -109, 136, 230, 26));
+    ctx.fillStyle = CASING;
+    ctx.fill(roundRect(-68, -115, 136, 230, 26));
+    ctx.fillStyle = CAMERA;
+    ctx.fill(roundRect(-54, -100, 42, 70, 18));
+    for (const y of [-82, -48]) {
+      ctx.fillStyle = "#000";
+      ctx.fill(circle([-33, y], 12));
+      ctx.fillStyle = LENS;
+      ctx.fill(circle([-33, y], 4.5));
+    }
+    ctx.restore();
+  }
+
+  function drawHands(ctx: Ctx, nudge: number) {
+    const left: Pt = [-190, -190];
+    // The thumb hand flicks up the screen; the arm rests across the belly like the drawing.
+    const right: Pt = [-66, -192 - 14 * nudge];
+    drawFrontArm(ctx, [-222, -270], [-236, -215], left, 30, 42);
+    drawFrontArm(ctx, [205, -240], [90, -168], right, 34, 44);
+    drawPhone(ctx, [-135, -228 - 6 * nudge], -3 + 2.5 * nudge);
+    drawMitten(ctx, left, 54, -10);
+    drawMitten(ctx, right, 54, 190);
+  }
+
+  /** A reaction popping out of the phone and drifting away up and to the left. */
+  function drawReaction(ctx: Ctx, kind: "heart" | "chat" | "play", u: number) {
+    const rise = 1 - (1 - u) * (1 - u);
+    const pop = smoothstep(0, 0.12, u) * (1 + 0.25 * fade(u, 0.08, 0.14, 0.14, 0.28));
+    ctx.save();
+    ctx.globalAlpha *= 1 - smoothstep(0.65, 1, u);
+    ctx.translate(-200 - 270 * rise + 16 * Math.sin(u * 3 * Math.PI), -345 - 280 * rise);
+    ctx.scale(pop * 1.5, pop * 1.5);
+    ctx.rotate(-12 * Math.sin(u * 2 * Math.PI) * DEG);
+    if (kind === "heart") {
+      // Two lobes on a square turned on its corner.
+      ctx.fillStyle = HEART;
+      ctx.save();
+      ctx.translate(0, 6);
+      ctx.rotate(Math.PI / 4);
+      ctx.fillRect(-22, -22, 44, 44);
+      ctx.restore();
+      ctx.fill(circle([-15.5, -9.5], 22));
+      ctx.fill(circle([15.5, -9.5], 22));
+    } else if (kind === "chat") {
+      ctx.fillStyle = CHAT;
+      ctx.fill(roundRect(-36, -28, 72, 50, 22));
+      ctx.beginPath();
+      ctx.moveTo(-22, 16);
+      ctx.lineTo(-32, 36);
+      ctx.lineTo(-4, 21);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = "#fff";
+      for (const x of [-16, 0, 16]) ctx.fill(circle([x, -3], 6));
+    } else {
+      ctx.fillStyle = PLAY;
+      ctx.fill(roundRect(-36, -26, 72, 52, 16));
+      ctx.beginPath();
+      ctx.moveTo(-9, -13);
+      ctx.lineTo(-9, 13);
+      ctx.lineTo(14, 0);
+      ctx.closePath();
+      ctx.fillStyle = "#fff";
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  /** The whole scene at `time` seconds; null draws the still pose. Returns Spark's charge
+   *  (0…1) and the colour of its glass, for the meter. */
+  function drawScene(ctx: Ctx, time: number | null) {
+    let tilt = 0, squash = 0, lift = 0, mouth = 0, blink = 0, sparkle = 0, nudge = 0;
+    let mouthCurve = 1, mouthWobble = 0, brows = 0, lids = 0, dazed = 0, glow = 0.3, rays = 0, awake = 1, energy = 1;
+    let look: Pt = [-8, 12];
+    let tint = TINTS[0], tintAlpha = 0.22;
+    let palette = BRIGHT;
+    const cycle = time === null ? null : time % PERIOD;
+
+    if (time !== null && cycle !== null) {
+      // How far along each fade is, in the longer loop of losing charge.
+      const t = time % DRAIN_PERIOD;
+      const toOverwhelmed = smoothstep(TO_OVERWHELMED[0], TO_OVERWHELMED[1], t);
+      const toDrained = smoothstep(TO_DRAINED[0], TO_DRAINED[1], t);
+      const toBurned = smoothstep(TO_BURNED[0], TO_BURNED[1], t);
+      // Quick, so gray never lingers halfway to yellow.
+      const toBright = smoothstep(RECHARGE + 0.02, RECHARGE + 0.18, t);
+      const spent = 1 - toBright;
+      palette = mixPalette(mixPalette(mixPalette(mixPalette(BRIGHT, OVERWHELMED, toOverwhelmed), DRAINED, toDrained), BURNED_OUT, toBurned), BRIGHT, toBright);
+      const sag = toDrained * spent;
+      const slump = smoothstep(TO_BURNED[1] - 0.2, TO_BURNED[1] + 0.4, t) * spent;
+      awake = 1 - slump;
+
+      // Each flick nudges the phone and swaps what's on screen, until there's no one left to flick.
+      const flick = Math.floor(time / FLICK_EVERY);
+      nudge = fade(time - flick * FLICK_EVERY, 0, 0.08, 0.12, 0.38) * awake;
+      tint = TINTS[flick % TINTS.length];
+      tintAlpha = 0.22 + 0.16 * nudge;
+
+      const woozy = toDrained * spent;
+      tilt = 0.8 * Math.sin((time / 3.3) * 2 * Math.PI) * (1 - woozy) + 2.5 * Math.sin((t * 2 * Math.PI) / 3.2) * woozy * awake - 3 * slump;
+      squash = 0.01 * Math.sin((time / 2.6) * 2 * Math.PI) + 0.03 * sag + 0.02 * slump + 0.05 * fade(t, RECHARGE, RECHARGE + 0.12, RECHARGE + 0.2, RECHARGE + 0.5);
+      lift = -8 * sag - 6 * slump + 26 * fade(t, RECHARGE + 0.1, RECHARGE + 0.28, RECHARGE + 0.32, RECHARGE + 0.6);
+
+      // Eyes light up and dart to each reaction, then go straight back to the screen; less
+      // and less as the light goes.
+      const glance = Math.max(...REACTIONS.map(([at]) => fade(cycle - at, 0.08, 0.18, 0.55, 0.75))) * (1 - 0.7 * sag) * awake;
+      look = [-8 - 24 * glance, 12 - 30 * glance + 8 * woozy];
+      sparkle = 0.8 * glance * (1 - sag) + fade(t, RECHARGE + 0.12, RECHARGE + 0.25, RECHARGE + 0.7, RECHARGE + 1.1);
+      const closing = toOverwhelmed * spent;
+      mouth = 0.3 * glance * (1 - closing) + 0.9 * fade(t, RECHARGE + 0.1, RECHARGE + 0.3, RECHARGE + 0.8, RECHARGE + 1.3);
+      // The face: a smile, a worried frown, a tired squiggle, then X's.
+      const going = smoothstep(TO_BURNED[1] - 0.2, TO_BURNED[1], t);
+      mouthCurve = 1 - 1.3 * closing + 0.4 * (toDrained - going) * spent;
+      mouthWobble = toDrained * (1 - going) * spent;
+      brows = 0.8 * toOverwhelmed * (1 - toDrained);
+      lids = 0.42 * toDrained * (1 - going) * spent;
+      dazed = smoothstep(TO_BURNED[1], TO_BURNED[1] + 0.35, t) * (1 - smoothstep(RECHARGE + 0.06, RECHARGE + 0.16, t));
+      blink = Math.max(blinkAt(cycle - 1.6), blinkAt(cycle - 3.9, 0.55));
+
+      // Light: a warm glow that cools, stutters out, then bursts back.
+      const stutter = t > TO_BURNED[0] && t < TO_BURNED[1] ? 0.6 + 0.4 * Math.sign(Math.sin(t * 2 * Math.PI * 5.5)) : 1;
+      glow = (0.34 - 0.14 * toOverwhelmed - 0.1 * toDrained) * (1 - toBurned) * stutter * spent
+        + toBright * (0.34 + 0.6 * fade(t, RECHARGE, RECHARGE + 0.15, RECHARGE + 0.5, RECHARGE + 1.2));
+      rays = fade(t, RECHARGE + 0.05, RECHARGE + 0.2, RECHARGE + 0.6, RECHARGE + 1.1);
+      // The charge runs down steadily and refills in one go.
+      energy = Math.max(0, 1 - Math.max(0, t - 0.6) / (TO_BURNED[1] - 0.6)) * spent + smoothstep(RECHARGE + 0.02, RECHARGE + 0.5, t) * toBright;
+    }
+    usePalette(palette);
+
+    // Halo, and the rays of a recharge.
+    const lean = tilt * DEG;
+    const gx = Math.sin(lean) * 572, gy = Math.cos(lean) * -572 - lift;
+    const halo = ctx.createRadialGradient(gx, gy, 0, gx, gy, 540);
+    halo.addColorStop(0, rgb(...GLASS, Math.min(0.5 * glow, 1)));
+    halo.addColorStop(0.55, rgb(...GLASS, Math.min(0.18 * glow, 1)));
+    halo.addColorStop(1, rgb(...GLASS, 0));
+    ctx.fillStyle = halo;
+    ctx.fill(circle([gx, gy], 540));
+    if (rays > 0.01) {
+      ctx.save();
+      ctx.translate(gx, gy - 20);
+      ctx.globalAlpha = Math.min(rays, 1);
+      ctx.strokeStyle = rgb(...GLASS);
+      ctx.lineCap = "round";
+      for (let i = 0; i < 12; i++) {
+        const angle = (i / 12) * 2 * Math.PI + rays * 0.35;
+        // Skip rays that would point down past the base and legs.
+        if (Math.sin(angle) >= 0.6) continue;
+        const inner = 410 + 20 * rays, outer = inner + 100 * rays;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(angle) * inner, Math.sin(angle) * inner);
+        ctx.lineTo(Math.cos(angle) * outer, Math.sin(angle) * outer);
+        ctx.lineWidth = i % 2 === 0 ? 30 : 20;
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // Ground shadow.
+    const off = Math.min(Math.max(lift, 0) / 300, 1);
+    ctx.save();
+    ctx.globalAlpha = 1 - 0.55 * off;
+    ctx.beginPath();
+    ctx.ellipse(8, 84, (571 * (1 - 0.4 * off)) / 2, 40 * (1 - 0.3 * off), 0, 0, Math.PI * 2);
+    ctx.fillStyle = rgb(0.4, 0.3, 0.2, 0.12);
+    ctx.fill();
+    ctx.restore();
+
+    // Legs: the one on the viewer's left, and its mirror around x = 9.5. A crouch shortens
+    // them so the feet stay planted.
+    ctx.save();
+    ctx.translate(0, -Math.max(lift, 0));
+    ctx.translate(0, 82);
+    ctx.scale(1, (82 + Math.min(lift, 0)) / 82);
+    ctx.translate(0, -82);
+    for (const mirrored of [false, true]) {
+      ctx.save();
+      if (mirrored) {
+        ctx.translate(19, 0);
+        ctx.scale(-1, 1);
+      }
+      ctx.strokeStyle = RIM;
+      ctx.lineWidth = LINE * 2;
+      ctx.stroke(leg);
+      ctx.fillStyle = LIMB;
+      ctx.fill(leg);
+      ctx.restore();
+    }
+    ctx.restore();
+
+    ctx.save();
+    ctx.translate(0, -lift);
+    ctx.rotate(lean);
+    ctx.scale(1 + squash * 0.5, 1 - squash);
+
+    // Glass, warming from the filament outward when Spark is lit.
+    ctx.strokeStyle = RIM;
+    ctx.lineWidth = LINE * 2;
+    ctx.stroke(bulb);
+    ctx.fillStyle = rgb(...GLASS);
+    ctx.fill(bulb);
+    const lit = Math.min(Math.max(glow - 0.3, 0) / 0.7, 1);
+    if (lit > 0) {
+      const warm = ctx.createRadialGradient(-11, -330, 0, -11, -330, 520);
+      warm.addColorStop(0, rgb(...LIT_GLASS, lit));
+      warm.addColorStop(1, rgb(...LIT_GLASS, 0));
+      ctx.fillStyle = warm;
+      ctx.fill(bulb);
+    }
+    for (const x of [-53, 30]) {
+      ctx.beginPath();
+      ctx.moveTo(x, -274);
+      ctx.lineTo(x, -150);
+      ctx.strokeStyle = WIRE;
+      ctx.lineWidth = 13;
+      ctx.lineCap = "butt";
+      ctx.stroke();
+    }
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    if (lit > 0) {
+      ctx.strokeStyle = `rgba(255, 255, 255, ${0.5 * lit})`;
+      ctx.lineWidth = 16 + 26 * lit;
+      ctx.stroke(filament);
+    }
+    ctx.strokeStyle = FILAMENT;
+    ctx.lineWidth = 16;
+    ctx.stroke(filament);
+    ctx.beginPath();
+    ctx.arc(0.5, -580, 266, 208 * DEG, 246 * DEG);
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.55)";
+    ctx.lineWidth = 82;
+    ctx.stroke();
+    ctx.fillStyle = "rgba(255, 255, 255, 0.55)";
+    ctx.fill(circle([-276.3, -649.7], 25.5));
+
+    // Light from the phone's screen, washing up over the glass.
+    ctx.save();
+    ctx.globalCompositeOperation = "screen";
+    ctx.clip(bulb);
+    ctx.beginPath();
+    ctx.rect(-400, -1000, 800, 804);
+    ctx.clip();
+    const light = ctx.createRadialGradient(-120, -400, 0, -120, -400, 380);
+    light.addColorStop(0, rgb(...tint, tintAlpha));
+    light.addColorStop(1, rgb(...tint, 0));
+    ctx.fillStyle = light;
+    ctx.fill(circle([-120, -400], 380));
+    ctx.restore();
+
+    // Face.
+    drawEye(ctx, 0, blink, look, sparkle, lids, dazed);
+    drawEye(ctx, 1, blink, look, sparkle, lids, dazed);
+    if (brows > 0.01) drawBrows(ctx, brows);
+    drawMouth(ctx, mouth, mouthCurve, mouthWobble);
+
+    // Screw base.
+    for (const ridge of ridges) {
+      ctx.fillStyle = METAL_EDGE;
+      ctx.fill(ridge.edge);
+      ctx.fillStyle = ridge.fill;
+      ctx.fill(ridge.face);
+    }
+
+    // Arms, phone, hands, then whatever the phone just threw out.
+    drawHands(ctx, nudge);
+    if (time !== null && cycle !== null && awake > 0.02) {
+      ctx.globalAlpha = awake;
+      for (const [at, kind] of REACTIONS) {
+        // Ages from this loop and the previous one, so reactions finish across the wrap.
+        const ages = [cycle - at, ...(time >= PERIOD ? [cycle + PERIOD - at] : [])];
+        for (const age of ages) if (age > 0 && age < REACTION_LIFE) drawReaction(ctx, kind, age / REACTION_LIFE);
+      }
+    }
+    ctx.restore();
+    return { energy, color: rgb(...GLASS) };
+  }
+
+  // ---- Running it ----
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let stop: (() => void)[] = [];
+
+  function run(canvas: HTMLCanvasElement) {
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    let scale = 1;
+    const fit = () => {
+      const width = canvas.clientWidth || 300;
+      const ratio = Math.min(window.devicePixelRatio || 1, 3);
+      canvas.width = Math.round(width * ratio);
+      canvas.height = Math.round(((width * BOUNDS.height) / BOUNDS.width) * ratio);
+      scale = canvas.width / BOUNDS.width;
+    };
+    const meter = canvas.parentElement?.querySelector<HTMLElement>("[data-spark-meter]");
+    const meterText = meter?.querySelector("b");
+    let shown = -1;
+    const paint = (time: number | null) => {
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.globalAlpha = 1;
+      // Hip at the bottom centre, 140 units above the bottom edge.
+      ctx.setTransform(scale, 0, 0, scale, canvas.width / 2, canvas.height - (BOUNDS.y + BOUNDS.height) * scale);
+      const { energy, color } = drawScene(ctx, time);
+      if (!meter) return;
+      meter.style.setProperty("--level", energy.toFixed(3));
+      meter.style.setProperty("--tone", color);
+      const percent = Math.round(energy * 100);
+      if (percent !== shown && meterText) meterText.textContent = `${(shown = percent)}%`;
+    };
+
+    const start = performance.now();
+    let frame = 0;
+    let visible = true;
+    const tick = (now: number) => {
+      paint((now - start) / 1000);
+      frame = visible ? requestAnimationFrame(tick) : 0;
+    };
+    const resize = new ResizeObserver(() => {
+      fit();
+      if (reducedMotion) paint(null);
+    });
+    resize.observe(canvas);
+    fit();
+    // For checking a moment by hand: canvas.__paint(seconds).
+    (canvas as any).__paint = (seconds: number | null) => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      visible = false;
+      paint(seconds);
+    };
+
+    if (reducedMotion) {
+      paint(null);
+      stop.push(() => resize.disconnect());
+      return;
+    }
+    const watch = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible && !frame) frame = requestAnimationFrame(tick);
+    });
+    watch.observe(canvas);
+    frame = requestAnimationFrame(tick);
+    stop.push(() => {
+      cancelAnimationFrame(frame);
+      resize.disconnect();
+      watch.disconnect();
+    });
+  }
+
+  function init() {
+    stop.forEach((fn) => fn());
+    stop = [];
+    document.querySelectorAll<HTMLCanvasElement>("canvas[data-spark-fig]").forEach(run);
+  }
+
+  document.addEventListener("astro:page-load", init);
+</script>

@@ -1,58 +1,79 @@
 ---
-// AppFeatures.astro - Feature grid for the Acadeller Spark app page
+// AppFeatures.astro - Limits, Charge and Journey, each with its own little animation
 import { content, type Lang } from "@/config/landing";
 
-const defaultLang: Lang = 'en';
+const defaultLang: Lang = "en";
 const t = content[defaultLang].app;
+const bars = [46, 72, 58, 90, 64, 82, 100];
 ---
 
-<section class="landing-section" id="features">
-  <div class="section-head">
-    <span class="section-no"><span class="bar"></span><span data-i18n="appFeatNo">{t.featNo}</span></span>
-    <h2 class="section-title">
-      <span data-i18n="appFeatH0">{t.featH[0]}</span><span class="accent" data-i18n="appFeatH1">{t.featH[1]}</span>
+<div class="sp-features" id="features">
+  <section class="sp-slab sp-feat sp-feat-limits" data-rv>
+    <span class="sp-tag" data-t="features.0.0">{t.features[0][0]}</span>
+    <h2 class="sp-h2">
+      <span data-t="features.0.1">{t.features[0][1]}</span><span class="sp-mark" data-t="features.0.2">{t.features[0][2]}</span>
     </h2>
-  </div>
-  <div class="app-feature-grid" id="app-feature-grid">
-    {t.features.map(([title, desc], i) => (
-      <div class="app-feature">
-        <span class="app-feature-no">0{i + 1}</span>
-        <h3 class="app-feature-title">{title}</h3>
-        <p class="app-feature-desc">{desc}</p>
+    <p class="sp-body" data-t="features.0.3">{t.features[0][3]}</p>
+    <div class="sp-feat-art sp-limits-art">
+      <img src="/images/spark/lock.webp" alt="" width="640" height="640" loading="lazy" decoding="async" />
+      <div class="sp-chips">
+        {t.limitChips.map((chip, i) => (
+          <span class="sp-chip" style={`--i: ${i}`}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h1zm2 0h6V7a3 3 0 0 0-6 0v3z" /></svg>
+            <span data-t={`limitChips.${i}`}>{chip}</span>
+          </span>
+        ))}
       </div>
-    ))}
-  </div>
-</section>
+    </div>
+  </section>
 
-<script>
-  import { content, type Lang } from "@/config/landing";
+  <section class="sp-slab sp-feat sp-feat-charge" data-rv style="--d: .1s">
+    <span class="sp-tag" data-t="features.1.0">{t.features[1][0]}</span>
+    <h2 class="sp-h2">
+      <span data-t="features.1.1">{t.features[1][1]}</span><span class="sp-mark" data-t="features.1.2">{t.features[1][2]}</span>
+    </h2>
+    <p class="sp-body" data-t="features.1.3">{t.features[1][3]}</p>
+    <div class="sp-feat-art sp-charge-art">
+      <div class="sp-timer">
+        <svg class="sp-ring" viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="sp-ring-bg" cx="60" cy="60" r="52" />
+          <circle class="sp-ring-fg" id="sp-ring" cx="60" cy="60" r="52" pathLength="100" />
+        </svg>
+        <img src="/images/spark/recharge.webp" alt="" width="640" height="640" loading="lazy" decoding="async" />
+        <span class="sp-earn">
+          <svg class="sp-bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" /></svg>
+          <span data-t="chargeEarn">{t.chargeEarn}</span>
+        </span>
+      </div>
+      <div class="sp-timer-read">
+        <span class="sp-timer-label" data-t="chargeLabel">{t.chargeLabel}</span>
+        <span class="sp-timer-time" id="sp-timer-time">25:00</span>
+      </div>
+    </div>
+  </section>
 
-  function updateAppFeaturesText() {
-    const lang = (window.getCurrentLang?.() || 'en') as Lang;
-    const t = content[lang].app;
-
-    const set = (key: string, value: string) => {
-      const el = document.querySelector(`[data-i18n="${key}"]`);
-      if (el) el.textContent = value;
-    };
-
-    set('appFeatNo', t.featNo);
-    set('appFeatH0', t.featH[0]);
-    set('appFeatH1', t.featH[1]);
-
-    const grid = document.getElementById('app-feature-grid');
-    if (grid) {
-      grid.innerHTML = t.features.map(([title, desc], i) => `
-        <div class="app-feature">
-          <span class="app-feature-no">0${i + 1}</span>
-          <h3 class="app-feature-title">${title}</h3>
-          <p class="app-feature-desc">${desc}</p>
+  <section class="sp-slab sp-feat sp-feat-journey" data-rv>
+    <div class="sp-journey-copy">
+      <span class="sp-tag" data-t="features.2.0">{t.features[2][0]}</span>
+      <h2 class="sp-h2">
+        <span data-t="features.2.1">{t.features[2][1]}</span><span class="sp-mark" data-t="features.2.2">{t.features[2][2]}</span>
+      </h2>
+      <p class="sp-body" data-t="features.2.3">{t.features[2][3]}</p>
+      <div class="sp-week">
+        <div class="sp-bars">
+          {bars.map((h, i) => (
+            <span class="sp-bar" style={`--h: ${h}%; --i: ${i}`}>
+              <i></i>
+              <em data-t={`journeyDays.${i}`}>{t.journeyDays[i]}</em>
+            </span>
+          ))}
         </div>
-      `).join('');
-    }
-  }
-
-  window.addEventListener('langchange', updateAppFeaturesText);
-  document.addEventListener('DOMContentLoaded', updateAppFeaturesText);
-  document.addEventListener('astro:page-load', updateAppFeaturesText);
-</script>
+        <div class="sp-streak">
+          <b>7</b>
+          <span data-t="journeyStreak">{t.journeyStreak}</span>
+        </div>
+      </div>
+    </div>
+    <img class="sp-journey-img" src="/images/spark/journey.webp" alt="" width="760" height="556" loading="lazy" decoding="async" />
+  </section>
+</div>

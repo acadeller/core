@@ -1,0 +1,34 @@
+---
+// AppNav.astro - The navigation of the pages in the Spark style; it scrolls away with the
+// page. On the app page it is Spark's; with `studio` it is Acadeller's: the name, the
+// language, and nothing else.
+import LanguageSwitcher from "@/components/LanguageSwitcher.astro";
+import { content, type Lang } from "@/config/landing";
+
+export interface Props {
+  studio?: boolean;
+  /** Put before the studio's in-page link when the nav isn't on the home page ("/"). */
+  base?: string;
+}
+
+const { studio = false, base = "" } = Astro.props;
+const defaultLang: Lang = "en";
+const t = content[defaultLang];
+const app = t.app;
+---
+
+<nav class="sp-nav" aria-label={studio ? "Acadeller" : "Spark"}>
+  <a class="sp-brand" href={studio ? (base || "#top") : "#top"}>
+    <img src="/images/spark/head.webp" alt="" width="160" height="164" />
+    <span>{studio ? "acadeller" : "Spark"}</span>
+  </a>
+  <div class="sp-nav-right">
+    <LanguageSwitcher />
+    {!studio && (
+      <a class="sp-btn sp-btn-ink sp-btn-xs" href={app.storeUrl} target="_blank" rel="noopener">
+        <svg class="sp-bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" /></svg>
+        <span data-t="navCta">{app.navCta}</span>
+      </a>
+    )}
+  </div>
+</nav>

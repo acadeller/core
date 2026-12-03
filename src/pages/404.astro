@@ -1,26 +1,37 @@
 ---
-import Base from "@/layouts/Base.astro";
+// 404 - A burned-out Spark, and two ways back
+import LandingBase from "@/layouts/LandingBase.astro";
+import AppNav from "../components/main/app/AppNav.astro";
+import AppFooter from "../components/main/app/AppFooter.astro";
+import AppScripts from "../components/main/app/AppScripts.astro";
+import "@/styles/app-spark.scss";
+import { content } from "@/config/landing";
+
+const t = content.en;
 ---
 
-<Base title="Page Not Found">
-  <section class="section-sm text-center">
-    <div class="container">
-      <div class="row justify-center">
-        <div class="sm:col-10 md:col-8 lg:col-6">
-          <span
-            class="text-[8rem] block font-bold text-gray-900 dark:text-darkmode-dark"
-          >
-            404
-          </span>
-          <h1 class="h2 mb-4">Página no encontrada</h1>
-          <div class="content">
-            <p>
-              La página que estás buscando puede que no exista, esté en mantenimiento o simplemente la hayamos liado nosotros.
-            </p>
-          </div>
-          <a href="/" class="btn btn-primary my-8">De vuelta al inicio</a>
-        </div>
+<LandingBase title="404 · Acadeller" description={t.notFound.body} noindex chrome={false}>
+  <div class="spark" id="spark">
+    <AppNav studio base="/" />
+    <section class="sp-slab sp-404" id="top">
+      <div class="sp-404-art" aria-hidden="true">
+        <span class="sp-404-digit">4</span>
+        <span class="sp-404-spark"><img src="/images/spark/state-burned.webp" alt="" width="520" height="624" /></span>
+        <span class="sp-404-digit">4</span>
       </div>
-    </div>
-  </section>
-</Base>
+      <h1 class="sp-h2 sp-pop" style="--d: .1s" data-t="/notFound.title">{t.notFound.title}</h1>
+      <p class="sp-body sp-pop" style="--d: .2s" data-t="/notFound.body">{t.notFound.body}</p>
+      <div class="sp-cta-row sp-pop" style="--d: .3s">
+        <a class="sp-btn sp-btn-ink" href="/">
+          <span data-t="/notFound.home">{t.notFound.home}</span>
+        </a>
+        <a class="sp-btn sp-btn-sun" href="/app">
+          <svg class="sp-bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" /></svg>
+          <span data-t="/notFound.spark">{t.notFound.spark}</span>
+        </a>
+      </div>
+    </section>
+    <AppFooter studio />
+  </div>
+  <AppScripts />
+</LandingBase>

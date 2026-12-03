@@ -1,0 +1,38 @@
+---
+// HomeHero.astro - The top of the studio's home: one bold line with Spark's head set into
+// it, and under it Spark alone on a rising sun (pokeable)
+import Rig from "../app/Rig.astro";
+import { content, type Lang } from "@/config/landing";
+
+const defaultLang: Lang = "en";
+const t = content[defaultLang];
+---
+
+<header class="st-hero" id="top">
+  <h1 class="st-h1 sp-pop" style="--d: .08s">
+    <span data-t="/heroLead">{t.heroLead}</span>
+    <span class="st-dot st-dot-spark" aria-hidden="true"><img src="/images/spark/head.webp" alt="" width="160" height="164" /></span>
+    <span data-t="/heroAccent">{t.heroAccent}</span>
+  </h1>
+  <p class="st-lead sp-pop" style="--d: .16s" data-t="/heroSub">{t.heroSub}</p>
+  <div class="st-actions sp-pop" style="--d: .24s">
+    <a class="st-btn st-btn-ink" href="#contact">
+      <span data-t="/cta">{t.cta}</span>
+      <svg class="sp-arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </a>
+    <a class="st-btn st-btn-line" href="/app">
+      <svg class="st-apple" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701" /></svg>
+      <span>Spark</span>
+    </a>
+  </div>
+
+  <div class="st-cast sp-pop" id="sp-hero-stage" style="--d: .34s">
+    <span class="st-cast-sun" aria-hidden="true"></span>
+    <div class="sp-mascot-wrap">
+      <button class="sp-mascot" id="sp-mascot" type="button" aria-label={t.app.heroPoke} data-t-aria="heroPoke">
+        <Rig kind="spark" mode="wave" />
+      </button>
+    </div>
+  </div>
+</header>
+

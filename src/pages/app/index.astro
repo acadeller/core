@@ -1,11 +1,15 @@
 ---
 // Acadeller Spark - app product page
 import LandingBase from "@/layouts/LandingBase.astro";
+import AppNav from "../../components/main/app/AppNav.astro";
+import AppFooter from "../../components/main/app/AppFooter.astro";
 import AppHero from "../../components/main/app/AppHero.astro";
+import AppMood from "../../components/main/app/AppMood.astro";
 import AppFeatures from "../../components/main/app/AppFeatures.astro";
-import AppHow from "../../components/main/app/AppHow.astro";
-import AppPrivacy from "../../components/main/app/AppPrivacy.astro";
+import AppTown from "../../components/main/app/AppTown.astro";
 import AppCTA from "../../components/main/app/AppCTA.astro";
+import AppScripts from "../../components/main/app/AppScripts.astro";
+import "@/styles/app-spark.scss";
 import { content } from "@/config/landing";
 
 const app = content.en.app;
@@ -15,10 +19,16 @@ const app = content.en.app;
   title={`${app.name} · ${app.tagline}`}
   description={app.heroSub}
   canonical="https://acadeller.com/app"
+  chrome={false}
 >
-  <AppHero />
-  <AppFeatures />
-  <AppHow />
-  <AppPrivacy />
-  <AppCTA />
+  <div class="spark" id="spark">
+    <AppNav />
+    <AppHero />
+    <AppMood />
+    <AppTown />
+    <AppFeatures />
+    <AppCTA />
+    <AppFooter />
+  </div>
+  <AppScripts />
 </LandingBase>
